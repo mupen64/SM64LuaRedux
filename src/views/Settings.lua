@@ -11,6 +11,7 @@ local UID = UIDProvider.allocate_once('SettingsV6', function(enum_next)
         DarkStyle = enum_next(),
         Locale = enum_next(),
         NotificationStyle = enum_next(),
+        Animations = enum_next(),
         RepaintThrottle = enum_next(),
         EnableManualOnJoystickInteract = enum_next(),
         LockHotkeysWhenControlActive = enum_next(),
@@ -18,7 +19,7 @@ local UID = UIDProvider.allocate_once('SettingsV6', function(enum_next)
         InteractionGroup = enum_next(),
         VisualGroupLabel = enum_next(),
         InteractionGroupLabel = enum_next(),
-        VisualItemLabelBase = enum_next(6),
+        VisualItemLabelBase = enum_next(7),
         InteractionItemLabelBase = enum_next(2),
         LoadMapFile = enum_next(),
         Region = enum_next(),
@@ -39,6 +40,7 @@ local UID = UIDProvider.allocate_once('SettingsV6', function(enum_next)
         NavbarCoverLabel = enum_next(),
         VarWatchItemLabelBase = enum_next(UIDProvider.unknown),
         HittestBlockHackPanel = enum_next(),
+        GroupContentPanels = enum_next(4),
     }
 end)
 
@@ -110,6 +112,33 @@ local visual_items = {
                 action.invoke(ACTION_SETTINGS_SET_LANGUAGE, nil, nil, {
                     language = Locales.names()[new_locale_index],
                 })
+            end
+        end,
+    },
+    {
+        text = function() return Locales.msg.SETTINGS_VISUALS_ANIMATIONS end,
+        func = function(rect)
+            local modes = { 'system', 'enabled', 'fast', 'disabled' }
+            local selected_index = 1
+            for i, mode in ipairs(modes) do
+                if Settings.animations == mode then
+                    selected_index = i
+                    break
+                end
+            end
+            local index, meta = ugui.combobox({
+                uid = UID.Animations,
+                rectangle = rect,
+                items = {
+                    Locales.msg.SETTINGS_VISUALS_ANIMATIONS_SYSTEM,
+                    Locales.msg.SETTINGS_VISUALS_ANIMATIONS_ENABLED,
+                    Locales.msg.SETTINGS_VISUALS_ANIMATIONS_FAST,
+                    Locales.msg.SETTINGS_VISUALS_ANIMATIONS_DISABLED,
+                },
+                selected_index = selected_index,
+            })
+            if meta.signal_change == ugui.signal_change_states.ended then
+                action.invoke(ACTION_SETTINGS_SET_ANIMATIONS, nil, nil, { animations = modes[index] })
             end
         end,
     },
@@ -224,7 +253,7 @@ local function draw_setting_item(item, y, label_uid)
     return y + (item.row_height or 1.25)
 end
 
-local function draw_group(group, y)
+local function draw_group(group, y, content_uid)
     local theme = Styles.theme()
     local foreground_color = Drawing.foreground_color()
     local label_text = group.text()
@@ -278,9 +307,16 @@ local function draw_group(group, y)
 
     y = y + 1.1
     if new_expanded then
-        for item_index = 1, #group.items, 1 do
-            y = draw_setting_item(group.items[item_index], y, group.item_label_uid_base + item_index - 1)
-        end
+        ugui.panel({
+            uid = content_uid,
+            rectangle = { x = 0, y = 0, width = Drawing.size.width, height = Drawing.size.height },
+            in_transition = ugui.transition.fly({ x = -5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }),
+            out_transition = ugui.transition.fly({ x = 5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }),
+        }, function()
+            for item_index = 1, #group.items, 1 do
+                y = draw_setting_item(group.items[item_index], y, group.item_label_uid_base + item_index - 1)
+            end
+        end)
         return y + 0.3
     end
     return y
@@ -492,7 +528,7 @@ local groups = {
 local function draw_groups()
     local y = 0.2
     for i = 1, #groups, 1 do
-        y = draw_group(groups[i], y)
+        y = draw_group(groups[i], y, UID.GroupContentPanels + i - 1)
     end
     content_height = y
 end

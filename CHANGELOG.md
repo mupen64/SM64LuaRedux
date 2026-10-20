@@ -14,6 +14,7 @@ Even if you don't need the new functionality, your TASes will automatically beco
 - Added tooltips to many UI elements.
 - Added more actions for changing settings on the fly.
 - Added configurable light/dark style switching.
+- Added UI animations.
 - Improved Speedkick to choose better angles.
 - Improved UI color consistency across themes.
 - Made the settings view into one unified scrolling page.

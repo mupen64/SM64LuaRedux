@@ -97,6 +97,7 @@ local UID = UIDProvider.allocate_once('SM64Lua', function(enum_next)
     return {
         TabIndex = enum_next(),
         PresetIndex = enum_next(),
+        ViewPanels = enum_next(#views),
     }
 end)
 
@@ -248,7 +249,13 @@ local function draw_navbar()
     end
 end
 
+local previous_tab_index = Settings.tab_index
+local view_transition_x = -5
+local view_out_transition = ugui.transition.fly({ x = 5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil })
+
 local function atdrawd2d()
+    ugui.PREFERS_REDUCED_MOTION = Settings.animations == 'disabled'
+    view_out_transition.duration = Settings.animations == 'fast' and 0.1 or 0.25
     Styles.refresh_system_style()
     d2d.set_target_fps(emu.get_ff() and Settings.ff_fps or nil)
 
@@ -301,8 +308,22 @@ local function atdrawd2d()
         local one_cell_height = grid_rect(0, 0, 0, 1.25).height
         Drawing.push_offset(0, one_cell_height / 2)
     end
-    views[Settings.tab_index].draw()
-    Drawing.pop_offset()
+    if Settings.tab_index ~= previous_tab_index then
+        local forward_distance = (Settings.tab_index - previous_tab_index) % #views
+        view_transition_x = forward_distance <= #views / 2 and -10 or 10
+        view_out_transition.tick = ugui.transition.fly({ x = -view_transition_x, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }).tick
+        previous_tab_index = Settings.tab_index
+    end
+
+    ugui.panel({
+        uid = UID.ViewPanels + Settings.tab_index - 1,
+        rectangle = { x = 0, y = 0, width = Drawing.size.width, height = Drawing.size.height },
+        in_transition = ugui.transition.fly({ x = view_transition_x, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }),
+        out_transition = view_out_transition,
+    }, function()
+        views[Settings.tab_index].draw()
+        Drawing.pop_offset()
+    end)
 
     execute_defer_before_navbar_queue()
     draw_navbar()

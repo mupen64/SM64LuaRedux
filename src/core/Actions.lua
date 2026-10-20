@@ -41,6 +41,7 @@ ACTION_SETTINGS_SET_STYLE = ACTION_SETTINGS .. ' > Set Style...'
 ACTION_SETTINGS_SET_LIGHT_STYLE = ACTION_SETTINGS .. ' > Set Light Style...'
 ACTION_SETTINGS_SET_DARK_STYLE = ACTION_SETTINGS .. ' > Set Dark Style...'
 ACTION_SETTINGS_SET_LANGUAGE = ACTION_SETTINGS .. ' > Set Language...'
+ACTION_SETTINGS_SET_ANIMATIONS = ACTION_SETTINGS .. ' > Set Animations...'
 ACTION_SETTINGS_TOGGLE_CONSOLE_NOTIFICATIONS = ACTION_SETTINGS .. ' > Toggle Console Notifications'
 ACTION_SETTINGS_SET_FF_FPS = ACTION_SETTINGS .. ' > Set Fast-Forward FPS... ---'
 ACTION_SETTINGS_TOGGLE_MANUAL_ON_JOYSTICK = ACTION_SETTINGS .. ' > Manual On Joystick Interact'
@@ -520,6 +521,36 @@ actions[#actions + 1] = wrap_params({
         local index = option_index(Locales.names(), params.language)
         if index then
             Settings.locale_index = index
+        end
+    end,
+})
+
+local animation_options = { 'system', 'enabled', 'fast', 'disabled' }
+
+actions[#actions + 1] = wrap_params({
+    path = ACTION_SETTINGS_SET_ANIMATIONS,
+    params = {
+        {
+            key = 'animations',
+            name = 'Animations',
+            get_initial_value = function()
+                return Settings.animations
+            end,
+            get_hints = function(value)
+                return option_hints(animation_options, value)
+            end,
+            validator = function(value)
+                if option_index(animation_options, value) then
+                    return nil
+                end
+                return 'Unknown animation mode.'
+            end,
+        },
+    },
+    on_press = function(params)
+        local index = option_index(animation_options, params.animations)
+        if index then
+            Settings.animations = animation_options[index]
         end
     end,
 })

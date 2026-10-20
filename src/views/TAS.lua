@@ -23,6 +23,7 @@ local UID = UIDProvider.allocate_once('TAS', function(enum_next)
         AtanStrainReverse = enum_next(),
         AtanButtons = enum_next(10),
         AtanFieldLabels = enum_next(5),
+        AtanPanel = enum_next(),
         MovementModeDisabled = enum_next(),
         MovementModeMatchYaw = enum_next(),
         MovementModeReverseYaw = enum_next(),
@@ -175,118 +176,125 @@ return {
                 text = Locales.msg.ATAN_STRAIN_REV,
                 tooltip = Locales.msg.TAS_ATAN_STRAIN_REV_TOOLTIP,
                 is_checked = Settings.tas.reverse_arc,
+                transition = ugui.transition.fly({ x = -5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil })
             })
         end
 
         if Settings.tas.atan_strain then
-            local function atan_field(index, text, tooltip_key, up_callback, down_callback)
-                local width = 1.6
-                local x = index * width
-                ugui.label({
-                    uid = UID.AtanFieldLabels + index,
-                    rectangle = grid_rect(x, 3, width, 0.5),
-                    text = text,
-                    color = foreground_color,
-                    font_size = theme.font_size,
-                    font_name = 'Consolas',
-                    align_x = ugui.alignment.center,
-                    align_y = ugui.alignment.center,
-                    fit = true
-                })
+            ugui.panel({
+                uid = UID.AtanPanel,
+                rectangle = grid_rect(0, 3, 8, 1, 0),
+                transition = ugui.transition.fly({ y = -5, duration = Settings.animations == 'fast' and 0.1 or nil })
+            }, function()
+                local function atan_field(index, text, tooltip_key, up_callback, down_callback)
+                    local width = 1.6
+                    local x = index * width
+                    ugui.label({
+                        uid = UID.AtanFieldLabels + index,
+                        rectangle = grid_rect_abs(x, 0, width, 0.5),
+                        text = text,
+                        color = foreground_color,
+                        font_size = theme.font_size,
+                        font_name = 'Consolas',
+                        align_x = ugui.alignment.center,
+                        align_y = ugui.alignment.center,
+                        fit = true
+                    })
 
-                if ugui.button({
-                        uid = UID.AtanButtons + index * 2,
-                        rectangle = grid_rect(x, 3.5, width / 2, 0.5),
-                        text = '-',
-                        tooltip = Locales.msg[tooltip_key],
-                    }) then
-                    down_callback()
+                    if ugui.button({
+                            uid = UID.AtanButtons + index * 2,
+                            rectangle = grid_rect_abs(x, 0.5, width / 2, 0.5),
+                            text = '-',
+                            tooltip = Locales.msg[tooltip_key],
+                        }) then
+                        down_callback()
+                    end
+
+                    if ugui.button({
+                            uid = UID.AtanButtons + (index * 2 + 1),
+                            rectangle = grid_rect_abs(x + width / 2, 0.5, width / 2, 0.5),
+                            text = '+',
+                            tooltip = Locales.msg[tooltip_key],
+                        }) then
+                        up_callback()
+                    end
                 end
 
-                if ugui.button({
-                        uid = UID.AtanButtons + (index * 2 + 1),
-                        rectangle = grid_rect(x + width / 2, 3.5, width / 2, 0.5),
-                        text = '+',
-                        tooltip = Locales.msg[tooltip_key],
-                    }) then
-                    up_callback()
-                end
-            end
+                atan_field(0,
+                    'E: ' .. tostring(Settings.atan_exp),
+                    'TAS_ATAN_EXP_TOOLTIP',
+                    function()
+                        Settings.atan_exp = math.max(-4, math.min(Settings.atan_exp + 1, 4))
+                    end,
+                    function()
+                        Settings.atan_exp = math.max(-4, math.min(Settings.atan_exp - 1, 4))
+                    end)
 
-            atan_field(0,
-                'E: ' .. tostring(Settings.atan_exp),
-                'TAS_ATAN_EXP_TOOLTIP',
-                function()
-                    Settings.atan_exp = math.max(-4, math.min(Settings.atan_exp + 1, 4))
-                end,
-                function()
-                    Settings.atan_exp = math.max(-4, math.min(Settings.atan_exp - 1, 4))
-                end)
-
-            atan_field(1,
-                string.format('R: %.5g', Settings.tas.atan_readonly_r ~= nil and Settings.tas.atan_readonly_r or Settings.tas.atan_r),
-                'TAS_ATAN_R_TOOLTIP',
-                function()
-                    Settings.tas.atan_r = Settings.tas.atan_r + math.pow(10, Settings.atan_exp)
-                    if Settings.tas.atan_r > 1e5 then
-                        Settings.tas.atan_r = 99999
-                    elseif math.abs(Settings.tas.atan_r) < 1e-4 then
-                        Settings.tas.atan_r = 0
-                    end
-                end,
-                function()
-                    Settings.tas.atan_r = Settings.tas.atan_r - math.pow(10, Settings.atan_exp)
-                    if Settings.tas.atan_r < -1e5 then
-                        Settings.tas.atan_r = -99999
-                    elseif math.abs(Settings.tas.atan_r) < 1e-4 then
-                        Settings.tas.atan_r = 0
-                    end
-                end)
+                atan_field(1,
+                    string.format('R: %.5g', Settings.tas.atan_readonly_r ~= nil and Settings.tas.atan_readonly_r or Settings.tas.atan_r),
+                    'TAS_ATAN_R_TOOLTIP',
+                    function()
+                        Settings.tas.atan_r = Settings.tas.atan_r + math.pow(10, Settings.atan_exp)
+                        if Settings.tas.atan_r > 1e5 then
+                            Settings.tas.atan_r = 99999
+                        elseif math.abs(Settings.tas.atan_r) < 1e-4 then
+                            Settings.tas.atan_r = 0
+                        end
+                    end,
+                    function()
+                        Settings.tas.atan_r = Settings.tas.atan_r - math.pow(10, Settings.atan_exp)
+                        if Settings.tas.atan_r < -1e5 then
+                            Settings.tas.atan_r = -99999
+                        elseif math.abs(Settings.tas.atan_r) < 1e-4 then
+                            Settings.tas.atan_r = 0
+                        end
+                    end)
 
 
-            atan_field(2,
-                string.format('D: %.5g', Settings.tas.atan_d),
-                'TAS_ATAN_D_TOOLTIP',
-                function()
-                    Settings.tas.atan_d = Settings.tas.atan_d + math.pow(10, Settings.atan_exp)
-                    if Settings.tas.atan_d >= 1e5 then
-                        Settings.tas.atan_d = 99999
-                    elseif math.abs(Settings.tas.atan_d) < 1e-4 then
-                        Settings.tas.atan_d = 0
-                    end
-                end,
-                function()
-                    Settings.tas.atan_d = Settings.tas.atan_d - math.pow(10, Settings.atan_exp)
-                    if Settings.tas.atan_d <= -1e5 then
-                        Settings.tas.atan_d = -99999
-                    elseif math.abs(Settings.tas.atan_d) < 1e-4 then
-                        Settings.tas.atan_d = 0
-                    end
-                end)
+                atan_field(2,
+                    string.format('D: %.5g', Settings.tas.atan_d),
+                    'TAS_ATAN_D_TOOLTIP',
+                    function()
+                        Settings.tas.atan_d = Settings.tas.atan_d + math.pow(10, Settings.atan_exp)
+                        if Settings.tas.atan_d >= 1e5 then
+                            Settings.tas.atan_d = 99999
+                        elseif math.abs(Settings.tas.atan_d) < 1e-4 then
+                            Settings.tas.atan_d = 0
+                        end
+                    end,
+                    function()
+                        Settings.tas.atan_d = Settings.tas.atan_d - math.pow(10, Settings.atan_exp)
+                        if Settings.tas.atan_d <= -1e5 then
+                            Settings.tas.atan_d = -99999
+                        elseif math.abs(Settings.tas.atan_d) < 1e-4 then
+                            Settings.tas.atan_d = 0
+                        end
+                    end)
 
-            atan_field(3,
-                'N: ' .. tostring(Settings.tas.atan_n),
-                'TAS_ATAN_N_TOOLTIP',
-                function() -- minimum change of 0.25
-                    Settings.tas.atan_n = math.max(0,
-                        Settings.tas.atan_n + math.pow(10, math.max(-0.6020599913279624, Settings.atan_exp)), 2)
-                end,
-                function()
-                    Settings.tas.atan_n = math.max(0,
-                        Settings.tas.atan_n - math.pow(10, math.max(-0.6020599913279624, Settings.atan_exp)), 2)
-                end)
+                atan_field(3,
+                    'N: ' .. tostring(Settings.tas.atan_n),
+                    'TAS_ATAN_N_TOOLTIP',
+                    function() -- minimum change of 0.25
+                        Settings.tas.atan_n = math.max(0,
+                            Settings.tas.atan_n + math.pow(10, math.max(-0.6020599913279624, Settings.atan_exp)), 2)
+                    end,
+                    function()
+                        Settings.tas.atan_n = math.max(0,
+                            Settings.tas.atan_n - math.pow(10, math.max(-0.6020599913279624, Settings.atan_exp)), 2)
+                    end)
 
-            atan_field(4,
-                'S: ' .. tostring(Settings.tas.atan_start),
-                'TAS_ATAN_S_TOOLTIP',
-                function() -- minimum change of 1
-                    Settings.tas.atan_start = math.max(0,
-                        Settings.tas.atan_start + math.pow(10, math.max(0, Settings.atan_exp)))
-                end,
-                function()
-                    Settings.tas.atan_start = math.max(0,
-                        Settings.tas.atan_start - math.pow(10, math.max(0, Settings.atan_exp)))
-                end)
+                atan_field(4,
+                    'S: ' .. tostring(Settings.tas.atan_start),
+                    'TAS_ATAN_S_TOOLTIP',
+                    function() -- minimum change of 1
+                        Settings.tas.atan_start = math.max(0,
+                            Settings.tas.atan_start + math.pow(10, math.max(0, Settings.atan_exp)))
+                    end,
+                    function()
+                        Settings.tas.atan_start = math.max(0,
+                            Settings.tas.atan_start - math.pow(10, math.max(0, Settings.atan_exp)))
+                    end)
+            end)
         end
 
         -- Shift elements down to make place for atan panel if atan strain is enabled.
