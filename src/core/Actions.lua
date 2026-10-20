@@ -118,8 +118,8 @@ end
 ---@return { name: string, value: boolean }[]
 local function angle_format_options()
     return {
-        { name = Locales.str('SETTINGS_VARWATCH_ANGLE_FORMAT_SHORT'), value = false },
-        { name = Locales.str('SETTINGS_VARWATCH_ANGLE_FORMAT_DEGREE'), value = true },
+        { name = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_SHORT, value = false },
+        { name = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_DEGREE, value = true },
     }
 end
 

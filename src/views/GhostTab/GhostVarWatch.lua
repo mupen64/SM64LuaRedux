@@ -20,7 +20,7 @@ local function get_mario_data()
 end
 
 local function entry(label_id, value)
-    return string.format('%s: %s', Locales.str(label_id), value)
+    return string.format('%s: %s', Locales.msg[label_id], value)
 end
 
 ---Formats a frame of ghost or object data as varwatch lines.
@@ -46,7 +46,7 @@ local function frame_varwatch_data(data, extra)
 end
 
 local function format_action(action)
-    return Locales.raw().ACTIONS[action] or (Locales.str('VARWATCH_UNKNOWN_ACTION') .. action)
+    return Locales.raw().ACTIONS[action] or (Locales.msg.VARWATCH_UNKNOWN_ACTION .. action)
 end
 
 ---@class GhostVarWatchData

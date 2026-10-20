@@ -34,7 +34,7 @@ local UID = UIDProvider.allocate_once('TAS', function(enum_next)
 end)
 
 return {
-    name = function() return Locales.str('TAS_TAB_NAME') end,
+    name = function() return Locales.msg.TAS_TAB_NAME end,
     draw = function()
         local theme = Styles.theme()
         local foreground_color = Drawing.foreground_color()
@@ -55,8 +55,8 @@ return {
         local _, meta = ugui.toggle_button({
             uid = UID.MovementModeMatchYaw,
             rectangle = grid_rect(0, 0, 4, 1),
-            text = Locales.str('MATCH_YAW'),
-            tooltip = Locales.str('TAS_MATCH_YAW_TOOLTIP'),
+            text = Locales.msg.MATCH_YAW,
+            tooltip = Locales.msg.TAS_MATCH_YAW_TOOLTIP,
             is_checked = Settings.tas.movement_mode == MovementModes.match_yaw,
         })
 
@@ -67,8 +67,8 @@ return {
         local _, meta = ugui.toggle_button({
             uid = UID.MovementModeReverseYaw,
             rectangle = grid_rect(4, 0, 4, 1),
-            text = Locales.str('REVERSE_YAW'),
-            tooltip = Locales.str('TAS_REVERSE_YAW_TOOLTIP'),
+            text = Locales.msg.REVERSE_YAW,
+            tooltip = Locales.msg.TAS_REVERSE_YAW_TOOLTIP,
             is_checked = Settings.tas.movement_mode == MovementModes.reverse_yaw,
         })
 
@@ -79,8 +79,8 @@ return {
         local _, meta = ugui.toggle_button({
             uid = UID.MovementModeMatchAngle,
             rectangle = grid_rect(0, 1, 2.5, 1),
-            text = Locales.str('MATCH_ANGLE'),
-            tooltip = Locales.str('TAS_MATCH_ANGLE_TOOLTIP'),
+            text = Locales.msg.MATCH_ANGLE,
+            tooltip = Locales.msg.TAS_MATCH_ANGLE_TOOLTIP,
             is_checked = Settings.tas.movement_mode == MovementModes.match_angle,
         })
 
@@ -92,8 +92,8 @@ return {
             uid = UID.DYaw,
             is_enabled = Settings.tas.movement_mode == MovementModes.match_angle,
             rectangle = grid_rect(2.5, 1, 2, 1),
-            text = Locales.str('DYAW'),
-            tooltip = Locales.str('TAS_DYAW_TOOLTIP'),
+            text = Locales.msg.DYAW,
+            tooltip = Locales.msg.TAS_DYAW_TOOLTIP,
             is_checked = Settings.tas.dyaw,
         })
         if dyaw_meta.signal_change == ugui.signal_change_states.started then
@@ -104,7 +104,7 @@ return {
             uid = UID.StrainLeft,
             rectangle = grid_rect(4.5, 1, 0.75, 1),
             text = '[icon:arrow_left]',
-            tooltip = Locales.str('TAS_STRAIN_LEFT_TOOLTIP'),
+            tooltip = Locales.msg.TAS_STRAIN_LEFT_TOOLTIP,
             is_checked = Settings.tas.strain_left,
         })
         if meta.signal_change == ugui.signal_change_states.started then
@@ -115,7 +115,7 @@ return {
             uid = UID.StrainRight,
             rectangle = grid_rect(5.25, 1, 0.75, 1),
             text = '[icon:arrow_right]',
-            tooltip = Locales.str('TAS_STRAIN_RIGHT_TOOLTIP'),
+            tooltip = Locales.msg.TAS_STRAIN_RIGHT_TOOLTIP,
             is_checked = Settings.tas.strain_right,
         })
         if meta.signal_change == ugui.signal_change_states.started then
@@ -128,14 +128,14 @@ return {
             rectangle = grid_rect(6, 1, 2, 1),
             places = 5,
             value = Settings.tas.goal_angle,
-            tooltip = Locales.str('TAS_GOAL_ANGLE_TOOLTIP'),
+            tooltip = Locales.msg.TAS_GOAL_ANGLE_TOOLTIP,
         }))
 
         local _, meta = ugui.toggle_button({
             uid = UID.D99,
             rectangle = grid_rect(0, 2, 2, 1),
-            text = Locales.str('D99'),
-            tooltip = Locales.str('TAS_D99_TOOLTIP'),
+            text = Locales.msg.D99,
+            tooltip = Locales.msg.TAS_D99_TOOLTIP,
             is_checked = Settings.tas.strain_speed_target,
         })
         if meta.signal_change == ugui.signal_change_states.started then
@@ -146,8 +146,8 @@ return {
             uid = UID.D99Always,
             is_enabled = Settings.tas.strain_speed_target,
             rectangle = grid_rect(2, 2, 2, 1),
-            text = Locales.str('D99_ALWAYS'),
-            tooltip = Locales.str('TAS_D99_ALWAYS_TOOLTIP'),
+            text = Locales.msg.D99_ALWAYS,
+            tooltip = Locales.msg.TAS_D99_ALWAYS_TOOLTIP,
             is_checked = Settings.tas.strain_always,
         })
         if meta.signal_change == ugui.signal_change_states.started then
@@ -157,8 +157,8 @@ return {
         local atan_strain, meta = ugui.toggle_button({
             uid = UID.AtanStrain,
             rectangle = Settings.tas.atan_strain and grid_rect(4, 2, 3, 1) or grid_rect(4, 2, 4, 1),
-            text = Locales.str('ATAN_STRAIN'),
-            tooltip = Locales.str('TAS_ATAN_STRAIN_TOOLTIP'),
+            text = Locales.msg.ATAN_STRAIN,
+            tooltip = Locales.msg.TAS_ATAN_STRAIN_TOOLTIP,
             is_checked = Settings.tas.atan_strain,
         })
         if meta.signal_change == ugui.signal_change_states.started then
@@ -172,8 +172,8 @@ return {
             Settings.tas.reverse_arc = ugui.toggle_button({
                 uid = UID.AtanStrainReverse,
                 rectangle = grid_rect(7, 2, 1, 1),
-                text = Locales.str('ATAN_STRAIN_REV'),
-                tooltip = Locales.str('TAS_ATAN_STRAIN_REV_TOOLTIP'),
+                text = Locales.msg.ATAN_STRAIN_REV,
+                tooltip = Locales.msg.TAS_ATAN_STRAIN_REV_TOOLTIP,
                 is_checked = Settings.tas.reverse_arc,
             })
         end
@@ -198,7 +198,7 @@ return {
                         uid = UID.AtanButtons + index * 2,
                         rectangle = grid_rect(x, 3.5, width / 2, 0.5),
                         text = '-',
-                        tooltip = Locales.str(tooltip_key),
+                        tooltip = Locales.msg[tooltip_key],
                     }) then
                     down_callback()
                 end
@@ -207,7 +207,7 @@ return {
                         uid = UID.AtanButtons + (index * 2 + 1),
                         rectangle = grid_rect(x + width / 2, 3.5, width / 2, 0.5),
                         text = '+',
-                        tooltip = Locales.str(tooltip_key),
+                        tooltip = Locales.msg[tooltip_key],
                     }) then
                     up_callback()
                 end
@@ -330,14 +330,14 @@ return {
             rectangle = grid_rect(4, YORG + 2, 1.5, 1),
             places = 2,
             value = Settings.tas.goal_mag,
-            tooltip = Locales.str('TAS_MAGNITUDE_TOOLTIP'),
+            tooltip = Locales.msg.TAS_MAGNITUDE_TOOLTIP,
         }))
 
         if ugui.button({
                 uid = UID.ResetMag,
                 rectangle = grid_rect(4, YORG + 3, 1.5, 1),
-                text = Locales.str('MAG_RESET'),
-                tooltip = Locales.str('TAS_MAG_RESET_TOOLTIP'),
+                text = Locales.msg.MAG_RESET,
+                tooltip = Locales.msg.TAS_MAG_RESET_TOOLTIP,
                 styler_mixin = {
                     font_size = theme.font_size * 0.9,
                 },
@@ -348,9 +348,9 @@ return {
         if ugui.button({
                 uid = UID.DustlessWalk,
                 rectangle = grid_rect(5.5, YORG + 3, 2.5, 1),
-                text = Locales.str('DUSTLESS_WALK'),
+                text = Locales.msg.DUSTLESS_WALK,
                 is_checked = Settings.tas.dustless_walk,
-                tooltip = Locales.str('TAS_DUSTLESS_WALK_TOOLTIP'),
+                tooltip = Locales.msg.TAS_DUSTLESS_WALK_TOOLTIP,
             }) then
             action.invoke(ACTION_SET_DUSTLESS_WALK)
         end
@@ -358,9 +358,9 @@ return {
         if ugui.button({
                 uid = UID.SpeedKick,
                 rectangle = grid_rect(5.5, YORG + 2, 2.5, 1),
-                text = Locales.str('SPDKICK'),
+                text = Locales.msg.SPDKICK,
                 is_checked = Settings.tas.maximize_airspeed,
-                tooltip = Locales.str('TAS_SPDKICK_TOOLTIP'),
+                tooltip = Locales.msg.TAS_SPDKICK_TOOLTIP,
             }) then
             action.invoke(ACTION_SET_SPDKICK)
         end

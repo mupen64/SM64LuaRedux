@@ -166,7 +166,7 @@ function CurrentSemanticWorkflowOverride()
 end
 
 return {
-    name = function() return Locales.str('SEMANTIC_WORKFLOW_TAB_NAME') end,
+    name = function() return Locales.msg.SEMANTIC_WORKFLOW_TAB_NAME end,
     draw = function()
         -- if we're showing any dialog, stop rendering anything else
         if SemanticWorkflowDialog ~= nil then
@@ -200,7 +200,7 @@ return {
                     uid = UID.ToggleHelp,
                     rectangle = grid_rect(7, 0, 1, 1),
                     text = '?',
-                    tooltip = Locales.str('SEMANTIC_WORKFLOW_HELP_SHOW_TOOL_TIP'),
+                    tooltip = Locales.msg.SEMANTIC_WORKFLOW_HELP_SHOW_TOOL_TIP,
                     is_enabled = Tabs[selected_tab_index].help_key ~= nil,
                 }
             ) then

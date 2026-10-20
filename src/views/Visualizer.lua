@@ -27,7 +27,7 @@ local SEPARATOR_ALPHA <const> = 0.1
 local MIN_FONT_FACTOR <const> = 0.5
 
 return {
-    name = function() return Locales.str('VISUALIZER_TAB_NAME') end,
+    name = function() return Locales.msg.VISUALIZER_TAB_NAME end,
     draw = function()
         local text_color = Drawing.foreground_color()
         local background_color = Styles.theme().background_color

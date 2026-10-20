@@ -23,7 +23,7 @@ return {
                         uid = UID.ToggleHelp,
                         rectangle = button_position,
                         text = '[icon:navigate_back]',
-                        tooltip = Locales.str('SEMANTIC_WORKFLOW_HELP_EXIT_TOOL_TIP'),
+                        tooltip = Locales.msg.SEMANTIC_WORKFLOW_HELP_EXIT_TOOL_TIP,
                         styler_mixin = { icon_size = 12 },
                     }
                 ) then
@@ -67,7 +67,7 @@ return {
                         rectangle = grid_rect(6, top, 0.5, 1),
                         text = '[icon:previous_page]',
                         is_enabled = page > 1,
-                        tooltip = Locales.str('SEMANTIC_WORKFLOW_HELP_PREV_PAGE'),
+                        tooltip = Locales.msg.SEMANTIC_WORKFLOW_HELP_PREV_PAGE,
                         styler_mixin = { icon_size = 12 },
                     }
                 ) then
@@ -80,7 +80,7 @@ return {
                         rectangle = grid_rect(6.5, top, 0.5, 1),
                         text = '[icon:next_page]',
                         is_enabled = page < #pages,
-                        tooltip = Locales.str('SEMANTIC_WORKFLOW_HELP_NEXT_PAGE'),
+                        tooltip = Locales.msg.SEMANTIC_WORKFLOW_HELP_NEXT_PAGE,
                         styler_mixin = { icon_size = 12 },
                     }
                 ) then

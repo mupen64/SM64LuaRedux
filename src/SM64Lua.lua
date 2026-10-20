@@ -218,13 +218,13 @@ local function draw_navbar()
     local preset_picker_rect = grid_rect(5.5, 16, 2.5, 1)
 
     local preset_items = lualinq.select(Presets.persistent.presets, function(_, i)
-        return Locales.str('PRESET') .. i
+        return Locales.msg.PRESET .. i
     end)
-    preset_items[#preset_items + 1] = Locales.str('PRESET') .. (#Presets.persistent.presets + 1)
+    preset_items[#preset_items + 1] = Locales.msg.PRESET .. (#Presets.persistent.presets + 1)
 
     local preset_context_menu = {
-        { text = Locales.str('GENERIC_RESET') },
-        { text = Locales.str('PRESET_CONTEXT_MENU_DELETE_ALL') },
+        { text = Locales.msg.GENERIC_RESET },
+        { text = Locales.msg.PRESET_CONTEXT_MENU_DELETE_ALL },
     }
     local preset_index, preset_meta = ugui.carrousel_button({
         uid = UID.PresetIndex,
@@ -285,7 +285,7 @@ local function atdrawd2d()
     WorldVisualizer.draw()
     MiniVisualizer.draw()
     GhostTab_draw_ghost_overlay(
-        views[Settings.tab_index].name() == Locales.str('SEMANTIC_WORKFLOW_TAB_NAME') and 6 or 0
+        views[Settings.tab_index].name() == Locales.msg.SEMANTIC_WORKFLOW_TAB_NAME and 6 or 0
     )
     Notifications.draw()
 

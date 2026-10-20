@@ -69,7 +69,7 @@ function GhostTab_draw_ghost_overlay(left_shift)
 end
 
 return {
-    name = function() return Locales.str('GHOST_TAB_NAME') end,
+    name = function() return Locales.msg.GHOST_TAB_NAME end,
     draw = function()
         local data = ugui.tabcontrol({
             uid = UID.TabControl,
