@@ -124,7 +124,8 @@ end
 local function interpolate_vectors_to_int(a, b, f)
     local result = {}
     for k, v in pairs(a) do
-        result[k] = math.floor(v + (b[k] - v) * f)
+        local target = b[k] or v
+        result[k] = math.floor(v + (target - v) * f)
     end
     return result
 end
