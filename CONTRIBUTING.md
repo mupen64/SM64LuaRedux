@@ -18,7 +18,7 @@ Any group of rules with an identical heading specified within this document is t
 
 # Code Style
 
-Code formatting must abide by the `.vscode/settings.json` file.
+Code formatting must abide by the `.luarc` file.
 
 It's recommended to use the [sumneko Lua VSCode extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) for development, as it understands and applies the formatting config.
 
