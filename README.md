@@ -26,6 +26,7 @@ The [SM64 Lua Redux Docs](https://mupen64.com/docs/redux) contains information a
 
 - Themes
 - Arctan straining
+- Ghost playback and recording
 - RNG
 - Timer
 - Customizable ramwatch
