@@ -58,6 +58,7 @@ Settings = {
     atan_exp = 0,
     format_decimal_points = 4,
     format_angles_degrees = false,
+    format_angles_hau = false,
     worldviz_enabled = false,
     truncate_effective_angle = false,
     active_style_index = 2,

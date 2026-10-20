@@ -190,9 +190,10 @@ This action cannot be undone.
     SETTINGS_VARWATCH_ANGLE_FORMAT = 'Angle formatting',
     SETTINGS_VARWATCH_ANGLE_FORMAT_SHORT = 'Short',
     SETTINGS_VARWATCH_ANGLE_FORMAT_DEGREE = 'Degree',
+    SETTINGS_VARWATCH_ANGLE_FORMAT_HAU = 'HAU',
     SETTINGS_VARWATCH_DECIMAL_POINTS = 'Decimal points',
     SETTINGS_VARWATCH_ANGLE_FORMAT_TOOLTIP =
-    'The formatting style for angle variables.\n    Short: Formats angles like signed shorts (0-65535)\n    Degree: Formats angles in degrees (0-360)',
+    'The formatting style for angle variables.\n    Short: Formats angles like signed shorts (0-65535)\n    Degree: Formats angles in degrees (0-360)\n    HAU: Short value divided by 16',
     SETTINGS_VARWATCH_DECIMAL_POINTS_TOOLTIP = 'The maximum number of decimal places displayed in numbers.',
     SETTINGS_VARWATCH_SPD_EFFICIENCY = 'Speed Efficiency Visualization',
     SETTINGS_VARWATCH_SPD_EFFICIENCY_PERCENTAGE = 'Percentage',

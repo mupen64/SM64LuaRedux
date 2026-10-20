@@ -166,6 +166,7 @@ Locales = {}
 ---@field public SETTINGS_VARWATCH_ANGLE_FORMAT_TOOLTIP string
 ---@field public SETTINGS_VARWATCH_ANGLE_FORMAT_SHORT string
 ---@field public SETTINGS_VARWATCH_ANGLE_FORMAT_DEGREE string
+---@field public SETTINGS_VARWATCH_ANGLE_FORMAT_HAU string
 ---@field public SETTINGS_VARWATCH_DECIMAL_POINTS string
 ---@field public SETTINGS_VARWATCH_DECIMAL_POINTS_TOOLTIP string
 ---@field public SETTINGS_MEMORY_FILE_SELECT string

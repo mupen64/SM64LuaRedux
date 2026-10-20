@@ -118,11 +118,12 @@ local function option_names(options)
 end
 
 ---Returns the angle formatting options, localized to the current locale.
----@return { name: string, value: boolean }[]
+---@return { name: string, value: integer }[]
 local function angle_format_options()
     return {
-        { name = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_SHORT, value = false },
-        { name = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_DEGREE, value = true },
+        { name = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_SHORT, value = 1 },
+        { name = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_DEGREE, value = 2 },
+        { name = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_HAU, value = 3 },
     }
 end
 
@@ -670,7 +671,7 @@ actions[#actions + 1] = wrap_params({
             get_initial_value = function()
                 local options = angle_format_options()
                 for i = 1, #options, 1 do
-                    if options[i].value == Settings.format_angles_degrees then
+                    if options[i].value == (Settings.format_angles_hau and 3 or Settings.format_angles_degrees and 2 or 1) then
                         return options[i].name
                     end
                 end
@@ -693,7 +694,8 @@ actions[#actions + 1] = wrap_params({
         local options = angle_format_options()
         local index = option_index(option_names(options), params.format)
         if index then
-            Settings.format_angles_degrees = options[index].value
+            Settings.format_angles_degrees = options[index].value == 2
+            Settings.format_angles_hau = options[index].value == 3
         end
     end,
 })

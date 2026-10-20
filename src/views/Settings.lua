@@ -389,12 +389,13 @@ local varwatch_items = {
             local formats = {
                 Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_SHORT,
                 Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_DEGREE,
+                Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_HAU,
             }
             local new_format_index, meta = ugui.carrousel_button({
                 uid = UID.AngleFormat,
                 rectangle = rect,
                 items = formats,
-                selected_index = Settings.format_angles_degrees and 2 or 1,
+                selected_index = Settings.format_angles_hau and 3 or Settings.format_angles_degrees and 2 or 1,
                 tooltip = Locales.msg.SETTINGS_VARWATCH_ANGLE_FORMAT_TOOLTIP,
             })
             if meta.signal_change == ugui.signal_change_states.started then

@@ -10,7 +10,9 @@ Formatter = {}
 ---@param value number The value to be formatted
 ---@return string The value's string representation
 Formatter.angle = function(value)
-    if Settings.format_angles_degrees then
+    if Settings.format_angles_hau then
+        return tostring(MoreMaths.round(value / 16, Settings.format_decimal_points))
+    elseif Settings.format_angles_degrees then
         return string.format('%sdeg',
             MoreMaths.round(ugui.internal.remap(value, 0, 65536, 0, 360), Settings.format_decimal_points))
     else
