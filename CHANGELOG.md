@@ -24,3 +24,4 @@ Even if you don't need the new functionality, your TASes will automatically beco
 - Fixed malformed presets preventing startup
 - Fixed .99 sometimes crossing the speed-drag threshold.
 - Fixed arctan value labels overflowing their available space.
+- Fixed the semantic workflow help text not wrapping.

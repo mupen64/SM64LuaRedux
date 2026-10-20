@@ -39,11 +39,13 @@ return {
                 font_name = theme.font_name,
                 align_x = ugui.alignment.start,
                 align_y = ugui.alignment.start,
+                wrap = true,
             })
             ugui.label({
                 uid = UID.HelpPageHeading,
                 rectangle = grid_rect(0, 0.666, 8, 1),
                 text = pages[page]['HEADING'],
+                wrap = true,
                 color = foreground_color,
                 font_size = theme.font_size * 2,
                 font_name = theme.font_name,
@@ -54,6 +56,7 @@ return {
                 uid = UID.HelpPageText,
                 rectangle = grid_rect(0, 1.8, 8, 1),
                 text = pages[page]['TEXT'],
+                wrap = true,
                 color = foreground_color,
                 font_size = theme.font_size,
                 font_name = theme.font_name,
