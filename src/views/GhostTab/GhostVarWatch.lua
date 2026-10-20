@@ -1,7 +1,7 @@
 --
 -- Copyright (c) 2026, Mupen64 maintainers.
 --
--- SPDX-License-Identifier: GPL-2.0-or-later
+-- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
 local function get_mario_data()
@@ -154,7 +154,7 @@ local function ghost_varwatch_data(ghost)
         -- display all information for Mario
         for _, variable in ipairs(GHOST_RECORDABLE_VARIABLES) do
             lines[#lines + 1] = entry(variable.locale, variable.format(variable.read()))
-        end 
+        end
         return frame_varwatch_data(get_mario_data(), lines)
     end
     local data = Ghosts.get_ghost_data(ghost, Memory.current.global_timer)

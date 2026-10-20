@@ -1,7 +1,7 @@
 --
 -- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
--- SPDX-License-Identifier: GPL-2.0-or-later
+-- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
 ---@class InputListGui : Gui The control that displays and selects the selected sheet's sections.
