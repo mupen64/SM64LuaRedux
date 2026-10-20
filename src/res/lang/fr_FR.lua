@@ -164,6 +164,8 @@ Cette action est irréversible.
     SETTINGS_VARWATCH_TAB_NAME = 'Varwatch',
     SETTINGS_MEMORY_TAB_NAME = 'Mémoire',
     SETTINGS_VISUALS_STYLE = 'Style',
+    SETTINGS_VISUALS_LIGHT_STYLE = 'Style clair',
+    SETTINGS_VISUALS_DARK_STYLE = 'Style sombre',
     SETTINGS_VISUALS_LOCALE = 'Langue',
     SETTINGS_VISUALS_NOTIFICATIONS = 'Notifications',
     SETTINGS_VISUALS_NOTIFICATIONS_BUBBLE = 'Bulle',

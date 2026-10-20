@@ -4,9 +4,11 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
-local UID = UIDProvider.allocate_once('SettingsV5', function(enum_next)
+local UID = UIDProvider.allocate_once('SettingsV6', function(enum_next)
     return {
         ActiveStyle = enum_next(),
+        LightStyle = enum_next(),
+        DarkStyle = enum_next(),
         Locale = enum_next(),
         NotificationStyle = enum_next(),
         RepaintThrottle = enum_next(),
@@ -16,7 +18,7 @@ local UID = UIDProvider.allocate_once('SettingsV5', function(enum_next)
         InteractionGroup = enum_next(),
         VisualGroupLabel = enum_next(),
         InteractionGroupLabel = enum_next(),
-        VisualItemLabelBase = enum_next(4),
+        VisualItemLabelBase = enum_next(6),
         InteractionItemLabelBase = enum_next(2),
         LoadMapFile = enum_next(),
         Region = enum_next(),
@@ -50,13 +52,47 @@ local visual_items = {
             local new_active_style_index, meta = ugui.combobox({
                 uid = UID.ActiveStyle,
                 rectangle = rect,
-                items = Styles.theme_names(),
-                selected_index = Settings.active_style_index,
+                items = Styles.style_options(),
+                selected_index = Settings.active_style_index + 1,
             })
 
             if meta.signal_change == ugui.signal_change_states.ended then
                 action.invoke(ACTION_SETTINGS_SET_STYLE, nil, nil, {
-                    style = Styles.theme_names()[new_active_style_index],
+                    style = Styles.style_options()[new_active_style_index],
+                })
+            end
+        end,
+    },
+    {
+        visible = function() return Settings.active_style_index == 0 end,
+        text = function() return Locales.msg.SETTINGS_VISUALS_LIGHT_STYLE end,
+        func = function(rect)
+            local index, meta = ugui.combobox({
+                uid = UID.LightStyle,
+                rectangle = rect,
+                items = Styles.theme_names(),
+                selected_index = Settings.light_style_index,
+            })
+            if meta.signal_change == ugui.signal_change_states.ended then
+                action.invoke(ACTION_SETTINGS_SET_LIGHT_STYLE, nil, nil, {
+                    style = Styles.theme_names()[index],
+                })
+            end
+        end,
+    },
+    {
+        visible = function() return Settings.active_style_index == 0 end,
+        text = function() return Locales.msg.SETTINGS_VISUALS_DARK_STYLE end,
+        func = function(rect)
+            local index, meta = ugui.combobox({
+                uid = UID.DarkStyle,
+                rectangle = rect,
+                items = Styles.theme_names(),
+                selected_index = Settings.dark_style_index,
+            })
+            if meta.signal_change == ugui.signal_change_states.ended then
+                action.invoke(ACTION_SETTINGS_SET_DARK_STYLE, nil, nil, {
+                    style = Styles.theme_names()[index],
                 })
             end
         end,
@@ -155,6 +191,10 @@ local interaction_items = {
 }
 
 local function draw_setting_item(item, y, label_uid)
+    if item.visible and not item.visible() then
+        return y
+    end
+
     local theme = Styles.theme()
     local foreground_color = Drawing.foreground_color()
 

@@ -38,6 +38,8 @@ ACTION_RESET_PRESET = ACTION_PRESET .. 'Reset to Default'
 ACTION_DELETE_ALL_PRESETS = ACTION_PRESET .. 'Delete All'
 ACTION_SETTINGS = ROOT .. 'Settings ---'
 ACTION_SETTINGS_SET_STYLE = ACTION_SETTINGS .. ' > Set Style...'
+ACTION_SETTINGS_SET_LIGHT_STYLE = ACTION_SETTINGS .. ' > Set Light Style...'
+ACTION_SETTINGS_SET_DARK_STYLE = ACTION_SETTINGS .. ' > Set Dark Style...'
 ACTION_SETTINGS_SET_LANGUAGE = ACTION_SETTINGS .. ' > Set Language...'
 ACTION_SETTINGS_TOGGLE_CONSOLE_NOTIFICATIONS = ACTION_SETTINGS .. ' > Toggle Console Notifications'
 ACTION_SETTINGS_SET_FF_FPS = ACTION_SETTINGS .. ' > Set Fast-Forward FPS... ---'
@@ -449,35 +451,49 @@ actions[#actions + 1] = wrap_params({
     end,
 })
 
-actions[#actions + 1] = wrap_params({
-    path = ACTION_SETTINGS_SET_STYLE,
-    params = {
-        {
-            key = 'style',
-            name = 'Style',
-            get_initial_value = function()
-                return Styles.theme_names()[Settings.active_style_index]
-            end,
-            get_hints = function(value)
-                return option_hints(Styles.theme_names(), value)
-            end,
-            validator = function(value)
-                if option_index(Styles.theme_names(), value) then
-                    return nil
-                end
-
-                return 'Unknown style.'
-            end,
-        },
-    },
-    on_press = function(params)
-        local index = option_index(Styles.theme_names(), params.style)
-        if index then
-            Settings.active_style_index = index
-            Styles.update_style()
+local function register_style_action(path, setting, index_offset)
+    local function names()
+        if index_offset == 1 then
+            return Styles.style_options()
         end
-    end,
-})
+
+        return Styles.theme_names()
+    end
+
+    actions[#actions + 1] = wrap_params({
+        path = path,
+        params = {
+            {
+                key = 'style',
+                name = 'Style',
+                get_initial_value = function()
+                    return names()[Settings[setting] + index_offset]
+                end,
+                get_hints = function(value)
+                    return option_hints(names(), value)
+                end,
+                validator = function(value)
+                    if option_index(names(), value) then
+                        return nil
+                    end
+
+                    return 'Unknown style.'
+                end,
+            },
+        },
+        on_press = function(params)
+            local index = option_index(names(), params.style)
+            if index then
+                Settings[setting] = index - index_offset
+                Styles.update_style()
+            end
+        end,
+    })
+end
+
+register_style_action(ACTION_SETTINGS_SET_STYLE, 'active_style_index', 1)
+register_style_action(ACTION_SETTINGS_SET_LIGHT_STYLE, 'light_style_index', 0)
+register_style_action(ACTION_SETTINGS_SET_DARK_STYLE, 'dark_style_index', 0)
 
 actions[#actions + 1] = wrap_params({
     path = ACTION_SETTINGS_SET_LANGUAGE,

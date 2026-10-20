@@ -249,6 +249,7 @@ local function draw_navbar()
 end
 
 local function atdrawd2d()
+    Styles.refresh_system_style()
     d2d.set_target_fps(emu.get_ff() and Settings.ff_fps or nil)
 
     if d2d and d2d.clear then
