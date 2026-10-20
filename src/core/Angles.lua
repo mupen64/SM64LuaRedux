@@ -3,8 +3,6 @@
 --
 -- SPDX-License-Identifier: GPL-2.0-or-later
 --
--- Trig tables are sourced from decomp under CC0 1.0
---
 
 Angles = {
 	COUNT = 7784,
