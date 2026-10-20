@@ -310,7 +310,7 @@ local function atdrawd2d()
     end
     if Settings.tab_index ~= previous_tab_index then
         local forward_distance = (Settings.tab_index - previous_tab_index) % #views
-        view_transition_x = forward_distance <= #views / 2 and -10 or 10
+        view_transition_x = forward_distance <= #views / 2 and 10 or -10
         view_out_transition.tick = ugui.transition.fly({ x = -view_transition_x, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }).tick
         previous_tab_index = Settings.tab_index
     end
