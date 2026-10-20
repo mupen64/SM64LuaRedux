@@ -43,6 +43,6 @@
     "lowercase-global"
   ],
   "workspace.library": [
-    "lib"
+    "vendor"
   ]
 }

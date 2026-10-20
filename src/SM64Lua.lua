@@ -9,19 +9,19 @@ styles_path = folder .. 'res\\styles\\'
 locales_path = folder .. 'res\\lang\\'
 views_path = folder .. 'views\\'
 core_path = folder .. 'core\\'
-lib_path = folder .. '..\\lib\\'
+vendor_path = folder .. '..\\vendor\\'
 processors_path = folder .. 'processors\\'
 
 ---@module 'breitbandgraphics-amalgamated'
-BreitbandGraphics = dofile(lib_path .. 'breitbandgraphics-amalgamated.lua')
+BreitbandGraphics = dofile(vendor_path .. 'breitbandgraphics-amalgamated.lua')
 
 ---@module 'ugui-amalgamated'
-ugui = dofile(lib_path .. 'ugui-amalgamated.lua')
+ugui = dofile(vendor_path .. 'ugui-amalgamated.lua')
 
 ---@module 'linq'
-lualinq = dofile(lib_path .. 'linq.lua')
+lualinq = dofile(vendor_path .. 'linq.lua')
 
-json = dofile(lib_path .. 'json.lua')
+json = dofile(vendor_path .. 'json.lua')
 
 dofile(styles_path .. 'base_style.lua')
 dofile(core_path .. 'UIDProvider.lua')
