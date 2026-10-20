@@ -8,7 +8,6 @@ Styles = {}
 
 local style_dir_names = {
     'windows-11',
-    'windows-11-v2',
     'windows-11-dark',
     'windows-10',
     'windows-10-dark',
