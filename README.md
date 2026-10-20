@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="128" align="center" src="https://github.com/Mupen64-Rewrite/SM64LuaRedux/assets/48759429/4c3ac7b9-ba24-401c-b074-9ba364f0295a">
+  <img width="128" align="center" src="assets/logo.webp">
 </p>
 
 <h1 align="center">
