@@ -310,8 +310,7 @@ local function draw_group(group, y, content_uid)
         ugui.panel({
             uid = content_uid,
             rectangle = { x = 0, y = 0, width = Drawing.size.width, height = Drawing.size.height },
-            in_transition = ugui.transition.fly({ x = -5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }),
-            out_transition = ugui.transition.fly({ x = 5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }),
+            transition = ugui.transition.fly({ x = 0, y = -5, duration = Settings.animations == 'fast' and 0.1 or nil }),
         }, function()
             for item_index = 1, #group.items, 1 do
                 y = draw_setting_item(group.items[item_index], y, group.item_label_uid_base + item_index - 1)
