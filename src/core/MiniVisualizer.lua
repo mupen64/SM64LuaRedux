@@ -1,5 +1,5 @@
 --
--- Copyright (c) 2025, Mupen64 maintainers.
+-- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
 -- SPDX-License-Identifier: GPL-2.0-or-later
 --
@@ -27,7 +27,7 @@ MiniVisualizer.draw = function()
     ugui.standard_styler.draw_raised_frame({
         _render_rect = Drawing.map_rect(grid_rect_abs(3, 14, 5, 2)),
     }, ugui.visual_states.normal)
-    
+
     ugui.joystick({
         uid = UID.Joystick,
         rectangle = grid_rect_abs(0, 14, 3, 3),

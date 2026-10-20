@@ -1,6 +1,6 @@
- 
+
 --
--- Copyright (c) 2025, Mupen64 maintainers.
+-- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
 -- SPDX-License-Identifier: GPL-2.0-or-later
 --
@@ -260,4 +260,3 @@ function __impl:set_base_sheet(sheet)
     self._base_sheet = sheet
     self._savestate = nil
 end
-
