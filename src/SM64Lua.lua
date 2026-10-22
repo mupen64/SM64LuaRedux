@@ -4,6 +4,13 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
+Redux = {
+    _VERSION = 'next',
+    _URL = 'https://codeberg.org/mupen64/SM64LuaRedux',
+    _DESCRIPTION = 'Powerful SM64 TASing utility',
+    _LICENSE = 'GPL-3',
+}
+
 folder = debug.getinfo(1).source:sub(2):match('(.*\\)')
 styles_path = folder .. 'res\\styles\\'
 locales_path = folder .. 'res\\lang\\'
