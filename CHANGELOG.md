@@ -135,15 +135,15 @@ Thanks to Kieran for the awesome contribution! 🤗
 
 Summary
 
-This release updates SM64 Lua Redux to use the latest version of [ugui](https://github.com/mupen64/ugui), fixing a focus-related bug.
+This release updates SM64 Lua Redux to use the latest version of [ugui](https://mupen64.com/ugui), fixing a focus-related bug.
 
 ## [5.1.3] - 2025-11-10
 
-This release updates SM64 Lua Redux to use the latest version of [ugui](https://github.com/mupen64/ugui), fixing a bug causing numberboxes to not work.
+This release updates SM64 Lua Redux to use the latest version of [ugui](https://mupen64.com/ugui), fixing a bug causing numberboxes to not work.
 
 ## [5.1.2] - 2025-10-30
 
-This release updates SM64 Lua Redux to use the latest version of [ugui](https://github.com/mupen64/ugui).
+This release updates SM64 Lua Redux to use the latest version of [ugui](https://mupen64.com/ugui).
 
 There should be no noticeable changes in functionality, so please report regressions if there are any.
 
@@ -208,8 +208,6 @@ Thanks to @FramePerfection for designing and implementing the Semantic Workflow 
 
 Watch [Frame's Semantic Workflow tutorial](https://youtu.be/h5SwIaGlbIA) or use the help button in the Semantic Workflow tab for guidance surrounding the feature.
 
-<img width="1300" height="814" alt="image" src="https://github.com/user-attachments/assets/21b9e889-462f-4cea-93fa-2f1c1d65bf5e" />
-
 ### ✨ Features
 
 - Semantic Workflow (#33)
@@ -226,8 +224,6 @@ Watch [Frame's Semantic Workflow tutorial](https://youtu.be/h5SwIaGlbIA) or use 
 ## [3.1.0] - 2025-03-16
 
 This update revamps the settings and preset UI, while adding some small things here and there and fixing lots of bugs.
-
-![image](https://github.com/user-attachments/assets/28396169-7f63-4e17-b296-33a6aa05df4a)
 
 ### Features
 - Dumping: Add movie start frame and movie path to dumps
@@ -303,8 +299,6 @@ This update revamps the settings and preset UI, while adding some small things h
 - Timer: Automatic/Manual toggle not working as expected
 - Views/HotkeySettings: Hotkey confirm text overlapping buttons
 
-**Full Changelog**: https://github.com/Mupen64-Rewrite/SM64LuaRedux/compare/3.0.0...3.1.0
-
 ## [3.1.0-rc2] - 2025-03-03
 
 > [!WARNING]
@@ -370,14 +364,10 @@ This update revamps the settings and preset UI, while adding some small things h
 - TAS: Joystick value text being invisible
 - Views/HotkeySettings: Hotkey confirm text overlapping buttons
 
-**Full Changelog**: https://github.com/Mupen64-Rewrite/SM64LuaRedux/compare/3.1.0-rc1...3.1.0-rc2
-
 ## [3.1.0-rc1] - 2025-01-19
 
 > [!WARNING]
 > This update is a release candidate and may not be on-par with the final release's quality.
-
-![grafik](https://github.com/user-attachments/assets/ca99a594-1c04-49ee-a324-ce7822cef4e6)
 
 This update revamps the settings and preset UI, while adding some small things here and there and fixing lots of bugs.
 
@@ -422,22 +412,18 @@ This update revamps the settings and preset UI, while adding some small things h
 - PianoRoll: Joystick tips not being scaled down
 - TAS: Joystick value text being invisible 
 
-**Full Changelog**: https://github.com/Mupen64-Rewrite/SM64LuaRedux/compare/3.0.0...3.1.0-rc1
-
 ## [3.0.0] - 2024-11-07
 
 This update introduces the piano roll (courtesy of @FramePerfection), a new settings experience, and many bugfixes.
 
 ## What's Changed
-* Use correct pitch variable by @crackhex in https://github.com/Mupen64-Rewrite/SM64LuaRedux/pull/24
-* Add play mode and timestop variables, pitch and yaw vel, and correct variables for other versions by @crackhex in https://github.com/Mupen64-Rewrite/SM64LuaRedux/pull/25
-* Add piano roll by @FramePerfection in https://github.com/Mupen64-Rewrite/SM64LuaRedux/pull/23
+* Use correct pitch variable by @crackhex in https://codeberg.org/mupen64/SM64LuaRedux/pull/24
+* Add play mode and timestop variables, pitch and yaw vel, and correct variables for other versions by @crackhex in https://codeberg.org/mupen64/SM64LuaRedux/pull/25
+* Add piano roll by @FramePerfection in https://codeberg.org/mupen64/SM64LuaRedux/pull/23
 
 ## New Contributors
-* @crackhex made their first contribution in https://github.com/Mupen64-Rewrite/SM64LuaRedux/pull/24
-* @FramePerfection made their first contribution in https://github.com/Mupen64-Rewrite/SM64LuaRedux/pull/23
-
-**Full Changelog**: https://github.com/Mupen64-Rewrite/SM64LuaRedux/compare/2.0.1...3.0.0
+* @crackhex made their first contribution in https://codeberg.org/mupen64/SM64LuaRedux/pull/24
+* @FramePerfection made their first contribution in https://codeberg.org/mupen64/SM64LuaRedux/pull/23
 
 ## [2.0.1] - 2024-06-14
 
@@ -454,12 +440,10 @@ This update introduces the piano roll (courtesy of @FramePerfection), a new sett
 - Improve autodetect default settings
 
 ### What's Changed
-* Arctan and .99 fix, support for Japan,Shindou and Europe by @sm64expert in https://github.com/Mupen64-Rewrite/SM64LuaRedux/pull/16
+* Arctan and .99 fix, support for Japan,Shindou and Europe by @sm64expert in https://codeberg.org/mupen64/SM64LuaRedux/pull/16
 
 ### New Contributors
-* @sm64expert made their first contribution in https://github.com/Mupen64-Rewrite/SM64LuaRedux/pull/16
-
-**Full Changelog**: https://github.com/Mupen64-Rewrite/SM64LuaRedux/compare/1.9.0...2.0.0
+* @sm64expert made their first contribution in https://codeberg.org/mupen64/SM64LuaRedux/pull/16
 
 ## [1.9.0] - 2024-02-11
 
@@ -481,10 +465,6 @@ Hotfix for mag circle-related bugs
 - Add "wallkicker" (automatic firsties)
 - Improved settings page layout
 
-**Full Changelog**: https://github.com/Mupen64-Rewrite/SM64LuaRedux/compare/1.7.0...1.8.0
-
-![grafik](https://github.com/Mupen64-Rewrite/SM64LuaRedux/assets/48759429/90b572db-9ae9-4afb-934b-929d7403e8a6)
-
 ## [1.7.0] - 2024-01-08
 
 ### Noteworthy changes
@@ -494,37 +474,25 @@ Hotfix for mag circle-related bugs
 - Styling improvements
 - 1.1.7 compatibility
 
-![grafik](https://github.com/Mupen64-Rewrite/SM64LuaRedux/assets/48759429/ea4ce00b-8cc0-4a58-867b-f77ef67a3990)
-
 ## [1.6.0] - 2023-12-01
 
 ## [1.5.0] - 2023-11-18
-
-**Full Changelog**: https://github.com/Mupen64-Rewrite/SM64LuaRedux/compare/1.4.0...1.5.0
 
 ## [1.4.0] - 2023-11-12
 
 ## [1.3.0] - 2023-10-28
 
-![grafik](https://github.com/Mupen64-Rewrite/SM64LuaRedux/assets/48759429/c900d866-2bb2-41b6-864a-d6d4f20b5218)
-
 ## [1.2.0] - 2023-10-23
-
-![grafik](https://github.com/Mupen64-Rewrite/SM64LuaRedux/assets/48759429/2ad04367-844f-4c0b-a890-fa1aece75e03)
 
 ## [1.1.0] - 2023-10-18
 
 ### What's new?
 
-- [Fix Windows 10 dark listboxes having incorrect background color](https://github.com/Mupen64-Rewrite/SM64LuaRedux/commit/c45196954dadfcfaa4f567a549c815481a78e0c6)
-- [Clean up unused code, refactor movement mode selection](https://github.com/Mupen64-Rewrite/SM64LuaRedux/commit/63763458663504d37281e49a2f1bd00e67ee67c6)
-- [Refactor input handling, fix combobox list layering](https://github.com/Aurumaker72/mupen-lua-ugui/commit/f5980b47d32fd8518e2c9e04b0b921d0cc9df693)
-- [Make more fields internal, refactor styler and renderer DI, simplify combobox list dropdown](https://github.com/Aurumaker72/mupen-lua-ugui/commit/12e2e14d87b02539e24f5e79f995bac2adb9afb1)
-- [Add hittesting ignoring for topmost controls](https://github.com/Aurumaker72/mupen-lua-ugui/commit/ff90d0062529c27ec82268aa921586f3aed9c2e7)
-- [Fix topmost controls obeying ignored hittest regions](https://github.com/Aurumaker72/mupen-lua-ugui/commit/abbf25c83c58cd45763ca9b2fc990e9a8d32e66f)
-
-![grafik](https://github.com/Mupen64-Rewrite/SM64LuaRedux/assets/48759429/65d31b8b-953a-4b7f-9f27-df3aa4732900)
+- Fix Windows 10 dark listboxes having incorrect background color
+- Clean up unused code, refactor movement mode selection
+- Refactor input handling, fix combobox list layering
+- Make more fields internal, refactor styler and renderer DI, simplify combobox list dropdown
+- Add hittesting ignoring for topmost controls
+- Fix topmost controls obeying ignored hittest regions
 
 ## [1.0.0] - 2023-10-17
-
-![grafik](https://github.com/Mupen64-Rewrite/SM64LuaRedux/assets/48759429/7550d469-13c0-4b5e-867f-4a64cd078595)
