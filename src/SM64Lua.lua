@@ -87,7 +87,13 @@ local processors = {
 
 Notifications = dofile(Redux.VIEWS_PATH .. 'Notifications.lua')
 
-ugui_environment = {}
+---@type UguiEnvironment
+ugui_environment = {
+    mouse_position = { x = 0, y = 0 },
+    key_events = {},
+    mouse_events = {},
+}
+---@type MouseEventArgs[]
 local stored_mouse_events = {}
 
 -- Flag keeping track of whether atinput has fired for one time
@@ -278,15 +284,12 @@ local function atdrawd2d()
 
     VarWatch_update()
 
-    local focused = emu.ismainwindowinforeground()
-
     ugui_environment = {
         mouse_position = {
             x = keys.xmouse,
             y = keys.ymouse,
         },
         mouse_events = stored_mouse_events,
-        is_primary_down = keys.leftclick and focused,
         key_events = key_events,
         shift = keys.shift,
         window_size = {
