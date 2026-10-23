@@ -10,7 +10,6 @@ local UID = UIDProvider.allocate_once('SettingsV6', function(enum_next)
         LightStyle = enum_next(),
         DarkStyle = enum_next(),
         Locale = enum_next(),
-        NotificationStyle = enum_next(),
         Animations = enum_next(),
         RepaintThrottle = enum_next(),
         EnableManualOnJoystickInteract = enum_next(),
@@ -142,27 +141,7 @@ local visual_items = {
             end
         end,
     },
-    {
-        text = function() return Locales.msg.SETTINGS_VISUALS_NOTIFICATIONS end,
-        func = function(rect)
-            local notification_styles = {
-                Locales.msg.SETTINGS_VISUALS_NOTIFICATIONS_BUBBLE,
-                Locales.msg.SETTINGS_VISUALS_NOTIFICATIONS_CONSOLE,
-            }
 
-            local _, meta = ugui.carrousel_button({
-                uid = UID.NotificationStyle,
-                rectangle = rect,
-                items = notification_styles,
-                selected_index = Settings.notification_style,
-                tooltip = Locales.msg.SETTINGS_VISUALS_NOTIFICATIONS_TOOLTIP,
-            })
-
-            if meta.signal_change == ugui.signal_change_states.started then
-                action.invoke(ACTION_SETTINGS_TOGGLE_CONSOLE_NOTIFICATIONS)
-            end
-        end,
-    },
     {
         text = function() return Locales.msg.SETTINGS_VISUALS_FF_FPS end,
         func = function(rect)

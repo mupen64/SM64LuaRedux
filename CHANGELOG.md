@@ -2,6 +2,10 @@
 
 TBD
 
+### ✨ Features
+
+- Changed notification system to use Mupen's native toasts.
+
 ## [7.0.0] - 2026-10-20
 
 This release adds crazy ghost-related features, map file loading support, and even improves the accuracy of computed angles!

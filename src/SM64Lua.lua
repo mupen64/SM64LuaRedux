@@ -85,7 +85,6 @@ local processors = {
     semantic_workflow.readback,
 }
 
-Notifications = dofile(Redux.VIEWS_PATH .. 'Notifications.lua')
 
 ---@type UguiEnvironment
 ugui_environment = {
@@ -305,7 +304,6 @@ local function atdrawd2d()
     GhostTab_draw_ghost_overlay(
         views[Settings.tab_index].name() == Locales.msg.SEMANTIC_WORKFLOW_TAB_NAME and 6 or 0
     )
-    Notifications.draw()
 
     BreitbandGraphics.fill_rectangle({
         x = Drawing.initial_size.width,
