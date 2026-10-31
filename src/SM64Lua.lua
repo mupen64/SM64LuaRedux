@@ -265,8 +265,44 @@ local previous_tab_index = Settings.tab_index
 local view_transition_x = -5
 local view_out_transition = ugui.transition.fly({ x = 5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil })
 
+local main_paint_registered = false
+local main_paint_cleared = false
+local function at_main_paint()
+    painter.current():clear({ r = 0, g = 0, b = 0, a = 0 })
+    if not Settings.mini_visualizer and not WorldVisualizer.is_enabled() then
+        main_paint_cleared = true
+        return
+    end
+
+    main_paint_cleared = false
+    painter.set_target_fps(emu.get_ff() and Settings.ff_fps or nil)
+    WorldVisualizer.draw()
+    MiniVisualizer.draw()
+end
+
+local function update_main_paint_registration()
+    local enabled = Settings.mini_visualizer or WorldVisualizer.is_enabled()
+    if not enabled then
+        if main_paint_registered and main_paint_cleared then
+            emu.main_window():atpaint(at_main_paint, true)
+            main_paint_registered = false
+            main_paint_cleared = false
+        end
+        return
+    end
+
+    main_paint_cleared = false
+    if main_paint_registered then
+        return
+    end
+
+    emu.main_window():atpaint(at_main_paint)
+    main_paint_registered = true
+end
+
+
 local function at_paint()
-    Drawing.update_size()
+    Drawing.resize_to_scale()
     ugui.PREFERS_REDUCED_MOTION = Settings.animations == 'disabled'
     view_out_transition.duration = Settings.animations == 'fast' and 0.1 or 0.25
     Styles.refresh_system_style()
@@ -331,6 +367,7 @@ local function at_paint()
     key_events = {}
 
     execute_defer_draw_queue()
+    update_main_paint_registration()
 end
 
 local function at_loadstate()
@@ -344,7 +381,8 @@ emu.atloadstate(at_loadstate)
 emu.atinput(at_input)
 emu.atvi(at_vi)
 Drawing.window:atpaint(at_paint)
-emu.atinterval(Drawing.resize_to_scale)
+
+update_main_paint_registration()
 emu.atstop(function()
     Presets.save()
     BreitbandGraphics.free()
