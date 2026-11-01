@@ -75,6 +75,10 @@ local views = {
     dofile(Redux.VIEWS_PATH .. 'GhostTab/Main.lua'),
 }
 
+function cycle_tab(offset)
+    Settings.tab_index = (Settings.tab_index - 1 + offset) % #views + 1
+end
+
 local semantic_workflow = dofile(Redux.PROCESSORS_PATH .. 'SemanticWorkflow.lua')
 local processors = {
     semantic_workflow.transform,
