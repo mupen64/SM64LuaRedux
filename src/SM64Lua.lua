@@ -268,11 +268,11 @@ end
 
 local previous_tab_index = Settings.tab_index
 local view_transition_x = -5
-local view_out_transition = ugui.transition.fly({ x = 5, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil })
+local view_out_transition = ugui.transition.fly({ x = 5, y = 0, duration = 0.1 })
 
 local function atdrawd2d()
     ugui.PREFERS_REDUCED_MOTION = Settings.animations == 'disabled'
-    view_out_transition.duration = Settings.animations == 'fast' and 0.1 or 0.25
+    view_out_transition.duration = 0.1
     Styles.refresh_system_style()
     d2d.set_target_fps(emu.get_ff() and Settings.ff_fps or nil)
 
@@ -324,14 +324,14 @@ local function atdrawd2d()
     if Settings.tab_index ~= previous_tab_index then
         local forward_distance = (Settings.tab_index - previous_tab_index) % #views
         view_transition_x = forward_distance <= #views / 2 and 10 or -10
-        view_out_transition.tick = ugui.transition.fly({ x = -view_transition_x, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }).tick
+        view_out_transition.tick = ugui.transition.fly({ x = -view_transition_x, y = 0, duration = 0.1 }).tick
         previous_tab_index = Settings.tab_index
     end
 
     ugui.panel({
         uid = UID.ViewPanels + Settings.tab_index - 1,
         rectangle = { x = 0, y = 0, width = Drawing.size.width, height = Drawing.size.height },
-        in_transition = ugui.transition.fly({ x = view_transition_x, y = 0, duration = Settings.animations == 'fast' and 0.1 or nil }),
+        in_transition = ugui.transition.fly({ x = view_transition_x, y = 0, duration = 0.1 }),
         out_transition = view_out_transition,
     }, function()
         views[Settings.tab_index].draw()

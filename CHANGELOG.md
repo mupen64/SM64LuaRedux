@@ -5,6 +5,7 @@ This is a development version.
 ## ✨ Features
 
 - Changed notification system to use Mupen's native toasts.
+- Changed animation behavior to have faster animations by default.
 - Added actions for tab cycling.
 
 ## ⚡ Performance
