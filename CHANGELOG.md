@@ -15,6 +15,7 @@ This is a development version.
 ## 🐞 Bugfixes
 
 - Fixed increment angle action not wrapping the angle correctly
+- Fixed "System" animation mode not respecting user preference
 
 # 7.0.0
 

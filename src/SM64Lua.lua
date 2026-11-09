@@ -272,6 +272,7 @@ local view_out_transition = ugui.transition.fly({ x = 5, y = 0, duration = 0.1 }
 
 local function atdrawd2d()
     ugui.PREFERS_REDUCED_MOTION = Settings.animations == 'disabled'
+        or (Settings.animations == 'system' and emu.get_pref('reduced_motion'))
     view_out_transition.duration = 0.1
     Styles.refresh_system_style()
     d2d.set_target_fps(emu.get_ff() and Settings.ff_fps or nil)
