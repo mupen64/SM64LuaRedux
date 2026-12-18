@@ -848,6 +848,7 @@ Engine.scale_inputs_to_magnitude = function(input, goal_mag, maximize_airspeed, 
 			z = Memory.current.floor_normal_z,
 		}
 		local v0 = Memory.current.mario_f_speed
+        local floor_type = Memory.current.floor_type
 
 		-- disallow inputs that kickup dust particles.
 		-- score based on the magnitude and how close it is to the goal angle
