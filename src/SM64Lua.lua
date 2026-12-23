@@ -357,10 +357,28 @@ local function at_loadstate()
     Memory.update_previous()
 end
 
+local restart_gc = setmetatable({}, {
+    __close = function()
+        collectgarbage('restart')
+    end,
+})
+
+---@param callback fun()
+---@return fun()
+local function with_gc_paused(callback)
+    return function()
+        local gc_guard<close> = collectgarbage('isrunning') and restart_gc
+        if gc_guard then
+            collectgarbage('stop')
+        end
+        callback()
+    end
+end
+
 emu.atloadstate(at_loadstate)
 emu.atinput(at_input)
-emu.atvi(at_vi)
-emu.atdrawd2d(atdrawd2d)
+emu.atvi(with_gc_paused(at_vi))
+emu.atdrawd2d(with_gc_paused(atdrawd2d))
 emu.atstop(function()
     Presets.save()
     Drawing.size_down()

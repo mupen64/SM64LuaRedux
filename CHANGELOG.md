@@ -11,6 +11,7 @@ This is a development version.
 ## ⚡ Performance
 
 - Improved memory reading performance.
+- Improved general performance.
 
 ## 🐞 Bugfixes
 
