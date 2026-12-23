@@ -1,0 +1,185 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <defs>
+    <clipPath id="textbox-focused-clip">
+      <path d="M75,11 H78 V12 H79 V15 H78 V16 H75 V15 H74 V12 H75 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Buttons (9-slice frames, x=1..12) -->
+  <g id="buttons" stroke-width="1">
+    <rect x="1.5" y="1.5" width="10" height="8" rx="1.5" fill="#FDFDFD" stroke="#BABABA"/>
+    <rect x="1.5" y="12.5" width="10" height="8" rx="1.5" fill="#E0EEF9" stroke="#0078D4"/>
+    <rect x="1.5" y="23.5" width="10" height="8" rx="1.5" fill="#CCE4F7" stroke="#005499"/>
+    <rect x="1.5" y="34.5" width="10" height="8" rx="1.5" fill="#F9F9F9" stroke="#E9E9E9"/>
+    <rect x="1.5" y="45.5" width="10" height="8" rx="3.8" fill="#FDFDFD" stroke="#0078D4"/>
+    <rect x="1.5" y="56.5" width="10" height="8" rx="3.8" fill="#FDFDFD" stroke="#0078D4"/>
+  </g>
+
+  <!-- Vertical trackbar thumbs (x=14..25) -->
+  <g id="trackbar-thumbs-vertical">
+    <polygon points="14,1 25,1 25,15 20,20 19,20 14,15" fill="#0078D7"/>
+    <polygon points="14,20 25,20 25,34 20,39 19,39 14,34" fill="#171717"/>
+    <polygon points="14,39 25,39 25,53 20,58 19,58 14,53" fill="#CCCCCC"/>
+    <polygon points="14,58 25,58 25,72 20,77 19,77 14,72" fill="#0078D7"/>
+    <polygon points="14,77 25,77 25,91 20,96 19,96 14,91" fill="#CCCCCC"/>
+  </g>
+
+  <!-- Horizontal trackbar thumbs (x=26..45) -->
+  <g id="trackbar-thumbs-horizontal">
+    <polygon points="26,1 40,1 45,6 45,7 40,12 26,12" fill="#0078D7"/>
+    <polygon points="26,12 40,12 45,17 45,18 40,23 26,23" fill="#171717"/>
+    <polygon points="26,23 40,23 45,28 45,29 40,34 26,34" fill="#CCCCCC"/>
+    <polygon points="26,34 40,34 45,39 45,40 40,45 26,45" fill="#0078D7"/>
+    <polygon points="26,45 40,45 45,50 45,51 40,56 26,56" fill="#CCCCCC"/>
+  </g>
+
+  <!-- Scrollbar thumbs (x=36..42) -->
+  <g id="scrollbar-thumbs" fill="#858585">
+    <rect x="38" y="66" width="2" height="11" rx="0.5"/>
+    <rect x="36" y="77" width="6" height="11" rx="2"/>
+    <rect x="36" y="88" width="6" height="11" rx="2"/>
+    <rect x="36" y="110" width="6" height="11" rx="2"/>
+  </g>
+
+  <!-- Trackbar channel 3x3 (x=48..51, y=1..4) -->
+  <g id="trackbar-channel">
+    <rect x="48" y="1" width="3" height="3" fill="#D6D6D6"/>
+    <rect x="49" y="2" width="1" height="1" fill="#E7EAEA"/>
+  </g>
+
+  <!-- Radio buttons (x=52..65, y=1..105) -->
+  <g id="radio-buttons">
+    <!-- Unchecked: normal, hover, pressed, disabled -->
+    <circle cx="58.5" cy="7.5" r="6" fill="#F3F3F3" stroke="#626262" stroke-width="1"/>
+    <circle cx="58.5" cy="20.5" r="6" fill="#EAEAEA" stroke="#626262" stroke-width="1"/>
+    <circle cx="58.5" cy="33.5" r="6" fill="#E2E2E2" stroke="#C3C3C3" stroke-width="1"/>
+    <circle cx="58.5" cy="33.5" r="1.8" fill="#FFFFFF"/>
+    <circle cx="58.5" cy="46.5" r="6" fill="#F9F9F9" stroke="#C3C3C3" stroke-width="1"/>
+    <!-- Checked: normal, hover, pressed, disabled -->
+    <circle cx="58.5" cy="59.5" r="6.5" fill="#005FB8"/>
+    <circle cx="58.5" cy="59.5" r="2.4" fill="#FFFFFF"/>
+    <circle cx="58.5" cy="72.5" r="6.5" fill="#196EBF"/>
+    <circle cx="58.5" cy="72.5" r="3.0" fill="#FFFFFF"/>
+    <circle cx="58.5" cy="85.5" r="6.5" fill="#327EC5"/>
+    <circle cx="58.5" cy="85.5" r="1.9" fill="#FFFFFF"/>
+    <circle cx="58.5" cy="98.5" r="6.5" fill="#C3C3C3"/>
+    <circle cx="58.5" cy="98.5" r="2.4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Combo / tall button frames (x=66..73, y=1..85) -->
+  <g id="combo-frames" stroke-width="1">
+    <rect x="66.5" y="1.5" width="6" height="20" rx="1.2" fill="#FDFDFD" stroke="#D2D2D2"/>
+    <line x1="68" y1="21.5" x2="71" y2="21.5" stroke="#BCBCBC"/>
+    <rect x="66.5" y="22.5" width="6" height="20" rx="1.2" fill="#E5F1FB" stroke="#0078D4"/>
+    <line x1="68" y1="42.5" x2="71" y2="42.5" stroke="#006CBE"/>
+    <rect x="66.5" y="43.5" width="6" height="20" rx="1.2" fill="#CCE4F7" stroke="#005FB7"/>
+    <rect x="66.5" y="64.5" width="6" height="20" rx="1.2" fill="#FAFAFA" stroke="#EAEAEA"/>
+  </g>
+
+  <!-- Textbox 5x5 9-slice frames (x=74..79, y=1..21) -->
+  <g id="textbox-frames">
+    <!-- Normal -->
+    <path d="M75,1 H78 V2 H79 V5 H78 V6 H75 V5 H74 V2 H75 Z" fill="#DDDDDD"/>
+    <rect x="75" y="2" width="3" height="3" fill="#FEFEFE"/>
+    <line x1="75" y1="5.5" x2="78" y2="5.5" stroke="#838383" stroke-width="1"/>
+    <!-- Hover -->
+    <path d="M75,6 H78 V7 H79 V10 H78 V11 H75 V10 H74 V7 H75 Z" fill="#DDDDDD"/>
+    <rect x="75" y="7" width="3" height="3" fill="#FAFAFA"/>
+    <line x1="75" y1="10.5" x2="78" y2="10.5" stroke="#838383" stroke-width="1"/>
+    <!-- Focused -->
+    <g clip-path="url(#textbox-focused-clip)">
+      <path d="M75,11 H78 V12 H79 V15 H78 V16 H75 V15 H74 V12 H75 Z" fill="#DDDDDD"/>
+      <rect x="75" y="12" width="3" height="3" fill="#FFFFFF"/>
+      <rect x="74" y="14" width="5" height="2" fill="#0078D7"/>
+    </g>
+    <!-- Disabled -->
+    <path d="M75,16 H78 V17 H79 V20 H78 V21 H75 V20 H74 V17 H75 Z" fill="#E0E0E0"/>
+    <rect x="75" y="17" width="3" height="3" fill="#FBFBFB"/>
+  </g>
+
+  <!-- Small list/group frames & accent swatch (x=80..86, y=1..13) -->
+  <g id="small-frames">
+    <rect x="80.5" y="1.5" width="2" height="2" rx="0.5" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+    <rect x="80.5" y="4.5" width="2" height="2" fill="#FFFFFF" stroke="#171717" stroke-width="1"/>
+    <rect x="80.5" y="7.5" width="2" height="2" fill="#FFFFFF" stroke="#0078D7" stroke-width="1"/>
+    <rect x="80.5" y="10.5" width="2" height="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1"/>
+    <rect x="83" y="1" width="3" height="4" rx="0.6" fill="#0078D7"/>
+  </g>
+
+  <!-- Checkboxes (x=86..99, y=1..261) -->
+  <g id="checkboxes">
+    <!-- Unchecked (0..3) -->
+    <rect x="86.5" y="1.5" width="12" height="12" rx="3" fill="#F3F3F3" stroke="#626262" stroke-width="1"/>
+    <rect x="86.5" y="14.5" width="12" height="12" rx="3" fill="#EAEAEA" stroke="#626262" stroke-width="1"/>
+    <rect x="86.5" y="27.5" width="12" height="12" rx="3" fill="#E2E2E2" stroke="#C3C3C3" stroke-width="1"/>
+    <rect x="86.5" y="40.5" width="12" height="12" rx="3" fill="#F9F9F9" stroke="#C3C3C3" stroke-width="1"/>
+
+    <!-- Checked (4..7) -->
+    <rect x="86" y="53" width="13" height="13" rx="3.5" fill="#005FB8"/>
+    <path d="M89.2 59.7 L91.4 61.9 L95.6 57.7" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="86" y="66" width="13" height="13" rx="3.5" fill="#196EBF"/>
+    <path d="M89.2 72.7 L91.4 74.9 L95.6 70.7" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="86" y="79" width="13" height="13" rx="3.5" fill="#327EC5"/>
+    <path d="M89.2 85.7 L91.4 87.9 L95.6 83.7" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="86" y="92" width="13" height="13" rx="3.5" fill="#C3C3C3"/>
+    <path d="M89.2 98.7 L91.4 100.9 L95.6 96.7" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Indeterminate (8..11) -->
+    <rect x="86" y="105" width="13" height="13" rx="3.5" fill="#005FB8"/>
+    <line x1="90" y1="111.5" x2="95" y2="111.5" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"/>
+    <rect x="86" y="118" width="13" height="13" rx="3.5" fill="#196EBF"/>
+    <line x1="90" y1="124.5" x2="95" y2="124.5" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"/>
+    <rect x="86" y="131" width="13" height="13" rx="3.5" fill="#327EC5"/>
+    <line x1="90" y1="137.5" x2="95" y2="137.5" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="86" y="144" width="13" height="13" rx="3.5" fill="#C3C3C3"/>
+    <line x1="90" y1="150.5" x2="95" y2="150.5" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"/>
+
+    <!-- Checked alt (12..15) -->
+    <rect x="86" y="157" width="13" height="13" rx="3.5" fill="#005FB8"/>
+    <path d="M89.2 163.7 L91.4 165.9 L95.6 161.7" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="86" y="170" width="13" height="13" rx="3.5" fill="#196EBF"/>
+    <path d="M89.2 176.7 L91.4 178.9 L95.6 174.7" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="86" y="183" width="13" height="13" rx="3.5" fill="#327EC5"/>
+    <path d="M89.2 189.7 L91.4 191.9 L95.6 187.7" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="86" y="196" width="13" height="13" rx="3.5" fill="#C3C3C3"/>
+    <path d="M89.2 202.7 L91.4 204.9 L95.6 200.7" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cross / X (16..19) -->
+    <rect x="86" y="209" width="13" height="13" rx="3.5" fill="#005FB8"/>
+    <path d="M90 213 L95 218 M95 213 L90 218" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round"/>
+    <rect x="86" y="222" width="13" height="13" rx="3.5" fill="#196EBF"/>
+    <path d="M90 226 L95 231 M95 226 L90 231" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round"/>
+    <rect x="86" y="235" width="13" height="13" rx="3.5" fill="#327EC5"/>
+    <path d="M90 239 L95 244 M95 239 L90 244" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1" stroke-linecap="round"/>
+    <rect x="86" y="248" width="13" height="13" rx="3.5" fill="#C3C3C3"/>
+    <path d="M90 252 L95 257 M95 252 L90 257" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round"/>
+  </g>
+
+  <!-- Chevron arrows (y=171..261) -->
+  <g id="arrows" fill="none" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left arrows -->
+    <path d="M21.5 172.5 L18 176 L21.5 179.5" stroke="#A2A2A2"/>
+    <path d="M40.5 172.5 L37 176 L40.5 179.5" stroke="#333333"/>
+    <path d="M59.5 172.5 L56 176 L59.5 179.5" stroke="#000000"/>
+    <path d="M78.5 172.5 L75 176 L78.5 179.5" stroke="#333333"/>
+    <!-- Right arrows -->
+    <path d="M19.5 185.5 L23 189 L19.5 192.5" stroke="#333333"/>
+    <path d="M38.5 185.5 L42 189 L38.5 192.5" stroke="#000000"/>
+    <path d="M57.5 185.5 L61 189 L57.5 192.5" stroke="#333333"/>
+    <path d="M76.5 185.5 L80 189 L76.5 192.5" stroke="#A2A2A2"/>
+    <!-- Down arrows -->
+    <path d="M59.5 199.5 L63 203 L66.5 199.5" stroke="#333333"/>
+    <path d="M59.5 218.5 L63 222 L66.5 218.5" stroke="#000000"/>
+    <path d="M59.5 237.5 L63 241 L66.5 237.5" stroke="#333333"/>
+    <path d="M59.5 256.5 L63 260 L66.5 256.5" stroke="#A2A2A2"/>
+    <!-- Up arrows -->
+    <path d="M73.5 202.5 L77 199 L80.5 202.5" stroke="#A2A2A2"/>
+    <path d="M73.5 221.5 L77 218 L80.5 221.5" stroke="#333333"/>
+    <path d="M73.5 240.5 L77 237 L80.5 240.5" stroke="#000000"/>
+    <path d="M73.5 259.5 L77 256 L80.5 259.5" stroke="#333333"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
-local theme = get_base_style()
+local theme = get_base_style('neptune')
 
 theme.background_color = { r = 24, g = 27, b = 40 }
 theme.textbox.selection = ugui.color_source_to_rgba8('#6EE4E7')

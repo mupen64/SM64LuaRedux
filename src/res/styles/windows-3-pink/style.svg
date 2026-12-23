@@ -1,0 +1,344 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <defs>
+    <!-- Small Windows 3.1 pink beveled button (normal & hover) -->
+    <g id="small-pink-btn">
+      <path d="M2,1 H10 V2 H11 V3 H12 V9 H11 V10 H3 V9 H2 V8 H1 V2 H2 Z" fill="#000000"/>
+      <rect x="2" y="2" width="7" height="6" fill="#ffb2ff"/>
+      <polygon points="9,2 10,2 10,8 2,8 2,7 3,7 3,6 8,6 8,3 9,3" fill="#966996"/>
+      <rect x="4" y="4" width="4" height="2" fill="#d278d2"/>
+    </g>
+
+    <!-- Focus-frame Win10-style small button -->
+    <g id="small-focus-btn">
+      <rect x="1" y="0" width="11" height="9" fill="#0078d7"/>
+      <rect x="3" y="2" width="7" height="5" fill="#e1e1e1"/>
+    </g>
+
+    <!-- Vertical downward slider thumb (11x19) -->
+    <polygon id="v-slider" points="0,0 11,0 11,14 6,19 5,19 0,14"/>
+
+    <!-- Horizontal rightward slider thumb (19x11) -->
+    <polygon id="h-slider" points="0,0 14,0 19,5 19,6 14,11 0,11"/>
+
+    <!-- Directional chevrons -->
+    <polyline id="chev-left" points="4.8,1.2 1.0,5 4.8,8.8" fill="none" stroke-width="1.05" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polyline id="chev-right" points="1.2,1.2 5.0,5 1.2,8.8" fill="none" stroke-width="1.05" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polyline id="chev-down" points="1.2,1.2 5,5.0 8.8,1.2" fill="none" stroke-width="1.05" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polyline id="chev-up" points="1.2,4.8 5,1.0 8.8,4.8" fill="none" stroke-width="1.05" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <!-- Checkbox checkmark & cross -->
+    <polyline id="checkmark" points="1.8,6.2 4.8,9.2 10.9,3.1" fill="none" stroke-width="1.35" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polyline id="checkmark-alt" points="1.6,5.8 4.4,8.6 10.5,2.5" fill="none" stroke-width="1.35" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <g id="x-mark" fill="none" stroke-width="0.85" stroke-linecap="butt">
+      <line x1="2.55" y1="2.55" x2="10.45" y2="10.45"/>
+      <line x1="10.45" y1="2.55" x2="2.55" y2="10.45"/>
+    </g>
+  </defs>
+
+  <!-- Left column: small buttons (x=1..12, y=1..65) -->
+  <g id="left-buttons">
+    <!-- Normal -->
+    <use href="#small-pink-btn" x="0" y="0"/>
+    <!-- Hover -->
+    <use href="#small-pink-btn" x="0" y="11"/>
+    <!-- Pressed -->
+    <g id="small-pink-btn-pressed">
+      <path d="M3,24 H11 V25 H12 V31 H11 V32 H3 V31 H2 V25 H3 Z" fill="#000000"/>
+      <rect x="3" y="25" width="7" height="6" fill="#ffaaff"/>
+      <polygon points="10,25 11,25 11,31 3,31 3,30 4,30 4,29 9,29 9,26 10,26" fill="#930a91"/>
+      <rect x="5" y="27" width="4" height="2" fill="#d01bce"/>
+    </g>
+    <!-- Disabled -->
+    <g id="small-pink-btn-disabled">
+      <path d="M2,34 H11 V35 H12 V42 H11 V43 H2 V42 H1 V35 H2 Z" fill="#1f111f"/>
+      <rect x="2" y="35" width="8" height="7" fill="#442e44"/>
+      <polygon points="10,35 11,35 11,42 2,42 2,41 3,41 3,40 9,40 9,36 10,36" fill="#321a31"/>
+      <rect x="4" y="37" width="5" height="3" fill="#381e38"/>
+    </g>
+    <!-- Focus states -->
+    <use href="#small-focus-btn" x="0" y="45"/>
+    <use href="#small-focus-btn" x="0" y="56"/>
+  </g>
+
+  <!-- Vertical slider thumbs (x=14..25, y=1..96) -->
+  <g id="vertical-sliders">
+    <use href="#v-slider" x="14" y="1" fill="#0078d7"/>
+    <use href="#v-slider" x="14" y="20" fill="#171717"/>
+    <use href="#v-slider" x="14" y="39" fill="#cccccc"/>
+    <use href="#v-slider" x="14" y="58" fill="#0078d7"/>
+    <use href="#v-slider" x="14" y="77" fill="#cccccc"/>
+  </g>
+
+  <!-- Horizontal slider thumbs (x=26..45, y=1..56) -->
+  <g id="horizontal-sliders">
+    <use href="#h-slider" x="26" y="1" fill="#0078d7"/>
+    <use href="#h-slider" x="26" y="12" fill="#171717"/>
+    <use href="#h-slider" x="26" y="23" fill="#cccccc"/>
+    <use href="#h-slider" x="26" y="34" fill="#0078d7"/>
+    <use href="#h-slider" x="26" y="45" fill="#cccccc"/>
+  </g>
+
+  <!-- Pink/purple/gray Windows 3.1 beveled buttons (x=30..47, y=66..121) -->
+  <g id="pink-buttons">
+    <!-- Normal (y=66..77) -->
+    <g transform="translate(30, 66)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#000000"/>
+      <rect x="2" y="1" width="12" height="9" fill="#e263e2"/>
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#890087"/>
+      <rect x="3" y="3" width="1" height="1" fill="#c826c8"/>
+      <rect x="4" y="3" width="9" height="1" fill="#840081"/>
+      <rect x="13" y="3" width="1" height="1" fill="#490047"/>
+      <rect x="4" y="4" width="9" height="3" fill="#b803b6"/>
+      <rect x="3" y="7" width="1" height="1" fill="#c826c8"/>
+      <rect x="4" y="7" width="9" height="1" fill="#840081"/>
+      <rect x="13" y="7" width="1" height="1" fill="#490047"/>
+    </g>
+    <!-- Hover (y=77..88) -->
+    <g transform="translate(30, 77)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#010101"/>
+      <rect x="2" y="1" width="12" height="9" fill="#ff9cff"/>
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#9f169d"/>
+      <rect x="3" y="3" width="1" height="1" fill="#ff5fff"/>
+      <rect x="4" y="3" width="9" height="1" fill="#b104ae"/>
+      <rect x="13" y="3" width="1" height="1" fill="#630160"/>
+      <rect x="4" y="4" width="9" height="3" fill="#d520d3"/>
+      <rect x="3" y="7" width="1" height="1" fill="#ff5fff"/>
+      <rect x="4" y="7" width="9" height="1" fill="#b104ae"/>
+      <rect x="13" y="7" width="1" height="1" fill="#630160"/>
+    </g>
+    <!-- Pressed (y=88..99) -->
+    <g transform="translate(30, 88)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#000000"/>
+      <rect x="2" y="1" width="12" height="9" fill="#c748c7"/>
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#31002f"/>
+      <rect x="3" y="3" width="1" height="1" fill="#9b149b"/>
+      <rect x="4" y="3" width="9" height="1" fill="#2e002c"/>
+      <rect x="13" y="3" width="1" height="1" fill="#090008"/>
+      <rect x="4" y="4" width="9" height="3" fill="#6d006b"/>
+      <rect x="3" y="7" width="1" height="1" fill="#9b149b"/>
+      <rect x="4" y="7" width="9" height="1" fill="#2e002c"/>
+      <rect x="13" y="7" width="1" height="1" fill="#090008"/>
+    </g>
+    <!-- Flat bar (y=99..110) -->
+    <g transform="translate(30, 99)">
+      <rect x="0" y="0" width="1" height="11" fill="#ff9cff"/>
+      <rect x="1" y="0" width="15" height="11" fill="#890087"/>
+      <rect x="16" y="0" width="1" height="11" fill="#31002f"/>
+    </g>
+    <!-- Disabled (y=110..121) -->
+    <g transform="translate(30, 110)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#000000"/>
+      <rect x="2" y="1" width="12" height="9" fill="#979797"/>
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#383838"/>
+      <rect x="3" y="3" width="1" height="1" fill="#595959"/>
+      <rect x="4" y="3" width="9" height="1" fill="#171717"/>
+      <rect x="13" y="3" width="1" height="1" fill="#0c0c0c"/>
+      <rect x="4" y="4" width="9" height="3" fill="#4e4e4e"/>
+      <rect x="3" y="7" width="1" height="1" fill="#595959"/>
+      <rect x="4" y="7" width="9" height="1" fill="#171717"/>
+      <rect x="13" y="7" width="1" height="1" fill="#0c0c0c"/>
+    </g>
+  </g>
+
+  <!-- Tiny 3x3 frame element (x=48..51, y=1..4) -->
+  <g id="tiny-frame-left">
+    <rect x="48" y="1" width="3" height="3" fill="#6f5b77"/>
+    <path d="M48,1 H50 V2 H49 V3 H48 Z" fill="#2d022b"/>
+    <rect x="49" y="2" width="1" height="1" fill="#2a2a2a"/>
+  </g>
+
+  <!-- Radio buttons (x=52..65, y=1..105) -->
+  <g id="radio-buttons">
+    <!-- Unchecked -->
+    <circle cx="58.5" cy="7.5" r="6" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+    <circle cx="58.5" cy="20.5" r="6" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
+    <circle cx="58.5" cy="33.5" r="6" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+    <circle cx="58.5" cy="46.5" r="6" fill="#ffffff" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
+    <!-- Checked -->
+    <g>
+      <circle cx="58.5" cy="59.5" r="6" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+      <circle cx="58.5" cy="59.5" r="3.45" fill="#333333"/>
+    </g>
+    <g>
+      <circle cx="58.5" cy="72.5" r="6" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
+      <circle cx="58.5" cy="72.5" r="3.45" fill="#0078d7"/>
+    </g>
+    <g>
+      <circle cx="58.5" cy="85.5" r="6" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+      <circle cx="58.5" cy="85.5" r="3.45" fill="#005499"/>
+    </g>
+    <g>
+      <circle cx="58.5" cy="98.5" r="6" fill="#ffffff" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
+      <circle cx="58.5" cy="98.5" r="3.45" fill="#cccccc"/>
+    </g>
+  </g>
+
+  <!-- Scrollbar thumbs (x=66..73, y=1..85) -->
+  <g id="scrollbar-thumbs">
+    <rect x="66.5" y="1.5" width="6" height="20" fill="#e1e1e1" stroke="#adadad" stroke-width="1"/>
+    <rect x="66.5" y="22.5" width="6" height="20" fill="#e5f1fb" stroke="#0078d7" stroke-width="1"/>
+    <rect x="66.5" y="43.5" width="6" height="20" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+    <rect x="66.5" y="64.5" width="6" height="20" fill="#cccccc" stroke="#bfbfbf" stroke-width="1"/>
+  </g>
+
+  <!-- Small 5x5 & 3x3 bevel frames and diamond (x=74..86, y=1..21) -->
+  <g id="small-bevel-frames">
+    <!-- 5x5 box 0 (y=1..6) -->
+    <g transform="translate(74, 1)">
+      <rect x="0" y="0" width="5" height="5" fill="#be8dd3"/>
+      <path d="M0,0 H4 V1 H1 V4 H0 Z" fill="#2d022b"/>
+      <rect x="1" y="1" width="3" height="3" fill="#6f5b77"/>
+      <path d="M1,1 H3 V2 H2 V3 H1 Z" fill="#000000"/>
+      <rect x="2" y="2" width="1" height="1" fill="#2a2a2a"/>
+    </g>
+    <!-- 5x5 box 1 (y=6..11) -->
+    <g transform="translate(74, 6)">
+      <rect x="0" y="0" width="5" height="5" fill="#ecbbff"/>
+      <path d="M0,0 H4 V1 H1 V4 H0 Z" fill="#20001e"/>
+      <rect x="1" y="1" width="3" height="3" fill="#836f8b"/>
+      <path d="M1,1 H3 V2 H2 V3 H1 Z" fill="#000000"/>
+      <rect x="2" y="2" width="1" height="1" fill="#262626"/>
+    </g>
+    <!-- 5x5 box 2 (y=11..16) -->
+    <g transform="translate(74, 11)">
+      <rect x="0" y="0" width="5" height="5" fill="#b685cb"/>
+      <rect x="0" y="0" width="4" height="4" fill="#4d3955"/>
+      <path d="M0,0 H4 V1 H3 V3 H1 V4 H0 Z" fill="#000000"/>
+    </g>
+    <!-- 5x5 box 3 (y=16..21) -->
+    <g transform="translate(74, 16)">
+      <rect x="0" y="0" width="5" height="5" fill="#a4a4a4"/>
+      <path d="M0,0 H4 V1 H1 V4 H0 Z" fill="#131313"/>
+      <rect x="1" y="1" width="3" height="3" fill="#646464"/>
+      <path d="M1,1 H3 V2 H2 V3 H1 Z" fill="#000000"/>
+      <rect x="2" y="2" width="1" height="1" fill="#2a2a2a"/>
+    </g>
+    <!-- Four 3x3 mini bevels (x=80..83, y=1..13) -->
+    <g id="mini-bevel-3x3" transform="translate(80, 1)">
+      <rect x="0" y="0" width="3" height="3" fill="#bc6dba"/>
+      <path d="M0,0 H3 V1 H1 V2 H0 Z" fill="#2d022b"/>
+      <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    </g>
+    <use href="#mini-bevel-3x3" x="0" y="3"/>
+    <use href="#mini-bevel-3x3" x="0" y="6"/>
+    <use href="#mini-bevel-3x3" x="0" y="9"/>
+    <!-- Tiny diamond/oval accent (x=83..86, y=1..5) -->
+    <g transform="translate(83, 1)">
+      <rect x="1" y="0" width="1" height="1" fill="#000000"/>
+      <rect x="0" y="1" width="1" height="2" fill="#000000"/>
+      <rect x="2" y="1" width="1" height="2" fill="#000000"/>
+      <rect x="1" y="3" width="1" height="1" fill="#000000"/>
+      <rect x="1" y="1" width="1" height="1" fill="#890087"/>
+      <rect x="1" y="2" width="1" height="1" fill="#c644c5"/>
+    </g>
+  </g>
+
+  <!-- Right column: checkboxes and close/X boxes (x=86..99, y=1..261) -->
+  <g id="checkboxes">
+    <!-- Unchecked (y=1..53) -->
+    <rect x="86.5" y="1.5" width="12" height="12" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+    <rect x="86.5" y="14.5" width="12" height="12" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
+    <rect x="86.5" y="27.5" width="12" height="12" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+    <rect x="86.5" y="40.5" width="12" height="12" fill="#ffffff" stroke="#cccccc" stroke-width="1"/>
+
+    <!-- Checked set 1 (y=53..105) -->
+    <g transform="translate(86, 53)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+      <use href="#checkmark" stroke="#333333"/>
+    </g>
+    <g transform="translate(86, 66)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
+      <use href="#checkmark-alt" stroke="#0078d7"/>
+    </g>
+    <g transform="translate(86, 79)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+      <use href="#checkmark-alt" stroke="#005499"/>
+    </g>
+    <g transform="translate(86, 92)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#cccccc" stroke-width="1"/>
+      <use href="#checkmark-alt" stroke="#cccccc"/>
+    </g>
+
+    <!-- Indeterminate (y=105..157) -->
+    <g transform="translate(86, 105)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+      <rect x="3" y="3" width="7" height="7" fill="#333333"/>
+    </g>
+    <g transform="translate(86, 118)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
+      <rect x="3" y="3" width="7" height="7" fill="#0078d7"/>
+    </g>
+    <g transform="translate(86, 131)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+      <rect x="3" y="3" width="7" height="7" fill="#005499"/>
+    </g>
+    <g transform="translate(86, 144)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#cccccc" stroke-width="1"/>
+      <rect x="3" y="3" width="7" height="7" fill="#cccccc"/>
+    </g>
+
+    <!-- Checked set 2 (y=157..209) -->
+    <g transform="translate(86, 157)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+      <use href="#checkmark" stroke="#333333"/>
+    </g>
+    <g transform="translate(86, 170)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
+      <use href="#checkmark" stroke="#0078d7"/>
+    </g>
+    <g transform="translate(86, 183)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+      <use href="#checkmark" stroke="#005499"/>
+    </g>
+    <g transform="translate(86, 196)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#cccccc" stroke-width="1"/>
+      <use href="#checkmark" stroke="#cccccc"/>
+    </g>
+
+    <!-- X / Close boxes (y=209..261) -->
+    <g transform="translate(86, 209)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+      <use href="#x-mark" stroke="#333333"/>
+    </g>
+    <g transform="translate(86, 222)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
+      <use href="#x-mark" stroke="#0078d7"/>
+    </g>
+    <g transform="translate(86, 235)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
+      <use href="#x-mark" stroke="#005499"/>
+    </g>
+    <g transform="translate(86, 248)">
+      <rect x="0.5" y="0.5" width="12" height="12" fill="#ffffff" stroke="#cccccc" stroke-width="1"/>
+      <use href="#x-mark" stroke="#cccccc"/>
+    </g>
+  </g>
+
+  <!-- Directional chevrons (y=171..261) -->
+  <g id="chevrons" stroke-opacity="0.8">
+    <!-- Left chevrons -->
+    <use href="#chev-left" x="17" y="171" stroke="#828282"/>
+    <use href="#chev-left" x="36" y="171" stroke="#292929"/>
+    <use href="#chev-left" x="55" y="171" stroke="#000000"/>
+    <use href="#chev-left" x="74" y="171" stroke="#292929"/>
+    <!-- Right chevrons -->
+    <use href="#chev-right" x="18" y="184" stroke="#292929"/>
+    <use href="#chev-right" x="37" y="184" stroke="#000000"/>
+    <use href="#chev-right" x="56" y="184" stroke="#292929"/>
+    <use href="#chev-right" x="75" y="184" stroke="#828282"/>
+    <!-- Down chevrons -->
+    <use href="#chev-down" x="58" y="198" stroke="#292929"/>
+    <use href="#chev-down" x="58" y="217" stroke="#000000"/>
+    <use href="#chev-down" x="58" y="236" stroke="#292929"/>
+    <use href="#chev-down" x="58" y="255" stroke="#828282"/>
+    <!-- Up chevrons -->
+    <use href="#chev-up" x="72" y="198" stroke="#828282"/>
+    <use href="#chev-up" x="72" y="217" stroke="#292929"/>
+    <use href="#chev-up" x="72" y="236" stroke="#000000"/>
+    <use href="#chev-up" x="72" y="255" stroke="#292929"/>
+  </g>
+</svg>

@@ -4,27 +4,9 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
-local theme = get_base_style()
+local theme = get_base_style('input-direction')
 
 theme.background_color = ugui.color_source_to_rgba8('#222222')
-theme.button.states = {
-    [1] = {
-        source = expand_rect({ 1, 1, 11, 9 }),
-        center = expand_rect({ 2, 2, 8, 6 }),
-    },
-    [2] = {
-        source = expand_rect({ 1, 12, 11, 9 }),
-        center = expand_rect({ 2, 13, 8, 6 }),
-    },
-    [3] = {
-        source = expand_rect({ 1, 23, 11, 9 }),
-        center = expand_rect({ 2, 24, 8, 6 }),
-    },
-    [0] = {
-        source = expand_rect({ 1, 34, 11, 9 }),
-        center = expand_rect({ 2, 35, 8, 6 }),
-    },
-}
 theme.button.text = {
     [1] = ugui.color_source_to_rgba8('#000000'),
     [2] = ugui.color_source_to_rgba8('#FFFFFF'),

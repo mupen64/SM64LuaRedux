@@ -4,7 +4,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
-local theme = get_base_style()
+local theme = get_base_style('fl-studio')
 
 theme.background_color = { r = 107, g = 116, b = 121 }
 theme.font_size = 14

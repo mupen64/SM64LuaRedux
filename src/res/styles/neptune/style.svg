@@ -1,0 +1,203 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <defs>
+    <!-- Reusable checkbox inner glyphs -->
+    <g id="cb-checked-blue">
+      <rect x="0" y="0" width="13" height="13" rx="1.2" fill="#5294E2"/>
+      <rect x="3.27" y="3.27" width="6.46" height="6.46" fill="#2D323D"/>
+    </g>
+    <g id="cb-checked-dark">
+      <rect x="0" y="0" width="13" height="13" rx="1.2" fill="#2D323D"/>
+      <rect x="3.27" y="3.27" width="6.46" height="6.46" fill="#5294E2"/>
+    </g>
+    <g id="cb-checked-disabled">
+      <path fill-rule="evenodd" d="M1.2,0 H11.8 A1.2,1.2 0 0 1 13,1.2 V11.8 A1.2,1.2 0 0 1 11.8,13 H1.2 A1.2,1.2 0 0 1 0,11.8 V1.2 A1.2,1.2 0 0 1 1.2,0 Z M3.27,3.27 V9.73 H9.73 V3.27 Z" fill="#0D0E11" fill-opacity="0.329"/>
+      <rect x="3.27" y="3.27" width="6.46" height="6.46" fill="#050507" fill-opacity="0.11"/>
+    </g>
+  </defs>
+
+  <!-- 1. Rounded pill buttons (x=1..11, y=1..64) -->
+  <g id="buttons">
+    <rect x="1.5" y="1.5" width="10" height="8" rx="3.8" ry="3.8" fill="#1E2233" stroke="#00091E" stroke-width="1"/>
+    <rect x="1.5" y="12.5" width="10" height="8" rx="3.8" ry="3.8" fill="#6EE4E7" stroke="#141721" stroke-width="1"/>
+    <rect x="1.5" y="23.5" width="10" height="8" rx="3.8" ry="3.8" fill="#D05DF3" stroke="#141721" stroke-width="1"/>
+    <rect x="1.5" y="34.5" width="10" height="8" rx="3.8" ry="3.8" fill="#1E2233" stroke="#00091E" stroke-width="1"/>
+    <rect x="1.5" y="45.5" width="10" height="8" rx="3.8" ry="3.8" fill="#141721" stroke="#6EE4E7" stroke-width="1"/>
+    <rect x="1.5" y="56.5" width="10" height="8" rx="3.8" ry="3.8" fill="#141721" stroke="#6EE4E7" stroke-width="1"/>
+  </g>
+
+  <!-- 2. Vertical slider thumbs (x=14..24, y=1..95) -->
+  <g id="slider-thumbs-vertical">
+    <polygon points="14,1 25,1 25,15 20,20 19,20 14,15" fill="#0078D7"/>
+    <polygon points="14,20 25,20 25,34 20,39 19,39 14,34" fill="#171717"/>
+    <polygon points="14,39 25,39 25,53 20,58 19,58 14,53" fill="#CCCCCC"/>
+    <polygon points="14,58 25,58 25,72 20,77 19,77 14,72" fill="#0078D7"/>
+    <polygon points="14,77 25,77 25,91 20,96 19,96 14,91" fill="#CCCCCC"/>
+  </g>
+
+  <!-- 3. Horizontal slider thumbs (x=26..44, y=1..55) -->
+  <g id="slider-thumbs-horizontal">
+    <polygon points="26,1 40,1 45,6 45,7 40,12 26,12" fill="#0078D7"/>
+    <polygon points="26,12 40,12 45,17 45,18 40,23 26,23" fill="#171717"/>
+    <polygon points="26,23 40,23 45,28 45,29 40,34 26,34" fill="#CCCCCC"/>
+    <polygon points="26,34 40,34 45,39 45,40 40,45 26,45" fill="#0078D7"/>
+    <polygon points="26,45 40,45 45,50 45,51 40,56 26,56" fill="#CCCCCC"/>
+  </g>
+
+  <!-- 4. Scrollbar track and pill thumbs (x=30..46, y=66..120) -->
+  <g id="scrollbar-track-and-thumbs">
+    <rect x="30" y="66" width="17" height="55" fill="#181B28"/>
+    <!-- Track line -->
+    <rect x="38" y="66.5" width="2" height="10" fill="#344055"/>
+    <!-- Cyan thumb (normal) -->
+    <rect x="36" y="77" width="6" height="11" rx="3" ry="3" fill="#79E6F3"/>
+    <!-- Magenta thumb (active/pressed) -->
+    <rect x="36" y="88" width="6" height="11" rx="3" ry="3" fill="#D05DF3"/>
+    <!-- Cyan thumb (disabled/alt) -->
+    <rect x="36" y="110.5" width="6" height="10.5" rx="3" ry="3" fill="#79E6F3"/>
+  </g>
+
+  <!-- 5. Radio buttons (x=52..64, y=1..104) -->
+  <g id="radio-buttons">
+    <!-- Unchecked -->
+    <circle cx="58.5" cy="7.5" r="5.95" fill="#2D323D" stroke="#262A35" stroke-width="1"/>
+    <circle cx="58.5" cy="20.5" r="5.95" fill="#262934" stroke="#2D313D" stroke-width="1"/>
+    <circle cx="58.5" cy="33.5" r="5.95" fill="#2D323D" stroke="#262A35" stroke-width="1"/>
+    <!-- Unchecked disabled -->
+    <circle cx="58.5" cy="46.5" r="5.45" fill="#050507" fill-opacity="0.11"/>
+    <circle cx="58.5" cy="46.5" r="5.95" fill="none" stroke="#0B0C0F" stroke-opacity="0.28" stroke-width="1"/>
+    <!-- Checked -->
+    <circle cx="58.5" cy="59.5" r="6.45" fill="#5294E2"/>
+    <circle cx="58.5" cy="59.5" r="3.3" fill="#2D323D"/>
+
+    <circle cx="58.5" cy="72.5" r="6.45" fill="#2D323D"/>
+    <circle cx="58.5" cy="72.5" r="3.3" fill="#5294E2"/>
+
+    <circle cx="58.5" cy="85.5" r="6.45" fill="#5294E2"/>
+    <circle cx="58.5" cy="85.5" r="3.3" fill="#2D323D"/>
+
+    <!-- Checked disabled -->
+    <path fill-rule="evenodd" d="M58.5,92.05 A6.45,6.45 0 1 0 58.5,104.95 A6.45,6.45 0 1 0 58.5,92.05 Z M58.5,95.2 A3.3,3.3 0 1 1 58.5,101.8 A3.3,3.3 0 1 1 58.5,95.2 Z" fill="#0D0E11" fill-opacity="0.329"/>
+    <circle cx="58.5" cy="98.5" r="3.3" fill="#050507" fill-opacity="0.11"/>
+  </g>
+
+  <!-- 6. Vertical scrollbar bars (x=66..72, y=1..84) -->
+  <g id="vertical-bars">
+    <rect x="66.5" y="1.5" width="6" height="20" rx="1" ry="1" fill="#181B28" stroke="#0F1219" stroke-width="1"/>
+    <rect x="66.5" y="22.5" width="6" height="20" rx="1" ry="1" fill="#181B28" stroke="#C50ED2" stroke-width="1"/>
+    <rect x="66.5" y="43.5" width="6" height="20" rx="1" ry="1" fill="#C50ED2" stroke="#181B28" stroke-width="1"/>
+    <rect x="66.5" y="64.5" width="6" height="20" rx="1" ry="1" fill="#0F1018" stroke="#090B0F" stroke-width="1" opacity="0.608"/>
+  </g>
+
+  <!-- 7. Small 5x5 boxes (x=74..78, y=1..20) -->
+  <g id="small-boxes">
+    <rect x="74.5" y="1.5" width="4" height="4" rx="0.8" ry="0.8" fill="#141721" stroke="#0D1016" stroke-width="1"/>
+    <rect x="74.5" y="6.5" width="4" height="4" rx="1" ry="1" fill="#8700F6" stroke="#141721" stroke-width="1"/>
+    <rect x="74.5" y="11.5" width="4" height="4" rx="1" ry="1" fill="#141721" stroke="#C40ED3" stroke-width="1"/>
+    <rect x="74.5" y="16.5" width="4" height="4" rx="0.8" ry="0.8" fill="#0C0E14" stroke="#080A0D" stroke-width="1" opacity="0.608"/>
+  </g>
+
+  <!-- 8. Tiny border/fill swatches (x=80..85, y=1..12) -->
+  <g id="tiny-swatches">
+    <rect x="80.5" y="1.5" width="2" height="2" fill="#181B28" stroke="#000000" stroke-width="1"/>
+    <rect x="80.5" y="4.5" width="2" height="2" fill="#181B28" stroke="#171717" stroke-width="1"/>
+    <rect x="80.5" y="7.5" width="2" height="2" fill="#181B28" stroke="#0078D7" stroke-width="1"/>
+    <rect x="80.5" y="10.5" width="2" height="2" fill="#181B28" stroke="#CCCCCC" stroke-width="1"/>
+    <rect x="83" y="1" width="3" height="4" fill="#0078D7"/>
+    <rect x="83" y="5" width="3" height="4" fill="#181B28"/>
+  </g>
+
+  <!-- 9. Right column checkboxes & tri-state boxes (x=86..98, y=1..260) -->
+  <g id="checkboxes">
+    <!-- Unchecked (y=1..52) -->
+    <rect x="86.5" y="1.5" width="12" height="12" rx="1.2" fill="#2D323D" stroke="#272B36" stroke-width="1"/>
+    <rect x="86.5" y="14.5" width="12" height="12" rx="1" fill="#262934" stroke="#2C303B" stroke-width="1"/>
+    <rect x="86.5" y="27.5" width="12" height="12" rx="1" fill="#2D323D" stroke="#272B36" stroke-width="1"/>
+    <g transform="translate(86,40)">
+      <path fill-rule="evenodd" d="M1,0 H12 A1,1 0 0 1 13,1 V12 A1,1 0 0 1 12,13 H1 A1,1 0 0 1 0,12 V1 A1,1 0 0 1 1,0 Z M1,1 V12 H12 V1 Z" fill="#0B0C0F" fill-opacity="0.29"/>
+      <rect x="1" y="1" width="11" height="11" fill="#050507" fill-opacity="0.11"/>
+    </g>
+
+    <!-- Checked (y=53..104) -->
+    <use href="#cb-checked-blue" x="86" y="53"/>
+    <use href="#cb-checked-dark" x="86" y="66"/>
+    <use href="#cb-checked-blue" x="86" y="79"/>
+    <use href="#cb-checked-disabled" x="86" y="92"/>
+
+    <!-- Indeterminate / Minus (y=105..156) -->
+    <g transform="translate(86,105)">
+      <use href="#cb-checked-blue"/>
+      <rect x="4" y="6" width="5" height="1" fill="#5294E2"/>
+    </g>
+    <g transform="translate(86,118)">
+      <use href="#cb-checked-dark"/>
+      <rect x="4" y="6" width="5" height="1" fill="#2D323D"/>
+    </g>
+    <g transform="translate(86,131)">
+      <use href="#cb-checked-blue"/>
+      <rect x="4" y="6" width="5" height="1" fill="#5294E2"/>
+    </g>
+    <g transform="translate(86,144)">
+      <path fill-rule="evenodd" d="M1.2,0 H11.8 A1.2,1.2 0 0 1 13,1.2 V11.8 A1.2,1.2 0 0 1 11.8,13 H1.2 A1.2,1.2 0 0 1 0,11.8 V1.2 A1.2,1.2 0 0 1 1.2,0 Z M3.27,3.27 V9.73 H9.73 V3.27 Z" fill="#0D0E11" fill-opacity="0.329"/>
+      <rect x="3.27" y="3.27" width="6.46" height="2.73" fill="#050507" fill-opacity="0.11"/>
+      <rect x="3.27" y="7" width="6.46" height="2.73" fill="#050507" fill-opacity="0.11"/>
+      <rect x="3.27" y="6" width="0.73" height="1" fill="#050507" fill-opacity="0.11"/>
+      <rect x="9" y="6" width="0.73" height="1" fill="#050507" fill-opacity="0.11"/>
+      <rect x="4" y="6" width="5" height="1" fill="#0D0E11" fill-opacity="0.329"/>
+    </g>
+
+    <!-- Checked duplicate (y=157..208) -->
+    <use href="#cb-checked-blue" x="86" y="157"/>
+    <use href="#cb-checked-dark" x="86" y="170"/>
+    <use href="#cb-checked-blue" x="86" y="183"/>
+    <use href="#cb-checked-disabled" x="86" y="196"/>
+
+    <!-- Cross / X (y=209..260) -->
+    <g transform="translate(86,209)">
+      <use href="#cb-checked-blue"/>
+      <path d="M4,4 H5 V5 H6 V6 H7 V5 H8 V4 H9 V5 H8 V6 H7 V7 H8 V8 H9 V9 H8 V8 H7 V7 H6 V8 H5 V9 H4 V8 H5 V7 H6 V6 H5 V5 H4 Z" fill="#5294E2"/>
+    </g>
+    <g transform="translate(86,222)">
+      <use href="#cb-checked-dark"/>
+      <path d="M4,4 H5 V5 H6 V6 H7 V5 H8 V4 H9 V5 H8 V6 H7 V7 H8 V8 H9 V9 H8 V8 H7 V7 H6 V8 H5 V9 H4 V8 H5 V7 H6 V6 H5 V5 H4 Z" fill="#2D323D"/>
+    </g>
+    <g transform="translate(86,235)">
+      <use href="#cb-checked-blue"/>
+      <path d="M4,4 H5 V5 H6 V6 H7 V5 H8 V4 H9 V5 H8 V6 H7 V7 H8 V8 H9 V9 H8 V8 H7 V7 H6 V8 H5 V9 H4 V8 H5 V7 H6 V6 H5 V5 H4 Z" fill="#5294E2"/>
+    </g>
+    <g transform="translate(86,248)">
+      <use href="#cb-checked-disabled"/>
+      <path d="M4,4 H5 V5 H6 V6 H7 V5 H8 V4 H9 V5 H8 V6 H7 V7 H8 V8 H9 V9 H8 V8 H7 V7 H6 V8 H5 V9 H4 V8 H5 V7 H6 V6 H5 V5 H4 Z" fill="#0D0E11" fill-opacity="0.329"/>
+    </g>
+  </g>
+
+  <!-- 10. Scrollbar / spinner arrows (y=172..260) -->
+  <g id="arrows">
+    <!-- Left arrows -->
+    <polygon points="22.53,172.55 16.95,176.03 22.53,179.51" fill="#5F5F5F"/>
+    <polygon points="41.53,172.55 35.95,176.03 41.53,179.51" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="60.53,172.55 54.95,176.03 60.53,179.51" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="79.53,172.55 73.95,176.03 79.53,179.51" fill="#139CB1" fill-opacity="0.733"/>
+
+    <!-- Right arrows -->
+    <polygon points="18.47,185.55 24.05,189.03 18.47,192.51" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="37.47,185.55 43.05,189.03 37.47,192.51" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="56.47,185.55 62.05,189.03 56.47,192.51" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="75.47,185.55 81.05,189.03 75.47,192.51" fill="#5F5F5F"/>
+
+    <!-- Down arrows -->
+    <polygon points="59.49,197.47 66.45,197.47 62.97,203.05" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="59.49,216.47 66.45,216.47 62.97,222.05" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="59.49,235.47 66.45,235.47 62.97,241.05" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="59.49,254.47 66.45,254.47 62.97,260.05" fill="#5F5F5F"/>
+
+    <!-- Up arrows -->
+    <polygon points="73.55,203.53 80.51,203.53 77.03,197.95" fill="#5F5F5F"/>
+    <polygon points="73.55,222.53 80.51,222.53 77.03,216.95" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="73.55,241.53 80.51,241.53 77.03,235.95" fill="#139CB1" fill-opacity="0.733"/>
+    <polygon points="73.55,260.53 80.51,260.53 77.03,254.95" fill="#139CB1"/>
+  </g>
+</svg>

@@ -1,0 +1,256 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <defs>
+    <!-- Reusable slider thumb polygons -->
+    <polygon id="vthumb-shape" points="0,0 11,0 11,14 6,19 5,19 0,14"/>
+    <polygon id="hthumb-shape" points="0,0 14,0 19,5 19,6 14,11 0,11"/>
+
+    <!-- Reusable checkbox outer frame with 6.5x6.5 inner cutout (evenodd) -->
+    <path id="cb-frame-cutout" fill-rule="evenodd" d="M1.25,0 h10.5 a1.25,1.25 0 0 1 1.25,1.25 v10.5 a1.25,1.25 0 0 1 -1.25,1.25 h-10.5 a1.25,1.25 0 0 1 -1.25,-1.25 v-10.5 a1.25,1.25 0 0 1 1.25,-1.25 z M3.25,3.25 h6.5 v6.5 h-6.5 z"/>
+
+    <!-- Reusable crisp 5x5 pixel X mark inside checkbox (offset from 13x13 box origin: 4..9, 4..9) -->
+    <path id="cb-x-mark" d="M4,4 h1 v1 h1 v1 h1 v-1 h1 v-1 h1 v1 h-1 v1 h-1 v1 h1 v1 h1 v1 h-1 v-1 h-1 v-1 h-1 v1 h-1 v1 h-1 v-1 h1 v-1 h1 v-1 h-1 v-1 h-1 z"/>
+
+    <!-- Reusable radio outer ring with r=3.05 inner cutout (evenodd) -->
+    <path id="radio-ring-cutout" fill-rule="evenodd" d="M6.5,0 a6.5,6.5 0 1 0 0,13 a6.5,6.5 0 1 0 0,-13 z M6.5,3.45 a3.05,3.05 0 1 0 0,6.1 a3.05,3.05 0 1 0 0,-6.1 z"/>
+
+    <!-- Reusable equilateral arrow triangles (side=7.0, height=6.06) -->
+    <polygon id="tri-left" points="-0.53,4.05 5.53,0.55 5.53,7.55"/>
+    <polygon id="tri-right" points="6.53,4.05 0.47,0.55 0.47,7.55"/>
+    <polygon id="tri-down" points="4.05,6.53 0.55,0.47 7.55,0.47"/>
+    <polygon id="tri-up" points="4.05,-0.53 0.55,5.53 7.55,5.53"/>
+  </defs>
+
+  <!-- Buttons (x=1..12, y=1..65) -->
+  <g id="buttons">
+    <!-- Normal button (y=1..10): dark rounded border + cyan-teal elliptical inner border -->
+    <g id="button-normal" transform="translate(1, 1)">
+      <rect x="0.5" y="0.5" width="10" height="8" rx="1.8" ry="1.8" fill="#00091e" stroke="#00091e" stroke-width="1"/>
+      <ellipse cx="5.5" cy="4.5" rx="5" ry="4" fill="#1a1a1c" stroke="#386a87" stroke-width="1"/>
+    </g>
+    <!-- Hover button (y=12..21) -->
+    <rect id="button-hover" x="1.5" y="12.5" width="10" height="8" rx="1.8" ry="1.8" fill="#73cff4" stroke="#00091e" stroke-width="1"/>
+    <!-- Active button (y=23..32) -->
+    <rect id="button-active" x="1.5" y="23.5" width="10" height="8" rx="1.8" ry="1.8" fill="#eeafc0" stroke="#00091e" stroke-width="1"/>
+    <!-- Disabled button (y=34..43) -->
+    <rect id="button-disabled" x="1.5" y="34.5" width="10" height="8" rx="1.8" ry="1.8" fill="#1b1b1b" stroke="#0f0f0f" stroke-width="1"/>
+    <!-- Pill toggle 1 (y=45..54) -->
+    <rect id="button-pill-1" x="1.5" y="45.5" width="10" height="8" rx="4" ry="4" fill="#141721" stroke="#6ee4e7" stroke-width="1"/>
+    <!-- Pill toggle 2 (y=56..65) -->
+    <rect id="button-pill-2" x="1.5" y="56.5" width="10" height="8" rx="4" ry="4" fill="#141721" stroke="#6ee4e7" stroke-width="1"/>
+  </g>
+
+  <!-- Vertical Slider Thumbs (x=14..25, y=1..96) -->
+  <g id="slider-thumbs-vertical">
+    <use href="#vthumb-shape" x="14" y="1" fill="#9d2cab"/>
+    <use href="#vthumb-shape" x="14" y="20" fill="#171717"/>
+    <use href="#vthumb-shape" x="14" y="39" fill="#cccccc"/>
+    <use href="#vthumb-shape" x="14" y="58" fill="#9d2cab"/>
+    <use href="#vthumb-shape" x="14" y="77" fill="#cccccc"/>
+  </g>
+
+  <!-- Horizontal Slider Thumbs (x=26..45, y=1..56) -->
+  <g id="slider-thumbs-horizontal">
+    <use href="#hthumb-shape" x="26" y="1" fill="#9d2cab"/>
+    <use href="#hthumb-shape" x="26" y="12" fill="#171717"/>
+    <use href="#hthumb-shape" x="26" y="23" fill="#cccccc"/>
+    <use href="#hthumb-shape" x="26" y="34" fill="#9d2cab"/>
+    <use href="#hthumb-shape" x="26" y="45" fill="#cccccc"/>
+  </g>
+
+  <!-- Dark Scrollbar / Slider Track States (x=30..47, y=66..121) -->
+  <g id="scrollbar-track">
+    <rect x="30" y="66" width="17" height="55" fill="#251b22"/>
+    <rect x="38" y="66.5" width="2" height="10" fill="#4e3b4d"/>
+    <rect x="36" y="77" width="6" height="11" rx="3" ry="3" fill="#ba92da"/>
+    <rect x="36" y="88" width="6" height="11" rx="3" ry="3" fill="#d48f7c"/>
+    <rect x="36" y="110.35" width="6" height="10.65" rx="3" ry="3" fill="#ba92da"/>
+  </g>
+
+  <!-- Radio Buttons (x=52..65, y=1..105) -->
+  <g id="radio-buttons">
+    <!-- Unchecked: normal, hover, active, disabled -->
+    <circle cx="58.5" cy="7.5" r="6" fill="#3a3038" stroke="#332a31" stroke-width="1"/>
+    <circle cx="58.5" cy="20.5" r="6" fill="#31292f" stroke="#382f36" stroke-width="1"/>
+    <circle cx="58.5" cy="33.5" r="6" fill="#3a3038" stroke="#332a31" stroke-width="1"/>
+    <g transform="translate(52, 40)">
+      <path fill-rule="evenodd" d="M6.5,0 a6.5,6.5 0 1 0 0,13 a6.5,6.5 0 1 0 0,-13 z M6.5,1 a5.5,5.5 0 1 0 0,11 a5.5,5.5 0 1 0 0,-11 z" fill="#0e0c0e" fill-opacity="0.28"/>
+      <circle cx="6.5" cy="6.5" r="5.5" fill="#070506" fill-opacity="0.11"/>
+    </g>
+
+    <!-- Checked: normal, hover, active, disabled -->
+    <g transform="translate(52, 53)">
+      <circle cx="6.5" cy="6.5" r="6.5" fill="#c470c4"/>
+      <circle cx="6.5" cy="6.5" r="3.05" fill="#3a3038"/>
+    </g>
+    <g transform="translate(52, 66)">
+      <circle cx="6.5" cy="6.5" r="6.5" fill="#3a3038"/>
+      <circle cx="6.5" cy="6.5" r="3.05" fill="#c470c4"/>
+    </g>
+    <g transform="translate(52, 79)">
+      <circle cx="6.5" cy="6.5" r="6.5" fill="#c470c4"/>
+      <circle cx="6.5" cy="6.5" r="3.05" fill="#3a3038"/>
+    </g>
+    <g transform="translate(52, 92)">
+      <use href="#radio-ring-cutout" fill="#100e10" fill-opacity="0.33"/>
+      <circle cx="6.5" cy="6.5" r="3.05" fill="#070506" fill-opacity="0.11"/>
+    </g>
+  </g>
+
+  <!-- Vertical Scrollbar Thumbs (x=66..73, y=1..85) -->
+  <g id="scrollbar-thumbs">
+    <rect x="66.5" y="1.5" width="6" height="20" rx="1" ry="1" fill="#251b22" stroke="#171116" stroke-width="1"/>
+    <rect x="66.5" y="22.5" width="6" height="20" rx="1" ry="1" fill="#251b22" stroke="#aa6236" stroke-width="1"/>
+    <rect x="66.5" y="43.5" width="6" height="20" rx="1" ry="1" fill="#aa6236" stroke="#251b22" stroke-width="1"/>
+    <g transform="translate(66, 64)">
+      <path fill-rule="evenodd" d="M1,0 h5 a1,1 0 0 1 1,1 v19 a1,1 0 0 1 -1,1 h-5 a1,1 0 0 1 -1,-1 v-19 a1,1 0 0 1 1,-1 z M1,1 h5 v19 h-5 z" fill="#0e0a0d" fill-opacity="0.608"/>
+      <rect x="1" y="1" width="5" height="19" fill="#161114" fill-opacity="0.608"/>
+    </g>
+  </g>
+
+  <!-- Tiny Textbox / Input Frames (x=74..79, y=1..21) -->
+  <g id="textbox-frames">
+    <rect x="74.5" y="1.5" width="4" height="4" rx="0.5" ry="0.5" fill="#1e171d" stroke="#140f13" stroke-width="1"/>
+    <g>
+      <rect x="74" y="6" width="5" height="5" rx="1.4" ry="1.4" fill="#1e171d"/>
+      <rect x="75" y="7" width="3" height="3" fill="#73cff4"/>
+    </g>
+    <g>
+      <rect x="74" y="11" width="5" height="5" rx="1.4" ry="1.4" fill="#ab6236"/>
+      <rect x="75" y="12" width="3" height="3" fill="#eeafc0"/>
+    </g>
+    <rect x="74.5" y="16.5" width="4" height="4" rx="0.5" ry="0.5" fill="#3d363c" stroke="#353034" stroke-width="1"/>
+  </g>
+
+  <!-- Small 3x3 Frames and Swatches (x=80..86, y=1..13) -->
+  <g id="small-frames">
+    <rect x="80.5" y="1.5" width="2" height="2" fill="#251b22" stroke="#000000" stroke-width="1"/>
+    <rect x="80.5" y="4.5" width="2" height="2" fill="#251b22" stroke="#171717" stroke-width="1"/>
+    <rect x="80.5" y="7.5" width="2" height="2" fill="#251b22" stroke="#eeafc0" stroke-width="1"/>
+    <rect x="80.5" y="10.5" width="2" height="2" fill="#251b22" stroke="#cccccc" stroke-width="1"/>
+    <rect x="83" y="1" width="3" height="4" fill="#eeafc0"/>
+    <rect x="83" y="5" width="3" height="4" fill="#251b22"/>
+  </g>
+
+  <!-- Checkboxes Column (x=86..99, y=1..261, 20 items of 13x13) -->
+  <g id="checkboxes">
+    <!-- Group 0: Unchecked (y=1..53) -->
+    <rect x="86.5" y="1.5" width="12" height="12" rx="1" ry="1" fill="#3a3038" stroke="#332a31" stroke-width="1"/>
+    <rect x="86.5" y="14.5" width="12" height="12" rx="0.75" ry="0.75" fill="#31292f" stroke="#382f36" stroke-width="1"/>
+    <rect x="86.5" y="27.5" width="12" height="12" rx="0.75" ry="0.75" fill="#3a3038" stroke="#332a31" stroke-width="1"/>
+    <g transform="translate(86, 40)">
+      <path fill-rule="evenodd" d="M1.25,0 h10.5 a1.25,1.25 0 0 1 1.25,1.25 v10.5 a1.25,1.25 0 0 1 -1.25,1.25 h-10.5 a1.25,1.25 0 0 1 -1.25,-1.25 v-10.5 a1.25,1.25 0 0 1 1.25,-1.25 z M1,1 h11 v11 h-11 z" fill="#0e0c0e" fill-opacity="0.29"/>
+      <rect x="1" y="1" width="11" height="11" fill="#070506" fill-opacity="0.11"/>
+    </g>
+
+    <!-- Group 1: Checked box (y=53..105) -->
+    <g transform="translate(86, 53)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+    </g>
+    <g transform="translate(86, 66)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#3a3038"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#c470c4"/>
+    </g>
+    <g transform="translate(86, 79)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+    </g>
+    <g transform="translate(86, 92)">
+      <use href="#cb-frame-cutout" fill="#100e10" fill-opacity="0.33"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#070506" fill-opacity="0.11"/>
+    </g>
+
+    <!-- Group 2: Indeterminate / Minus (y=105..157) -->
+    <g transform="translate(86, 105)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+      <rect x="4" y="6" width="5" height="1" fill="#c470c4"/>
+    </g>
+    <g transform="translate(86, 118)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#3a3038"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#c470c4"/>
+      <rect x="4" y="6" width="5" height="1" fill="#3a3038"/>
+    </g>
+    <g transform="translate(86, 131)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+      <rect x="4" y="6" width="5" height="1" fill="#c470c4"/>
+    </g>
+    <g transform="translate(86, 144)">
+      <use href="#cb-frame-cutout" fill="#100e10" fill-opacity="0.33"/>
+      <path fill-rule="evenodd" d="M3.25,3.25 h6.5 v6.5 h-6.5 z M4,6 h5 v1 h-5 z" fill="#070506" fill-opacity="0.11"/>
+      <rect x="4" y="6" width="5" height="1" fill="#100e10" fill-opacity="0.33"/>
+    </g>
+
+    <!-- Group 3: Checked box 2 (y=157..209) -->
+    <g transform="translate(86, 157)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+    </g>
+    <g transform="translate(86, 170)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#3a3038"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#c470c4"/>
+    </g>
+    <g transform="translate(86, 183)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+    </g>
+    <g transform="translate(86, 196)">
+      <use href="#cb-frame-cutout" fill="#100e10" fill-opacity="0.33"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#070506" fill-opacity="0.11"/>
+    </g>
+
+    <!-- Group 4: Cross / X (y=209..261) -->
+    <g transform="translate(86, 209)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+      <use href="#cb-x-mark" fill="#c470c4"/>
+    </g>
+    <g transform="translate(86, 222)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#3a3038"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#c470c4"/>
+      <use href="#cb-x-mark" fill="#3a3038"/>
+    </g>
+    <g transform="translate(86, 235)">
+      <rect x="0" y="0" width="13" height="13" rx="1.25" ry="1.25" fill="#c470c4"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#3a3038"/>
+      <use href="#cb-x-mark" fill="#c470c4"/>
+    </g>
+    <g transform="translate(86, 248)">
+      <use href="#cb-frame-cutout" fill="#100e10" fill-opacity="0.33"/>
+      <rect x="3.25" y="3.25" width="6.5" height="6.5" fill="#070506" fill-opacity="0.11"/>
+      <use href="#cb-x-mark" fill="#100e10" fill-opacity="0.33"/>
+    </g>
+  </g>
+
+  <!-- Arrow Triangles (y=172..261) -->
+  <g id="arrows">
+    <!-- Left-pointing arrows -->
+    <use href="#tri-left" x="17" y="172" fill="#5f5f5f"/>
+    <use href="#tri-left" x="36" y="172" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-left" x="55" y="172" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-left" x="74" y="172" fill="#396b88" fill-opacity="0.733"/>
+
+    <!-- Right-pointing arrows -->
+    <use href="#tri-right" x="18" y="185" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-right" x="37" y="185" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-right" x="56" y="185" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-right" x="75" y="185" fill="#5f5f5f"/>
+
+    <!-- Down-pointing arrows -->
+    <use href="#tri-down" x="59" y="197" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-down" x="59" y="216" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-down" x="59" y="235" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-down" x="59" y="254" fill="#5f5f5f"/>
+
+    <!-- Up-pointing arrows -->
+    <use href="#tri-up" x="73" y="198" fill="#5f5f5f"/>
+    <use href="#tri-up" x="73" y="217" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-up" x="73" y="236" fill="#396b88" fill-opacity="0.733"/>
+    <use href="#tri-up" x="73" y="255" fill="#396b88"/>
+  </g>
+</svg>

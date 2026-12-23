@@ -4,7 +4,16 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
-function get_base_style()
+---@type table<string, StyleNinesliceEntry>
+local nineslice_metadata = dofile(Redux.STYLES_PATH .. 'nineslice_metadata.lua')
+
+---@param style_name string
+function get_base_style(style_name)
+    local slices = assert(
+        nineslice_metadata[style_name],
+        string.format('Missing nineslice metadata for style "%s"', tostring(style_name))
+    )
+
     return {
         background_color = ugui.color_source_to_rgba8('#F0F0F0'),
 
@@ -21,24 +30,7 @@ function get_base_style()
                 [0] = ugui.color_source_to_rgba8('#838383'),
             },
 
-            states = {
-                [1] = {
-                    source = expand_rect({ 1, 1, 11, 9 }),
-                    center = expand_rect({ 6, 5, 1, 1 }),
-                },
-                [2] = {
-                    source = expand_rect({ 1, 12, 11, 9 }),
-                    center = expand_rect({ 6, 16, 1, 1 }),
-                },
-                [3] = {
-                    source = expand_rect({ 1, 23, 11, 9 }),
-                    center = expand_rect({ 6, 27, 1, 1 }),
-                },
-                [0] = {
-                    source = expand_rect({ 1, 34, 11, 9 }),
-                    center = expand_rect({ 6, 38, 1, 1 }),
-                },
-            },
+            states = ugui.internal.deep_clone(slices.button.states),
         },
         textbox = {
             item_height = 15,
@@ -51,24 +43,7 @@ function get_base_style()
                 [0] = ugui.color_source_to_rgba8('#6D6D6D'),
             },
 
-            states = {
-                [1] = {
-                    source = expand_rect({ 74, 1, 5, 5 }),
-                    center = expand_rect({ 76, 3, 1, 1 }),
-                },
-                [2] = {
-                    source = expand_rect({ 74, 6, 5, 5 }),
-                    center = expand_rect({ 76, 8, 1, 1 }),
-                },
-                [3] = {
-                    source = expand_rect({ 74, 11, 5, 5 }),
-                    center = expand_rect({ 76, 13, 1, 1 }),
-                },
-                [0] = {
-                    source = expand_rect({ 74, 16, 5, 5 }),
-                    center = expand_rect({ 76, 18, 1, 1 }),
-                },
-            },
+            states = ugui.internal.deep_clone(slices.textbox.states),
         },
         numberbox = {
             selection = ugui.color_source_to_rgba8('#0078D7'),
@@ -80,64 +55,13 @@ function get_base_style()
                 [3] = ugui.color_source_to_rgba8('#FFFFFF'),
                 [0] = ugui.color_source_to_rgba8('#CCCCCC'),
             },
-            states = {
-                [1] = {
-                    source = expand_rect({ 80, 1, 3, 3 }),
-                    center = expand_rect({ 81, 2, 1, 1 }),
-                },
-                [2] = {
-                    source = expand_rect({ 80, 1, 3, 3 }),
-                    center = expand_rect({ 81, 2, 1, 1 }),
-                },
-                [3] = {
-                    source = expand_rect({ 80, 1, 3, 3 }),
-                    center = expand_rect({ 81, 2, 1, 1 }),
-                },
-                [0] = {
-                    source = expand_rect({ 80, 10, 3, 3 }),
-                    center = expand_rect({ 81, 11, 1, 1 }),
-                },
-            },
+            states = ugui.internal.deep_clone(slices.listbox.states),
         },
         listbox_item = {
-            states = {
-                [1] = {
-                    source = expand_rect({ 83, 5, 3, 4 }),
-                    center = expand_rect({ 84, 6, 1, 2 }),
-                },
-                [2] = {
-                    source = expand_rect({ 83, 5, 3, 4 }),
-                    center = expand_rect({ 84, 6, 1, 2 }),
-                },
-                [3] = {
-                    source = expand_rect({ 83, 1, 3, 4 }),
-                    center = expand_rect({ 84, 2, 1, 2 }),
-                },
-                [0] = {
-                    source = expand_rect({ 83, 5, 3, 4 }),
-                    center = expand_rect({ 84, 6, 1, 2 }),
-                },
-            },
+            states = ugui.internal.deep_clone(slices.listbox_item.states),
         },
         scrollbar_thumb = {
-            states = {
-                [1] = {
-                    source = expand_rect({ 30, 66, 17, 11 }),
-                    center = expand_rect({ 38, 70, 2, 3 }),
-                },
-                [2] = {
-                    source = expand_rect({ 30, 77, 17, 11 }),
-                    center = expand_rect({ 38, 81, 2, 3 }),
-                },
-                [3] = {
-                    source = expand_rect({ 30, 88, 17, 11 }),
-                    center = expand_rect({ 38, 92, 2, 3 }),
-                },
-                [0] = {
-                    source = expand_rect({ 30, 110, 17, 11 }),
-                    center = expand_rect({ 38, 114, 2, 3 }),
-                },
-            },
+            states = ugui.internal.deep_clone(slices.scrollbar_thumb.states),
         },
         joystick = {
             back = {
@@ -183,6 +107,6 @@ function get_base_style()
                 [0] = 2,
             },
         },
-        scrollbar_rail = expand_rect({ 30, 99, 17, 11 }),
+        scrollbar_rail = ugui.internal.deep_clone(slices.scrollbar_rail),
     }
 end

@@ -1,0 +1,253 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <!-- Push buttons (normal, hover, pressed, disabled, default, focused) -->
+  <g id="buttons">
+    <!-- Normal -->
+    <rect x="1" y="1" width="11" height="9" fill="#adadad"/>
+    <rect x="2" y="2" width="9" height="7" fill="#e1e1e1"/>
+    <!-- Hover -->
+    <rect x="1" y="12" width="11" height="9" fill="#0078d7"/>
+    <rect x="2" y="13" width="9" height="7" fill="#e5f1fb"/>
+    <!-- Pressed -->
+    <rect x="1" y="23" width="11" height="9" fill="#005499"/>
+    <rect x="2" y="24" width="9" height="7" fill="#cce4f7"/>
+    <!-- Disabled -->
+    <rect x="1" y="34" width="11" height="9" fill="#bfbfbf"/>
+    <rect x="2" y="35" width="9" height="7" fill="#cccccc"/>
+    <!-- Default / Focused (2px border) -->
+    <rect x="1" y="45" width="11" height="9" fill="#0078d7"/>
+    <rect x="3" y="47" width="7" height="5" fill="#e1e1e1"/>
+    <rect x="1" y="56" width="11" height="9" fill="#0078d7"/>
+    <rect x="3" y="58" width="7" height="5" fill="#e1e1e1"/>
+  </g>
+
+  <!-- Vertical slider thumbs (5 states) -->
+  <g id="slider-thumbs-vertical">
+    <polygon points="14,1 25,1 25,15 20,20 19,20 14,15" fill="#0078d7"/>
+    <polygon points="14,20 25,20 25,34 20,39 19,39 14,34" fill="#171717"/>
+    <polygon points="14,39 25,39 25,53 20,58 19,58 14,53" fill="#cccccc"/>
+    <polygon points="14,58 25,58 25,72 20,77 19,77 14,72" fill="#0078d7"/>
+    <polygon points="14,77 25,77 25,91 20,96 19,96 14,91" fill="#cccccc"/>
+  </g>
+
+  <!-- Horizontal slider thumbs (5 states) -->
+  <g id="slider-thumbs-horizontal">
+    <polygon points="26,1 40,1 45,6 45,7 40,12 26,12" fill="#0078d7"/>
+    <polygon points="26,12 40,12 45,17 45,18 40,23 26,23" fill="#171717"/>
+    <polygon points="26,23 40,23 45,28 45,29 40,34 26,34" fill="#cccccc"/>
+    <polygon points="26,34 40,34 45,39 45,40 40,45 26,45" fill="#0078d7"/>
+    <polygon points="26,45 40,45 45,50 45,51 40,56 26,56" fill="#cccccc"/>
+  </g>
+
+  <!-- Scrollbar thumbs and track (5 states) -->
+  <g id="scrollbar-parts">
+    <rect x="30" y="66" width="1" height="55" fill="#ffffff"/>
+    <rect x="46" y="66" width="1" height="55" fill="#f0f0f0"/>
+    <rect x="31" y="66" width="15" height="11" fill="#cdcdcd"/>
+    <rect x="31" y="77" width="15" height="11" fill="#a6a6a6"/>
+    <rect x="31" y="88" width="15" height="11" fill="#606060"/>
+    <rect x="31" y="99" width="15" height="11" fill="#f0f0f0"/>
+    <rect x="31" y="110" width="15" height="11" fill="#c0c0c0"/>
+  </g>
+
+  <!-- Slider track -->
+  <g id="slider-track">
+    <rect x="48" y="1" width="3" height="3" fill="#d6d6d6"/>
+    <rect x="49" y="2" width="1" height="1" fill="#e7eaea"/>
+  </g>
+
+  <!-- Radio buttons (4 unchecked, 4 checked) -->
+  <g id="radio-buttons">
+    <!-- Unchecked: normal, hover, pressed, disabled -->
+    <circle cx="58.5" cy="7.5" r="5.5" fill="#ffffff"/>
+    <circle cx="58.5" cy="7.5" r="6" fill="none" stroke="#333333" stroke-width="1"/>
+
+    <circle cx="58.5" cy="20.5" r="5.5" fill="#ffffff"/>
+    <circle cx="58.5" cy="20.5" r="6" fill="none" stroke="#0078d7" stroke-width="1"/>
+
+    <circle cx="58.5" cy="33.5" r="5.5" fill="#cce4f7"/>
+    <circle cx="58.5" cy="33.5" r="6" fill="none" stroke="#005499" stroke-width="1"/>
+
+    <circle cx="58.5" cy="46.5" r="5.5" fill="#ffffff"/>
+    <circle cx="58.5" cy="46.5" r="6" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
+
+    <!-- Checked: normal, hover, pressed, disabled -->
+    <circle cx="58.5" cy="59.5" r="5.5" fill="#ffffff"/>
+    <circle cx="58.5" cy="59.5" r="6" fill="none" stroke="#333333" stroke-width="1"/>
+    <circle cx="58.5" cy="59.5" r="3.5" fill="#333333"/>
+
+    <circle cx="58.5" cy="72.5" r="5.5" fill="#ffffff"/>
+    <circle cx="58.5" cy="72.5" r="6" fill="none" stroke="#0078d7" stroke-width="1"/>
+    <circle cx="58.5" cy="72.5" r="3.5" fill="#0078d7"/>
+
+    <circle cx="58.5" cy="85.5" r="5.5" fill="#cce4f7"/>
+    <circle cx="58.5" cy="85.5" r="6" fill="none" stroke="#005499" stroke-width="1"/>
+    <circle cx="58.5" cy="85.5" r="3.5" fill="#005499"/>
+
+    <circle cx="58.5" cy="98.5" r="5.5" fill="#ffffff"/>
+    <circle cx="58.5" cy="98.5" r="6" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
+    <circle cx="58.5" cy="98.5" r="3.5" fill="#cccccc"/>
+  </g>
+
+  <!-- Vertical buttons / comboboxes (4 states) -->
+  <g id="combo-buttons">
+    <rect x="66" y="1" width="7" height="21" fill="#adadad"/>
+    <rect x="67" y="2" width="5" height="19" fill="#e1e1e1"/>
+
+    <rect x="66" y="22" width="7" height="21" fill="#0078d7"/>
+    <rect x="67" y="23" width="5" height="19" fill="#e5f1fb"/>
+
+    <rect x="66" y="43" width="7" height="21" fill="#005499"/>
+    <rect x="67" y="44" width="5" height="19" fill="#cce4f7"/>
+
+    <rect x="66" y="64" width="7" height="21" fill="#bfbfbf"/>
+    <rect x="67" y="65" width="5" height="19" fill="#cccccc"/>
+  </g>
+
+  <!-- Textboxes (5x5, 4 states) -->
+  <g id="textboxes">
+    <rect x="74" y="1" width="5" height="5" fill="#7a7a7a"/>
+    <rect x="75" y="2" width="3" height="3" fill="#ffffff"/>
+
+    <rect x="74" y="6" width="5" height="5" fill="#171717"/>
+    <rect x="75" y="7" width="3" height="3" fill="#ffffff"/>
+
+    <rect x="74" y="11" width="5" height="5" fill="#0078d7"/>
+    <rect x="75" y="12" width="3" height="3" fill="#ffffff"/>
+
+    <rect x="74" y="16" width="5" height="5" fill="#cccccc"/>
+    <rect x="75" y="17" width="3" height="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Listbox frames (3x3, 4 states) and selection swatches -->
+  <g id="listboxes">
+    <rect x="80" y="1" width="3" height="3" fill="#7a7a7a"/>
+    <rect x="81" y="2" width="1" height="1" fill="#ffffff"/>
+
+    <rect x="80" y="4" width="3" height="3" fill="#171717"/>
+    <rect x="81" y="5" width="1" height="1" fill="#ffffff"/>
+
+    <rect x="80" y="7" width="3" height="3" fill="#0078d7"/>
+    <rect x="81" y="8" width="1" height="1" fill="#ffffff"/>
+
+    <rect x="80" y="10" width="3" height="3" fill="#cccccc"/>
+    <rect x="81" y="11" width="1" height="1" fill="#ffffff"/>
+
+    <rect x="83" y="1" width="3" height="4" fill="#0078d7"/>
+    <rect x="83" y="5" width="3" height="4" fill="#ffffff"/>
+  </g>
+
+  <!-- Checkboxes (unchecked, checked, indeterminate, checked-alt, crossed) -->
+  <g id="checkboxes">
+    <!-- Unchecked (4 states) -->
+    <rect x="86" y="1" width="13" height="13" fill="#333333"/>
+    <rect x="87" y="2" width="11" height="11" fill="#ffffff"/>
+
+    <rect x="86" y="14" width="13" height="13" fill="#0078d7"/>
+    <rect x="87" y="15" width="11" height="11" fill="#ffffff"/>
+
+    <rect x="86" y="27" width="13" height="13" fill="#005499"/>
+    <rect x="87" y="28" width="11" height="11" fill="#cce4f7"/>
+
+    <rect x="86" y="40" width="13" height="13" fill="#cccccc"/>
+    <rect x="87" y="41" width="11" height="11" fill="#ffffff"/>
+
+    <!-- Checked (4 states) -->
+    <rect x="86" y="53" width="13" height="13" fill="#333333"/>
+    <rect x="87" y="54" width="11" height="11" fill="#ffffff"/>
+    <path d="M88.3,59.5 L91.1,62.3 L97.1,56.3" fill="none" stroke="#333333" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <rect x="86" y="66" width="13" height="13" fill="#0078d7"/>
+    <rect x="87" y="67" width="11" height="11" fill="#ffffff"/>
+    <path d="M87.9,72.3 L90.7,75.1 L96.7,69.1" fill="none" stroke="#0078d7" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <rect x="86" y="79" width="13" height="13" fill="#005499"/>
+    <rect x="87" y="80" width="11" height="11" fill="#cce4f7"/>
+    <path d="M87.9,85.3 L90.7,88.1 L96.7,82.1" fill="none" stroke="#005499" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <rect x="86" y="92" width="13" height="13" fill="#cccccc"/>
+    <rect x="87" y="93" width="11" height="11" fill="#ffffff"/>
+    <path d="M87.9,98.3 L90.7,101.1 L96.7,95.1" fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <!-- Indeterminate (4 states) -->
+    <rect x="86" y="105" width="13" height="13" fill="#333333"/>
+    <rect x="87" y="106" width="11" height="11" fill="#ffffff"/>
+    <rect x="89" y="108" width="7" height="7" fill="#333333"/>
+
+    <rect x="86" y="118" width="13" height="13" fill="#0078d7"/>
+    <rect x="87" y="119" width="11" height="11" fill="#ffffff"/>
+    <rect x="89" y="121" width="7" height="7" fill="#0078d7"/>
+
+    <rect x="86" y="131" width="13" height="13" fill="#005499"/>
+    <rect x="87" y="132" width="11" height="11" fill="#cce4f7"/>
+    <rect x="89" y="134" width="7" height="7" fill="#005499"/>
+
+    <rect x="86" y="144" width="13" height="13" fill="#cccccc"/>
+    <rect x="87" y="145" width="11" height="11" fill="#ffffff"/>
+    <rect x="89" y="147" width="7" height="7" fill="#cccccc"/>
+
+    <!-- Checked alt (4 states) -->
+    <rect x="86" y="157" width="13" height="13" fill="#333333"/>
+    <rect x="87" y="158" width="11" height="11" fill="#ffffff"/>
+    <path d="M88.3,163.5 L91.1,166.3 L97.1,160.3" fill="none" stroke="#333333" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <rect x="86" y="170" width="13" height="13" fill="#0078d7"/>
+    <rect x="87" y="171" width="11" height="11" fill="#ffffff"/>
+    <path d="M88.3,176.5 L91.1,179.3 L97.1,173.3" fill="none" stroke="#0078d7" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <rect x="86" y="183" width="13" height="13" fill="#005499"/>
+    <rect x="87" y="184" width="11" height="11" fill="#cce4f7"/>
+    <path d="M88.3,189.5 L91.1,192.3 L97.1,186.3" fill="none" stroke="#005499" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <rect x="86" y="196" width="13" height="13" fill="#cccccc"/>
+    <rect x="87" y="197" width="11" height="11" fill="#ffffff"/>
+    <path d="M88.3,202.5 L91.1,205.3 L97.1,199.3" fill="none" stroke="#cccccc" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+    <!-- Crossed (4 states) -->
+    <rect x="86" y="209" width="13" height="13" fill="#333333"/>
+    <rect x="87" y="210" width="11" height="11" fill="#ffffff"/>
+    <path d="M88.5,211.5 L96.5,219.5 M96.5,211.5 L88.5,219.5" fill="none" stroke="#333333" stroke-width="0.7"/>
+
+    <rect x="86" y="222" width="13" height="13" fill="#0078d7"/>
+    <rect x="87" y="223" width="11" height="11" fill="#ffffff"/>
+    <path d="M88.5,224.5 L96.5,232.5 M96.5,224.5 L88.5,232.5" fill="none" stroke="#0078d7" stroke-width="0.7"/>
+
+    <rect x="86" y="235" width="13" height="13" fill="#005499"/>
+    <rect x="87" y="236" width="11" height="11" fill="#cce4f7"/>
+    <path d="M88.5,237.5 L96.5,245.5 M96.5,237.5 L88.5,245.5" fill="none" stroke="#005499" stroke-width="0.7"/>
+
+    <rect x="86" y="248" width="13" height="13" fill="#cccccc"/>
+    <rect x="87" y="249" width="11" height="11" fill="#ffffff"/>
+    <path d="M88.5,250.5 L96.5,258.5 M96.5,250.5 L88.5,258.5" fill="none" stroke="#cccccc" stroke-width="0.7"/>
+  </g>
+
+  <!-- Chevron arrows (left, right, down, up) -->
+  <g id="arrows" fill="none" stroke-width="0.95" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- Left arrows -->
+    <polyline points="22.0,172.3 18.3,176.0 22.0,179.7" stroke="#a3a3a3"/>
+    <polyline points="41.0,172.3 37.3,176.0 41.0,179.7" stroke="#333333"/>
+    <polyline points="60.0,172.3 56.3,176.0 60.0,179.7" stroke="#000000"/>
+    <polyline points="79.0,172.3 75.3,176.0 79.0,179.7" stroke="#333333"/>
+
+    <!-- Right arrows -->
+    <polyline points="19.0,185.3 22.7,189.0 19.0,192.7" stroke="#333333"/>
+    <polyline points="38.0,185.3 41.7,189.0 38.0,192.7" stroke="#000000"/>
+    <polyline points="57.0,185.3 60.7,189.0 57.0,192.7" stroke="#333333"/>
+    <polyline points="76.0,185.3 79.7,189.0 76.0,192.7" stroke="#a3a3a3"/>
+
+    <!-- Down arrows -->
+    <polyline points="59.3,199.0 63.0,202.7 66.7,199.0" stroke="#333333"/>
+    <polyline points="59.3,218.0 63.0,221.7 66.7,218.0" stroke="#000000"/>
+    <polyline points="59.3,237.0 63.0,240.7 66.7,237.0" stroke="#333333"/>
+    <polyline points="59.3,256.0 63.0,259.7 66.7,256.0" stroke="#a3a3a3"/>
+
+    <!-- Up arrows -->
+    <polyline points="73.3,203.0 77.0,199.3 80.7,203.0" stroke="#a3a3a3"/>
+    <polyline points="73.3,222.0 77.0,218.3 80.7,222.0" stroke="#333333"/>
+    <polyline points="73.3,241.0 77.0,237.3 80.7,241.0" stroke="#000000"/>
+    <polyline points="73.3,260.0 77.0,256.3 80.7,260.0" stroke="#333333"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
 
-local theme = get_base_style()
+local theme = get_base_style('steam')
 
 theme.background_color = ugui.color_source_to_rgba8('#4C5945')
 theme.textbox.selection = ugui.color_source_to_rgba8('#4FA33D')
