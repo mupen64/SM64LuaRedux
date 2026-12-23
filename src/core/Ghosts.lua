@@ -395,7 +395,7 @@ end
 -- Note: this is a guess based on if the first jump instruction is present
 function Ghosts.hack_is_applied()
     local address_source = Addresses[Settings.address_source_index]
-    if memory.readdword(address_source.area_update_objects) ~= hook_instruction() then
+    if address_source.area_update_objects == nil or memory.readdword(address_source.area_update_objects) ~= hook_instruction() then
         return false, false
     end
     local hack_signature = memory.readbyte(region(HACK_SIGNATURE_OFFSET))
