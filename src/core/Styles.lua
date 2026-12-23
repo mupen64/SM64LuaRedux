@@ -17,7 +17,6 @@ local style_dir_names = {
     'input-direction',
     'crackhex',
     'neptune',
-    'fl-studio',
     'steam',
 }
 

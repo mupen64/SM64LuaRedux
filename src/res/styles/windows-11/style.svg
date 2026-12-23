@@ -4,19 +4,25 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
   <defs>
+    <clipPath id="textbox-normal-clip">
+      <rect x="1" y="100" width="11" height="9" rx="3.5" ry="3.5"/>
+    </clipPath>
+    <clipPath id="textbox-hover-clip">
+      <rect x="1" y="111" width="11" height="9" rx="3.5" ry="3.5"/>
+    </clipPath>
     <clipPath id="textbox-focused-clip">
-      <path d="M75,11 H78 V12 H79 V15 H78 V16 H75 V15 H74 V12 H75 Z"/>
+      <rect x="1" y="122" width="11" height="9" rx="3.5" ry="3.5"/>
     </clipPath>
   </defs>
 
   <!-- Buttons (9-slice frames, x=1..12) -->
   <g id="buttons" stroke-width="1">
-    <rect x="1.5" y="1.5" width="10" height="8" rx="1.5" fill="#FDFDFD" stroke="#BABABA"/>
-    <rect x="1.5" y="12.5" width="10" height="8" rx="1.5" fill="#E0EEF9" stroke="#0078D4"/>
-    <rect x="1.5" y="23.5" width="10" height="8" rx="1.5" fill="#CCE4F7" stroke="#005499"/>
-    <rect x="1.5" y="34.5" width="10" height="8" rx="1.5" fill="#F9F9F9" stroke="#E9E9E9"/>
-    <rect x="1.5" y="45.5" width="10" height="8" rx="3.8" fill="#FDFDFD" stroke="#0078D4"/>
-    <rect x="1.5" y="56.5" width="10" height="8" rx="3.8" fill="#FDFDFD" stroke="#0078D4"/>
+    <rect x="1.5" y="1.5" width="10" height="8" rx="3" ry="3" fill="#FDFDFD" stroke="#BABABA"/>
+    <rect x="1.5" y="12.5" width="10" height="8" rx="3" ry="3" fill="#E0EEF9" stroke="#0078D4"/>
+    <rect x="1.5" y="23.5" width="10" height="8" rx="3" ry="3" fill="#CCE4F7" stroke="#005499"/>
+    <rect x="1.5" y="34.5" width="10" height="8" rx="3" ry="3" fill="#F9F9F9" stroke="#E9E9E9"/>
+    <rect x="1.5" y="45.5" width="10" height="8" rx="3" ry="3" fill="#FDFDFD" stroke="#0078D4"/>
+    <rect x="1.5" y="56.5" width="10" height="8" rx="3" ry="3" fill="#FDFDFD" stroke="#0078D4"/>
   </g>
 
   <!-- Vertical trackbar thumbs (x=14..25) -->
@@ -80,25 +86,25 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <rect x="66.5" y="64.5" width="6" height="20" rx="1.2" fill="#FAFAFA" stroke="#EAEAEA"/>
   </g>
 
-  <!-- Textbox 5x5 9-slice frames (x=74..79, y=1..21) -->
+  <!-- Textbox 11x9 9-slice frames (x=1..12, y=100..142) -->
   <g id="textbox-frames">
     <!-- Normal -->
-    <path d="M75,1 H78 V2 H79 V5 H78 V6 H75 V5 H74 V2 H75 Z" fill="#DDDDDD"/>
-    <rect x="75" y="2" width="3" height="3" fill="#FEFEFE"/>
-    <line x1="75" y1="5.5" x2="78" y2="5.5" stroke="#838383" stroke-width="1"/>
+    <g clip-path="url(#textbox-normal-clip)">
+      <rect x="1.5" y="100.5" width="10" height="8" rx="3" ry="3" fill="#FEFEFE" stroke="#DDDDDD" stroke-width="1"/>
+      <line x1="1" y1="108.5" x2="12" y2="108.5" stroke="#838383" stroke-width="1"/>
+    </g>
     <!-- Hover -->
-    <path d="M75,6 H78 V7 H79 V10 H78 V11 H75 V10 H74 V7 H75 Z" fill="#DDDDDD"/>
-    <rect x="75" y="7" width="3" height="3" fill="#FAFAFA"/>
-    <line x1="75" y1="10.5" x2="78" y2="10.5" stroke="#838383" stroke-width="1"/>
+    <g clip-path="url(#textbox-hover-clip)">
+      <rect x="1.5" y="111.5" width="10" height="8" rx="3" ry="3" fill="#FAFAFA" stroke="#DDDDDD" stroke-width="1"/>
+      <line x1="1" y1="119.5" x2="12" y2="119.5" stroke="#838383" stroke-width="1"/>
+    </g>
     <!-- Focused -->
     <g clip-path="url(#textbox-focused-clip)">
-      <path d="M75,11 H78 V12 H79 V15 H78 V16 H75 V15 H74 V12 H75 Z" fill="#DDDDDD"/>
-      <rect x="75" y="12" width="3" height="3" fill="#FFFFFF"/>
-      <rect x="74" y="14" width="5" height="2" fill="#0078D7"/>
+      <rect x="1.5" y="122.5" width="10" height="8" rx="3" ry="3" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1"/>
+      <rect x="1" y="129" width="11" height="2" fill="#0078D7"/>
     </g>
     <!-- Disabled -->
-    <path d="M75,16 H78 V17 H79 V20 H78 V21 H75 V20 H74 V17 H75 Z" fill="#E0E0E0"/>
-    <rect x="75" y="17" width="3" height="3" fill="#FBFBFB"/>
+    <rect x="1.5" y="133.5" width="10" height="8" rx="3" ry="3" fill="#FBFBFB" stroke="#E0E0E0" stroke-width="1"/>
   </g>
 
   <!-- Small list/group frames & accent swatch (x=80..86, y=1..13) -->

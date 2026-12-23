@@ -39,123 +39,20 @@ return {
         textbox = {
             states = {
                 [1] = {
-                    source = {x = 74, y = 1, width = 5, height = 5},
-                    center = {x = 76, y = 3, width = 1, height = 1},
+                    source = {x = 1, y = 100, width = 11, height = 9},
+                    center = {x = 6, y = 104, width = 1, height = 1},
                 },
                 [2] = {
-                    source = {x = 74, y = 6, width = 5, height = 5},
-                    center = {x = 76, y = 8, width = 1, height = 1},
+                    source = {x = 1, y = 111, width = 11, height = 9},
+                    center = {x = 6, y = 115, width = 1, height = 1},
                 },
                 [3] = {
-                    source = {x = 74, y = 11, width = 5, height = 5},
-                    center = {x = 76, y = 13, width = 1, height = 1},
+                    source = {x = 1, y = 122, width = 11, height = 9},
+                    center = {x = 6, y = 126, width = 1, height = 1},
                 },
                 [0] = {
-                    source = {x = 74, y = 16, width = 5, height = 5},
-                    center = {x = 76, y = 18, width = 1, height = 1},
-                },
-            },
-        },
-        listbox = {
-            states = {
-                [1] = {
-                    source = {x = 80, y = 1, width = 3, height = 3},
-                    center = {x = 81, y = 2, width = 1, height = 1},
-                },
-                [2] = {
-                    source = {x = 80, y = 1, width = 3, height = 3},
-                    center = {x = 81, y = 2, width = 1, height = 1},
-                },
-                [3] = {
-                    source = {x = 80, y = 1, width = 3, height = 3},
-                    center = {x = 81, y = 2, width = 1, height = 1},
-                },
-                [0] = {
-                    source = {x = 80, y = 10, width = 3, height = 3},
-                    center = {x = 81, y = 11, width = 1, height = 1},
-                },
-            },
-        },
-        listbox_item = {
-            states = {
-                [1] = {
-                    source = {x = 83, y = 5, width = 3, height = 4},
-                    center = {x = 84, y = 6, width = 1, height = 2},
-                },
-                [2] = {
-                    source = {x = 83, y = 5, width = 3, height = 4},
-                    center = {x = 84, y = 6, width = 1, height = 2},
-                },
-                [3] = {
-                    source = {x = 83, y = 1, width = 3, height = 4},
-                    center = {x = 84, y = 2, width = 1, height = 2},
-                },
-                [0] = {
-                    source = {x = 83, y = 5, width = 3, height = 4},
-                    center = {x = 84, y = 6, width = 1, height = 2},
-                },
-            },
-        },
-        scrollbar_thumb = {
-            states = {
-                [1] = {
-                    source = {x = 30, y = 66, width = 17, height = 11},
-                    center = {x = 38, y = 70, width = 2, height = 3},
-                },
-                [2] = {
-                    source = {x = 30, y = 77, width = 17, height = 11},
-                    center = {x = 38, y = 81, width = 2, height = 3},
-                },
-                [3] = {
-                    source = {x = 30, y = 88, width = 17, height = 11},
-                    center = {x = 38, y = 92, width = 2, height = 3},
-                },
-                [0] = {
-                    source = {x = 30, y = 110, width = 17, height = 11},
-                    center = {x = 38, y = 114, width = 2, height = 3},
-                },
-            },
-        },
-        scrollbar_rail = {x = 30, y = 99, width = 17, height = 11},
-    },
-    ['fl-studio'] = {
-        button = {
-            states = {
-                [1] = {
-                    source = {x = 1, y = 1, width = 11, height = 9},
-                    center = {x = 6, y = 5, width = 1, height = 1},
-                },
-                [2] = {
-                    source = {x = 1, y = 12, width = 11, height = 9},
-                    center = {x = 6, y = 16, width = 1, height = 1},
-                },
-                [3] = {
-                    source = {x = 1, y = 23, width = 11, height = 9},
-                    center = {x = 6, y = 27, width = 1, height = 1},
-                },
-                [0] = {
-                    source = {x = 1, y = 34, width = 11, height = 9},
-                    center = {x = 6, y = 38, width = 1, height = 1},
-                },
-            },
-        },
-        textbox = {
-            states = {
-                [1] = {
-                    source = {x = 74, y = 1, width = 5, height = 5},
-                    center = {x = 76, y = 3, width = 1, height = 1},
-                },
-                [2] = {
-                    source = {x = 74, y = 6, width = 5, height = 5},
-                    center = {x = 76, y = 8, width = 1, height = 1},
-                },
-                [3] = {
-                    source = {x = 74, y = 11, width = 5, height = 5},
-                    center = {x = 76, y = 13, width = 1, height = 1},
-                },
-                [0] = {
-                    source = {x = 74, y = 16, width = 5, height = 5},
-                    center = {x = 76, y = 18, width = 1, height = 1},
+                    source = {x = 1, y = 133, width = 11, height = 9},
+                    center = {x = 6, y = 137, width = 1, height = 1},
                 },
             },
         },
@@ -348,20 +245,20 @@ return {
         textbox = {
             states = {
                 [1] = {
-                    source = {x = 74, y = 1, width = 5, height = 5},
-                    center = {x = 76, y = 3, width = 1, height = 1},
+                    source = {x = 1, y = 100, width = 11, height = 9},
+                    center = {x = 6, y = 104, width = 1, height = 1},
                 },
                 [2] = {
-                    source = {x = 74, y = 6, width = 5, height = 5},
-                    center = {x = 76, y = 8, width = 1, height = 1},
+                    source = {x = 1, y = 111, width = 11, height = 9},
+                    center = {x = 6, y = 115, width = 1, height = 1},
                 },
                 [3] = {
-                    source = {x = 74, y = 11, width = 5, height = 5},
-                    center = {x = 76, y = 13, width = 1, height = 1},
+                    source = {x = 1, y = 122, width = 11, height = 9},
+                    center = {x = 6, y = 126, width = 1, height = 1},
                 },
                 [0] = {
-                    source = {x = 74, y = 16, width = 5, height = 5},
-                    center = {x = 76, y = 18, width = 1, height = 1},
+                    source = {x = 1, y = 133, width = 11, height = 9},
+                    center = {x = 6, y = 137, width = 1, height = 1},
                 },
             },
         },
@@ -760,20 +657,20 @@ return {
         textbox = {
             states = {
                 [1] = {
-                    source = {x = 74, y = 1, width = 5, height = 5},
-                    center = {x = 76, y = 3, width = 1, height = 1},
+                    source = {x = 1, y = 100, width = 11, height = 9},
+                    center = {x = 6, y = 104, width = 1, height = 1},
                 },
                 [2] = {
-                    source = {x = 74, y = 6, width = 5, height = 5},
-                    center = {x = 76, y = 8, width = 1, height = 1},
+                    source = {x = 1, y = 111, width = 11, height = 9},
+                    center = {x = 6, y = 115, width = 1, height = 1},
                 },
                 [3] = {
-                    source = {x = 74, y = 11, width = 5, height = 5},
-                    center = {x = 76, y = 13, width = 1, height = 1},
+                    source = {x = 1, y = 122, width = 11, height = 9},
+                    center = {x = 6, y = 126, width = 1, height = 1},
                 },
                 [0] = {
-                    source = {x = 74, y = 16, width = 5, height = 5},
-                    center = {x = 76, y = 18, width = 1, height = 1},
+                    source = {x = 1, y = 133, width = 11, height = 9},
+                    center = {x = 6, y = 137, width = 1, height = 1},
                 },
             },
         },
@@ -863,20 +760,20 @@ return {
         textbox = {
             states = {
                 [1] = {
-                    source = {x = 74, y = 1, width = 5, height = 5},
-                    center = {x = 76, y = 3, width = 1, height = 1},
+                    source = {x = 1, y = 100, width = 11, height = 9},
+                    center = {x = 6, y = 104, width = 1, height = 1},
                 },
                 [2] = {
-                    source = {x = 74, y = 6, width = 5, height = 5},
-                    center = {x = 76, y = 8, width = 1, height = 1},
+                    source = {x = 1, y = 111, width = 11, height = 9},
+                    center = {x = 6, y = 115, width = 1, height = 1},
                 },
                 [3] = {
-                    source = {x = 74, y = 11, width = 5, height = 5},
-                    center = {x = 76, y = 13, width = 1, height = 1},
+                    source = {x = 1, y = 122, width = 11, height = 9},
+                    center = {x = 6, y = 126, width = 1, height = 1},
                 },
                 [0] = {
-                    source = {x = 74, y = 16, width = 5, height = 5},
-                    center = {x = 76, y = 18, width = 1, height = 1},
+                    source = {x = 1, y = 133, width = 11, height = 9},
+                    center = {x = 6, y = 137, width = 1, height = 1},
                 },
             },
         },

@@ -75,8 +75,31 @@ DEFAULT_NINESLICE_METADATA: StyleMetadata = {
     "scrollbar_rail": (30, 99, 17, 11),
 }
 
+# 11x9 rounded textbox layout (y=100..142) shared by rounded modern styles so
+# textboxes support the same corner radius as 11x9 buttons.
+ROUNDED_TEXTBOX_METADATA: StyleMetadata = {
+    "states": {
+        1: {"source": (1, 100, 11, 9), "center": (6, 104, 1, 1)},
+        2: {"source": (1, 111, 11, 9), "center": (6, 115, 1, 1)},
+        3: {"source": (1, 122, 11, 9), "center": (6, 126, 1, 1)},
+        0: {"source": (1, 133, 11, 9), "center": (6, 137, 1, 1)},
+    },
+}
+
 # Per-style 1x nineslice overrides for themes whose sprite layout or center slices differ.
 STYLE_NINESLICE_OVERRIDES: dict[str, StyleMetadata] = {
+    "crackhex": {
+        "textbox": ROUNDED_TEXTBOX_METADATA,
+    },
+    "neptune": {
+        "textbox": ROUNDED_TEXTBOX_METADATA,
+    },
+    "windows-11": {
+        "textbox": ROUNDED_TEXTBOX_METADATA,
+    },
+    "windows-11-dark": {
+        "textbox": ROUNDED_TEXTBOX_METADATA,
+    },
     "input-direction": {
         "button": {
             "states": {

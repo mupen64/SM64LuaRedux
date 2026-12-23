@@ -18,12 +18,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
   <!-- Rounded buttons (x=1..11, 6 states) -->
   <g id="buttons">
-    <rect x="1.5" y="1.5" width="10" height="8" rx="4" ry="4" fill="#333333" stroke="url(#btn-border-normal)" stroke-width="1"/>
-    <rect x="1.5" y="12.5" width="10" height="8" rx="4" ry="4" fill="#454545" stroke="url(#btn-border-normal)" stroke-width="1"/>
-    <rect x="1.5" y="23.5" width="10" height="8" rx="4" ry="4" fill="#666666" stroke="#9b9b9b" stroke-width="1"/>
-    <rect x="1.5" y="34.5" width="10" height="8" rx="4" ry="4" fill="#333333" stroke="#404040" stroke-width="1"/>
-    <rect x="1.5" y="45.5" width="10" height="8" rx="4" ry="4" fill="#333333" stroke="url(#btn-border-focus)" stroke-width="1"/>
-    <rect x="1.5" y="56.5" width="10" height="8" rx="4" ry="4" fill="#333333" stroke="url(#btn-border-focus)" stroke-width="1"/>
+    <rect x="1.5" y="1.5" width="10" height="8" rx="3" ry="3" fill="#333333" stroke="url(#btn-border-normal)" stroke-width="1"/>
+    <rect x="1.5" y="12.5" width="10" height="8" rx="3" ry="3" fill="#454545" stroke="url(#btn-border-normal)" stroke-width="1"/>
+    <rect x="1.5" y="23.5" width="10" height="8" rx="3" ry="3" fill="#666666" stroke="#9b9b9b" stroke-width="1"/>
+    <rect x="1.5" y="34.5" width="10" height="8" rx="3" ry="3" fill="#333333" stroke="#404040" stroke-width="1"/>
+    <rect x="1.5" y="45.5" width="10" height="8" rx="3" ry="3" fill="#333333" stroke="url(#btn-border-focus)" stroke-width="1"/>
+    <rect x="1.5" y="56.5" width="10" height="8" rx="3" ry="3" fill="#333333" stroke="url(#btn-border-focus)" stroke-width="1"/>
   </g>
 
   <!-- Vertical trackbar thumbs (x=14..24, 5 states) -->
@@ -93,12 +93,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <rect x="66.5" y="64.5" width="6" height="20" fill="#333333" stroke="#404040" stroke-width="1"/>
   </g>
 
-  <!-- Small rounded frames / dots (x=74..78, 4 states) -->
-  <g id="small-dots">
-    <circle cx="76.5" cy="3.5" r="2" fill="#383838" stroke="#9b9b9b" stroke-width="1"/>
-    <circle cx="76.5" cy="8.5" r="2" fill="#383838" stroke="#c8c8c8" stroke-width="1"/>
-    <circle cx="76.5" cy="13.5" r="2" fill="#383838" stroke="#ffffff" stroke-width="1"/>
-    <circle cx="76.5" cy="18.5" r="2" fill="#383838" stroke="#404040" stroke-width="1"/>
+  <!-- Textbox 11x9 9-slice frames (x=1..12, y=100..142, 4 states) -->
+  <g id="textbox-frames">
+    <rect x="1.5" y="100.5" width="10" height="8" rx="3" ry="3" fill="#383838" stroke="#9b9b9b" stroke-width="1"/>
+    <rect x="1.5" y="111.5" width="10" height="8" rx="3" ry="3" fill="#383838" stroke="#c8c8c8" stroke-width="1"/>
+    <rect x="1.5" y="122.5" width="10" height="8" rx="3" ry="3" fill="#383838" stroke="#ffffff" stroke-width="1"/>
+    <rect x="1.5" y="133.5" width="10" height="8" rx="3" ry="3" fill="#383838" stroke="#404040" stroke-width="1"/>
   </g>
 
   <!-- Tiny 3x3 cross frames and selection swatch (x=80..85, y=1..12) -->

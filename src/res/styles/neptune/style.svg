@@ -19,14 +19,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
     </g>
   </defs>
 
-  <!-- 1. Rounded pill buttons (x=1..11, y=1..64) -->
+  <!-- 1. Rounded buttons (x=1..11, y=1..64) -->
   <g id="buttons">
-    <rect x="1.5" y="1.5" width="10" height="8" rx="3.8" ry="3.8" fill="#1E2233" stroke="#00091E" stroke-width="1"/>
-    <rect x="1.5" y="12.5" width="10" height="8" rx="3.8" ry="3.8" fill="#6EE4E7" stroke="#141721" stroke-width="1"/>
-    <rect x="1.5" y="23.5" width="10" height="8" rx="3.8" ry="3.8" fill="#D05DF3" stroke="#141721" stroke-width="1"/>
-    <rect x="1.5" y="34.5" width="10" height="8" rx="3.8" ry="3.8" fill="#1E2233" stroke="#00091E" stroke-width="1"/>
-    <rect x="1.5" y="45.5" width="10" height="8" rx="3.8" ry="3.8" fill="#141721" stroke="#6EE4E7" stroke-width="1"/>
-    <rect x="1.5" y="56.5" width="10" height="8" rx="3.8" ry="3.8" fill="#141721" stroke="#6EE4E7" stroke-width="1"/>
+    <rect x="1.5" y="1.5" width="10" height="8" rx="3" ry="3" fill="#1E2233" stroke="#00091E" stroke-width="1"/>
+    <rect x="1.5" y="12.5" width="10" height="8" rx="3" ry="3" fill="#6EE4E7" stroke="#141721" stroke-width="1"/>
+    <rect x="1.5" y="23.5" width="10" height="8" rx="3" ry="3" fill="#D05DF3" stroke="#141721" stroke-width="1"/>
+    <rect x="1.5" y="34.5" width="10" height="8" rx="3" ry="3" fill="#1E2233" stroke="#00091E" stroke-width="1"/>
+    <rect x="1.5" y="45.5" width="10" height="8" rx="3" ry="3" fill="#141721" stroke="#6EE4E7" stroke-width="1"/>
+    <rect x="1.5" y="56.5" width="10" height="8" rx="3" ry="3" fill="#141721" stroke="#6EE4E7" stroke-width="1"/>
   </g>
 
   <!-- 2. Vertical slider thumbs (x=14..24, y=1..95) -->
@@ -92,12 +92,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <rect x="66.5" y="64.5" width="6" height="20" rx="1" ry="1" fill="#0F1018" stroke="#090B0F" stroke-width="1" opacity="0.608"/>
   </g>
 
-  <!-- 7. Small 5x5 boxes (x=74..78, y=1..20) -->
-  <g id="small-boxes">
-    <rect x="74.5" y="1.5" width="4" height="4" rx="0.8" ry="0.8" fill="#141721" stroke="#0D1016" stroke-width="1"/>
-    <rect x="74.5" y="6.5" width="4" height="4" rx="1" ry="1" fill="#8700F6" stroke="#141721" stroke-width="1"/>
-    <rect x="74.5" y="11.5" width="4" height="4" rx="1" ry="1" fill="#141721" stroke="#C40ED3" stroke-width="1"/>
-    <rect x="74.5" y="16.5" width="4" height="4" rx="0.8" ry="0.8" fill="#0C0E14" stroke="#080A0D" stroke-width="1" opacity="0.608"/>
+  <!-- 7. Textbox 11x9 9-slice frames (x=1..12, y=100..142) -->
+  <g id="textbox-frames">
+    <rect x="1.5" y="100.5" width="10" height="8" rx="3" ry="3" fill="#141721" stroke="#0D1016" stroke-width="1"/>
+    <rect x="1.5" y="111.5" width="10" height="8" rx="3" ry="3" fill="#8700F6" stroke="#141721" stroke-width="1"/>
+    <rect x="1.5" y="122.5" width="10" height="8" rx="3" ry="3" fill="#141721" stroke="#C40ED3" stroke-width="1"/>
+    <rect x="1.5" y="133.5" width="10" height="8" rx="3" ry="3" fill="#0C0E14" stroke="#080A0D" stroke-width="1" opacity="0.608"/>
   </g>
 
   <!-- 8. Tiny border/fill swatches (x=80..85, y=1..12) -->
