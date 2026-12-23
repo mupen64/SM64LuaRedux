@@ -266,20 +266,37 @@ local function draw_navbar()
     end
 end
 
+local restart_gc = setmetatable({}, {
+    __close = function()
+        collectgarbage('restart')
+    end,
+})
+
+---@param callback fun()
+---@return fun()
+local function with_gc_paused(callback)
+    return function()
+        local gc_guard<close> = collectgarbage('isrunning') and restart_gc
+        if gc_guard then
+            collectgarbage('stop')
+        end
+        callback()
+    end
+end
+
 local previous_tab_index = Settings.tab_index
 local view_transition_x = -5
 local view_out_transition = ugui.transition.fly({ x = 5, y = 0, duration = 0.1 })
 
-local function atdrawd2d()
+local main_window = emu.main_window()
+main_window:atpaint(with_gc_paused(function()
     ugui.PREFERS_REDUCED_MOTION = Settings.animations == 'disabled'
         or (Settings.animations == 'system' and emu.get_pref('reduced_motion'))
     view_out_transition.duration = 0.1
     Styles.refresh_system_style()
-    d2d.set_target_fps(emu.get_ff() and Settings.ff_fps or nil)
-
-    if d2d and d2d.clear then
-        d2d.clear(0, 0, 0, 0)
-    end
+    local fast_forwarding = emu.get_speed_mode() ~= Mupen.CoreSpeedMode.Normal
+    painter.set_target_fps(fast_forwarding and Settings.ff_fps or nil)
+    painter.current():clear({r = 0, g = 0, b = 0, a = 0})
 
     keys = input.get()
     G_KEYS = ugui.internal.deep_clone(keys)
@@ -348,7 +365,7 @@ local function atdrawd2d()
     key_events = {}
 
     execute_defer_draw_queue()
-end
+end))
 
 local function at_loadstate()
     -- Previous state is now messed up, since it's not the actual previous frame but some other game state
@@ -357,28 +374,9 @@ local function at_loadstate()
     Memory.update_previous()
 end
 
-local restart_gc = setmetatable({}, {
-    __close = function()
-        collectgarbage('restart')
-    end,
-})
-
----@param callback fun()
----@return fun()
-local function with_gc_paused(callback)
-    return function()
-        local gc_guard<close> = collectgarbage('isrunning') and restart_gc
-        if gc_guard then
-            collectgarbage('stop')
-        end
-        callback()
-    end
-end
-
 emu.atloadstate(at_loadstate)
 emu.atinput(at_input)
 emu.atvi(with_gc_paused(at_vi))
-emu.atdrawd2d(with_gc_paused(atdrawd2d))
 emu.atstop(function()
     Presets.save()
     Drawing.size_down()
@@ -386,10 +384,10 @@ emu.atstop(function()
     ugui.free()
 end)
 
-emu.atmouse(function(args)
+main_window:atmouse(function(args)
     stored_mouse_events[#stored_mouse_events + 1] = args
 end)
 
-emu.atkey(function(args)
+main_window:atkey(function(args)
     key_events[#key_events + 1] = args
 end)

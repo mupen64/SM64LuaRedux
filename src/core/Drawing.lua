@@ -14,18 +14,22 @@ Drawing = {
 
 
 function Drawing.size_up()
-    Drawing.initial_size = wgui.info()
-    Drawing.scale = (Drawing.initial_size.height - 23) / 600
+    local window = emu.main_window()
+    local initial_size = window:size()
+    Drawing.initial_size = {width = initial_size.x, height = initial_size.y}
+    Drawing.scale = (initial_size.y - 23) / 600
     Drawing.scale = MoreMaths.round(Drawing.scale, 2)
 
     local extra_space = (Settings.grid_size * 8) * Drawing.scale
-    wgui.resize(math.floor(Drawing.initial_size.width + extra_space), Drawing.initial_size.height)
-    Drawing.size = wgui.info()
+    window:resize(math.floor(initial_size.x + extra_space), initial_size.y)
+    local size = window:size()
+    Drawing.size = {width = size.x, height = size.y}
     print('Scale factor ' .. Drawing.scale)
 end
 
 function Drawing.size_down()
-    wgui.resize(wgui.info().width - (wgui.info().width - Drawing.initial_size.width), wgui.info().height)
+    local window = emu.main_window()
+    window:resize(Drawing.initial_size.width, window:size().y)
 end
 
 local function adjust_rect(rect)

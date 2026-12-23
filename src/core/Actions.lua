@@ -157,7 +157,7 @@ actions[#actions + 1] = wrap_params({
 
 actions[#actions + 1] = wrap_params({
     path = ACTION_SET_MOVEMENT_MODE_DISABLED,
-    hotkey = { ctrl = true, key = string.byte('1') },
+    hotkey = {ctrl = true, trigger = {type = 'keycode', value = Mupen.keycode.SDLK_1}},
     on_press = function()
         Settings.tas.movement_mode = MovementModes.disabled
         action.notify_active_changed(ACTION_MOVEMENT_MODE .. '>*')
@@ -169,7 +169,7 @@ actions[#actions + 1] = wrap_params({
 
 actions[#actions + 1] = wrap_params({
     path = ACTION_SET_MOVEMENT_MODE_MATCH_YAW,
-    hotkey = { ctrl = true, key = string.byte('2') },
+    hotkey = {ctrl = true, trigger = {type = 'keycode', value = Mupen.keycode.SDLK_2}},
     on_press = function()
         Settings.tas.movement_mode = MovementModes.match_yaw
         Settings.tas.atan_readonly_r = nil
@@ -182,7 +182,7 @@ actions[#actions + 1] = wrap_params({
 
 actions[#actions + 1] = wrap_params({
     path = ACTION_SET_MOVEMENT_MODE_REVERSE_YAW,
-    hotkey = { ctrl = true, key = string.byte('3') },
+    hotkey = {ctrl = true, trigger = {type = 'keycode', value = Mupen.keycode.SDLK_3}},
     on_press = function()
         Settings.tas.movement_mode = MovementModes.reverse_yaw
         action.notify_active_changed(ACTION_MOVEMENT_MODE .. '>*')
@@ -194,7 +194,7 @@ actions[#actions + 1] = wrap_params({
 
 actions[#actions + 1] = wrap_params({
     path = ACTION_SET_MOVEMENT_MODE_MATCH_ANGLE,
-    hotkey = { ctrl = true, key = string.byte('4') },
+    hotkey = {ctrl = true, trigger = {type = 'keycode', value = Mupen.keycode.SDLK_4}},
     on_press = function()
         Settings.tas.movement_mode = MovementModes.match_angle
         action.notify_active_changed(ACTION_MOVEMENT_MODE .. '>*')
@@ -220,7 +220,7 @@ actions[#actions + 1] = wrap_params({
 
 actions[#actions + 1] = wrap_params({
     path = ACTION_DECREMENT_ANGLE,
-    hotkey = { ctrl = true, key = Mupen.VKeycodes.VK_OEM_MINUS },
+    hotkey = {ctrl = true, trigger = {type = 'keycode', value = Mupen.keycode.SDLK_MINUS}},
     on_press = function()
         if is_keyboard_captured then
             return
@@ -240,7 +240,7 @@ actions[#actions + 1] = wrap_params({
 
 actions[#actions + 1] = wrap_params({
     path = ACTION_INCREMENT_ANGLE,
-    hotkey = { ctrl = true, key = Mupen.VKeycodes.VK_OEM_PLUS },
+    hotkey = {ctrl = true, trigger = {type = 'keycode', value = Mupen.keycode.SDLK_EQUALS}},
     on_press = function()
         if is_keyboard_captured then
             return
