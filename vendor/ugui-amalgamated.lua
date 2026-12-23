@@ -71,7 +71,7 @@ local ugui = {
 ---@field public context_menu_result UguiMenuResult? The result of this control's context menu, when it is dismissed or an item is selected.
 ---Additional information about a placed control.
 
----@alias UguiControlReturnValue { primary: any, meta: UguiMeta }
+---@alias UguiGetReturnValue fun(control: UguiControl, data: any): any, UguiMeta
 
 
 ---@enum UguiVisualState
@@ -527,6 +527,7 @@ ugui.end_frame = function()
 
 
     ugui.internal.save_transition_scene()
+    ugui.internal.release_scene_nodes()
     ugui.internal.scene_root.children = {}
     ugui.internal.scene_root.sorted_children = nil
     ugui.internal.scene_nodes_by_uid = {}
@@ -569,6 +570,11 @@ end
 ---@field public overflow_range_y number? Vertical scroll range in pixels.
 ---@field public overflow_wheel_y_consumed boolean? Whether this node used the current frame's vertical wheel input.
 ---@field public overflow_viewport {width: number, height: number}? Content viewport excluding scrollbars.
+---@field public transform_generation integer? Input pass generation of the cached world transform.
+---@field public world_sx number?
+---@field public world_sy number?
+---@field public world_tx number?
+---@field public world_ty number?
 
 ---@class _UguiInternalSceneRoot
 ---@field public children _UguiInternalSceneNode[]
@@ -577,6 +583,9 @@ end
 ---@class _UguiInternalControlState
 ---@field public type string The type last used with this resolved UguiUID.
 ---@field public frame integer The most recent frame in which this resolved UguiUID was placed.
+
+---@type _UguiInternalSceneNode[]
+local scene_node_pool = {}
 
 local unpack_values = table.unpack or unpack
 local function pack_values(...)
@@ -596,6 +605,23 @@ ugui.internal = {
 
     ---@type integer
     scene_node_order = 0,
+
+    ---Releases live scene nodes after transition snapshots have been saved.
+    release_scene_nodes = function()
+        for i = 1, ugui.internal.scene_node_order do
+            local node = scene_node_pool[i]
+            local children = node.children
+            for j = #children, 1, -1 do
+                children[j] = nil
+            end
+            node.control, node.parent, node.sorted_children = nil, nil, nil
+            if node.overflow_viewport then
+                node.overflow_viewport = nil
+                node.overflow_range_x, node.overflow_range_y = nil, nil
+                node.overflow_wheel_y_consumed = nil
+            end
+        end
+    end,
 
     ---@type Painter
     painter = nil,
@@ -757,12 +783,7 @@ ugui.internal = {
     end,
 
     default_get_return_value = function()
-        return {
-            primary = nil,
-            meta = {
-                signal_change = ugui.signal_change_states.none,
-            },
-        }
+        return nil, {signal_change = ugui.signal_change_states.none}
     end,
 
     ---@param event MouseEventArgs
@@ -1005,6 +1026,8 @@ ugui.internal = {
 
     ---Does core input processing work, such as control capture/hover/click state management.
     do_input_processing = function()
+        ugui.internal.begin_input_transform_cache()
+
         ---@type UguiControl?
         local clicked_control = nil
         ---@type UguiControl?
@@ -1033,14 +1056,14 @@ ugui.internal = {
             local wheel_hittestable = effective_hittestable
                 or (entry.overflow_range_x or 0) > 0 or (entry.overflow_range_y or 0) > 0
             if ugui.internal.wheel_hovered_control == nil and wheel_hittestable
-                and ugui.internal.hittest_node(ugui.internal.environment.mouse_position, entry) then
+                and ugui.internal.hittest_node(ugui.internal.environment.mouse_position, entry, true) then
                 ugui.internal.wheel_hovered_control = control._uid
             end
 
             -- Determine the clicked control if we haven't already
             if clicked_control == nil and effective_hittestable then
                 if ugui.internal.is_mouse_just_down() then
-                    if ugui.internal.hittest_node(ugui.internal.mouse_down_position, entry) then
+                    if ugui.internal.hittest_node(ugui.internal.mouse_down_position, entry, true) then
                         clicked_control = control
                         keyboard_captured_control = entry
                         mouse_captured_control = entry
@@ -1050,7 +1073,7 @@ ugui.internal = {
 
             -- Determine the hovered control if we haven't already
             if ugui.internal.hovered_control == nil and effective_hittestable then
-                if ugui.internal.hittest_node(ugui.internal.environment.mouse_position, entry) then
+                if ugui.internal.hittest_node(ugui.internal.environment.mouse_position, entry, true) then
                     ugui.internal.hovered_control = control._uid
 
                     if ugui.internal.hovered_control ~= prev_hovered_control then
@@ -1070,7 +1093,7 @@ ugui.internal = {
                 }
                 local target_node
                 ugui.internal.foreach_scene_node(function(entry)
-                    if entry.control.hittestable ~= false and ugui.internal.hittest_node(point, entry) then
+                    if entry.control.hittestable ~= false and ugui.internal.hittest_node(point, entry, true) then
                         target_node = entry
                         return false
                     end
@@ -1129,7 +1152,7 @@ ugui.internal = {
                 ugui.internal.foreach_scene_node(function(entry)
                     local effective_hittestable = entry.control.hittestable ~= false
                     if effective_hittestable and
-                        ugui.internal.hittest_node({x = mouse_event.x, y = mouse_event.y}, entry) then
+                        ugui.internal.hittest_node({x = mouse_event.x, y = mouse_event.y}, entry, true) then
                         if entry.is_enabled then
                             target = entry.control
                         end
@@ -1181,7 +1204,8 @@ ugui.internal = {
 ---@param control_type string The control's type.
 ---@param fn fun()? A callback invoked after placement. Controls placed by the callback become children of this control.
 ---@param initialize_data fun(control: UguiControl, data: any)? Initializes control-specific data on first placement.
----@return UguiControlReturnValue # The control's return value.
+---@return any primary The control's primary value.
+---@return UguiMeta meta Placement metadata.
 local control_impl = function(control, control_type, fn, initialize_data)
     ugui.internal.assert(control_type ~= '', 'empty control_type is no longer allowed')
     local previous_node = ugui.internal.scene_nodes_by_uid[control._uid]
@@ -1193,25 +1217,23 @@ local control_impl = function(control, control_type, fn, initialize_data)
         error('UguiUID -1 is reserved for the global context menu.', 2)
     end
 
-    local get_return_value = control.get_return_value or ugui.internal.default_get_return_value
+    local get_return_value = control.get_return_value
 
     local execution_start = ugui.DEBUG and os.clock()
-    local return_value
-    local render_rect = ugui.internal.compute_render_rect(control)
-    control._render_rect = render_rect
+    control._render_rect = ugui.internal.compute_render_rect(control)
     ugui.internal.prepare_transition(control)
-    local revert_styler_mixin = ugui.internal.apply_styler_mixin(control)
-
-    local is_new_control = ugui.internal.control_data[control._uid] == nil
-    if is_new_control then
-        ugui.internal.control_data[control._uid] = {
-            signal_change = ugui.signal_change_states.none,
-        }
-    end
+    local revert_styler_mixin = control.styler_mixin and ugui.internal.apply_styler_mixin(control)
 
     local control_data = ugui.internal.control_data[control._uid]
-    if is_new_control and initialize_data then
-        initialize_data(control, control_data)
+    local is_new_control = control_data == nil
+    if is_new_control then
+        control_data = {
+            signal_change = ugui.signal_change_states.none,
+        }
+        ugui.internal.control_data[control._uid] = control_data
+        if initialize_data then
+            initialize_data(control, control_data)
+        end
     end
 
     if control_type == 'listbox' then
@@ -1219,8 +1241,8 @@ local control_impl = function(control, control_type, fn, initialize_data)
     end
 
     -- Run the control callback once to stabilize the return value for the first state.
-    if is_new_control then
-        return_value = get_return_value(control, control_data)
+    if is_new_control and get_return_value then
+        get_return_value(control, control_data)
     end
 
     local stored_control_type = ugui.internal.control_types[control._uid]
@@ -1236,33 +1258,41 @@ local control_impl = function(control, control_type, fn, initialize_data)
     end
 
     -- Run the control callback immediately so callers receive an up-to-date value instead of the previous frame's result.
-    return_value = get_return_value(control, control_data)
+    local primary, meta = (get_return_value or ugui.internal.default_get_return_value)(control, control_data)
 
     if execution_start then
         ugui.internal.record_control_execution_time(control._uid, execution_start)
     end
 
-    ugui.internal.scene_node_order = ugui.internal.scene_node_order + 1
     local parent_node = ugui.internal.current_parent or ugui.internal.scene_root
     local x_mode, y_mode = ugui.internal.get_overflow_modes(control, control_type)
-    local scene_node = {
-        control = control,
-        type = control_type,
-        parent = parent_node,
-        children = {},
-        scroll_x = x_mode == ugui.overflow.scroll and (control_data.overflow_scroll_x or 0) or 0,
-        scroll_y = y_mode == ugui.overflow.scroll and (control_data.overflow_scroll_y or 0) or 0,
-        order = ugui.internal.scene_node_order,
-        is_enabled = control.is_enabled ~= false
-            and (parent_node == ugui.internal.scene_root or parent_node.is_enabled ~= false),
-    }
+    local scroll_x = x_mode == ugui.overflow.scroll and (control_data.overflow_scroll_x or 0) or 0
+    local scroll_y = y_mode == ugui.overflow.scroll and (control_data.overflow_scroll_y or 0) or 0
+    local is_enabled = control.is_enabled ~= false
+        and (parent_node == ugui.internal.scene_root or parent_node.is_enabled ~= false)
+
+    local order = ugui.internal.scene_node_order + 1
+    local scene_node = scene_node_pool[order]
+    if not scene_node then
+        scene_node = {order = order, children = {}}
+        scene_node_pool[order] = scene_node
+    end
+    scene_node.control = control
+    scene_node.type = control_type
+    scene_node.parent = parent_node
+    scene_node.scroll_x = scroll_x
+    scene_node.scroll_y = scroll_y
+    scene_node.is_enabled = is_enabled
+
+    ugui.internal.scene_node_order = order
     parent_node.children[#parent_node.children + 1] = scene_node
     parent_node.sorted_children = nil
     ugui.internal.scene_nodes_by_uid[control._uid] = scene_node
-    ugui.internal.control_types[control._uid] = {
-        type = control_type,
-        frame = ugui.internal.frame_index,
-    }
+    if stored_control_type then
+        stored_control_type.frame = ugui.internal.frame_index
+    else
+        ugui.internal.control_types[control._uid] = {type = control_type, frame = ugui.internal.frame_index}
+    end
 
     if fn then
         local previous_parent = ugui.internal.current_parent
@@ -1270,12 +1300,19 @@ local control_impl = function(control, control_type, fn, initialize_data)
         local ok, error_message = pcall(fn)
         ugui.internal.current_parent = previous_parent
         if not ok then
-            revert_styler_mixin()
+            if revert_styler_mixin then
+                revert_styler_mixin()
+            end
             error(error_message, 0)
         end
+
+        -- The callback can change the parent's overflow modes.
+        x_mode, y_mode = ugui.internal.get_overflow_modes(control, control_type)
     end
 
-    ugui.internal.layout_overflow(scene_node)
+    if x_mode == ugui.overflow.scroll or y_mode == ugui.overflow.scroll then
+        ugui.internal.layout_overflow(scene_node, x_mode, y_mode)
+    end
 
     local context_menu_state = ugui.internal.context_menu_state
     if control._uid ~= ugui.internal.context_menu_uid and context_menu_state
@@ -1300,20 +1337,24 @@ local control_impl = function(control, control_type, fn, initialize_data)
             ugui.internal.context_menu_placing = false
             ugui.internal.current_parent = previous_parent
             if not ok then
-                revert_styler_mixin()
+                if revert_styler_mixin then
+                    revert_styler_mixin()
+                end
                 error(menu_result, 0)
             end
 
-            return_value.meta.context_menu_result = menu_result
+            meta.context_menu_result = menu_result
             if menu_result.item ~= nil or menu_result.dismissed then
                 ugui.internal.context_menu_state = nil
             end
         end
     end
 
-    revert_styler_mixin()
+    if revert_styler_mixin then
+        revert_styler_mixin()
+    end
 
-    return return_value
+    return primary, meta
 end
 
 ugui.internal.control = control_impl
@@ -1528,12 +1569,16 @@ ugui.internal.inflate_rect = function(rectangle, amount)
     }
 end
 
+local function coordinates_in_rect(x, y, rect)
+    return x >= rect.x and x <= rect.x + rect.width
+        and y >= rect.y and y <= rect.y + rect.height
+end
+
 ---@param point UguiVector2
 ---@param rect UguiRect
 ---@return boolean inside
 ugui.internal.point_in_rect = function(point, rect)
-    return point.x >= rect.x and point.x <= rect.x + rect.width and
-        point.y >= rect.y and point.y <= rect.y + rect.height
+    return coordinates_in_rect(point.x, point.y, rect)
 end
 
 ---@param point UguiVector2
@@ -1871,11 +1916,57 @@ ugui.internal.get_listbox_viewport = function(control)
     return {x = rect.x, y = rect.y, width = layout.viewport_width, height = layout.viewport_height}
 end
 
+local function compose_control_transform(control, sx, sy, tx, ty)
+    local rect = control._render_rect
+    local cx = rect.x + (control.cx or rect.width / 2)
+    local cy = rect.y + (control.cy or rect.height / 2)
+    local local_sx, local_sy = control.sx or 1, control.sy or 1
+    tx = tx + sx * ((control._t_tx or control.tx or 0) + cx * (1 - local_sx))
+    ty = ty + sy * ((control._t_ty or control.ty or 0) + cy * (1 - local_sy))
+    return sx * local_sx, sy * local_sy, tx, ty
+end
+
+local input_transform_generation = 0
+
+ugui.internal.begin_input_transform_cache = function()
+    input_transform_generation = input_transform_generation + 1
+end
+
+local function get_node_transform(node, cache_transform)
+    if not node or node == ugui.internal.scene_root then
+        return 1, 1, 0, 0
+    end
+    if cache_transform and node.transform_generation == input_transform_generation then
+        return node.world_sx, node.world_sy, node.world_tx, node.world_ty
+    end
+    local parent = node.parent
+    if parent == ugui.internal.scene_root and (not cache_transform or #node.children == 0) then
+        return compose_control_transform(node.control, 1, 1, 0, 0)
+    end
+    local sx, sy, tx, ty = compose_control_transform(node.control, get_node_transform(parent, cache_transform))
+    if cache_transform then
+        node.world_sx, node.world_sy, node.world_tx, node.world_ty = sx, sy, tx, ty
+        node.transform_generation = input_transform_generation
+    end
+    return sx, sy, tx, ty
+end
+
+local function untransform_coordinates(point, sx, sy, tx, ty)
+    if sx == 0 or sy == 0 then
+        return nil
+    end
+    if sx == 1 and sy == 1 and tx == 0 and ty == 0 then
+        return point.x, point.y
+    end
+    return (point.x - tx) / sx, (point.y - ty) / sy
+end
+
 ---Returns the per-axis clipping bounds for a child, or nil when both axes are visible.
 ---@param node _UguiInternalSceneNode
 ---@param child _UguiInternalSceneNode
+---@param cache_transform boolean?
 ---@return UguiRect?
-ugui.internal.get_child_clip_rect = function(node, child)
+ugui.internal.get_child_clip_rect = function(node, child, cache_transform)
     local control = node.control
     local x_mode, y_mode = ugui.internal.get_overflow_modes(control, node.type)
     local clip_x = x_mode and x_mode ~= ugui.overflow.visible
@@ -1886,18 +1977,25 @@ ugui.internal.get_child_clip_rect = function(node, child)
     local rect = control._render_rect
     local viewport = node.overflow_viewport or rect
     local scrollbar = child.control._overflow_scrollbar
-    local window = ugui.internal.environment.window_size
-    local start = ugui.internal.untransform_point(control, {x = 0, y = 0})
-    local finish = ugui.internal.untransform_point(control, window)
-    if not start or not finish then
+    local sx, sy, tx, ty = get_node_transform(node, cache_transform)
+    if sx == 0 or sy == 0 then
         return {x = 0, y = 0, width = 0, height = 0}
     end
-    return {
-        x = clip_x and rect.x or math.min(start.x, finish.x),
-        y = clip_y and rect.y or math.min(start.y, finish.y),
-        width = clip_x and (scrollbar and rect.width or viewport.width) or math.abs(finish.x - start.x),
-        height = clip_y and (scrollbar and rect.height or viewport.height) or math.abs(finish.y - start.y),
-    }
+    local x, y = rect.x, rect.y
+    local width, height = viewport.width, viewport.height
+    if scrollbar then
+        width, height = rect.width, rect.height
+    end
+    local window = ugui.internal.environment.window_size
+    if not clip_x then
+        local start, finish = -tx / sx, (window.x - tx) / sx
+        x, width = math.min(start, finish), math.abs(finish - start)
+    end
+    if not clip_y then
+        local start, finish = -ty / sy, (window.y - ty) / sy
+        y, height = math.min(start, finish), math.abs(finish - start)
+    end
+    return {x = x, y = y, width = width, height = height}
 end
 
 ---Measures unscrolled child bounds, including descendants that are visible outside their parent.
@@ -1959,12 +2057,8 @@ end
 
 ---Finalizes a control's viewport and places its reserved scrollbar children.
 ---@param node _UguiInternalSceneNode
-ugui.internal.layout_overflow = function(node)
+ugui.internal.layout_overflow = function(node, x_mode, y_mode)
     local control = node.control
-    local x_mode, y_mode = ugui.internal.get_overflow_modes(control, node.type)
-    if x_mode ~= ugui.overflow.scroll and y_mode ~= ugui.overflow.scroll then
-        return
-    end
     local data = ugui.internal.control_data[control._uid]
     local layout = node.type == 'listbox' and data.ugui_overflow_layout
     if not layout or layout.uses_child_sizes then
@@ -2067,20 +2161,10 @@ end
 ugui.internal.get_control_transform = function(control, parent_only)
     local node = ugui.internal.find_node(control._uid)
     local parent = node and node.parent or ugui.internal.current_parent
-    local sx, sy, tx, ty = 1, 1, 0, 0
-    if parent and parent ~= ugui.internal.scene_root then
-        sx, sy, tx, ty = ugui.internal.get_control_transform(parent.control)
+    if parent_only then
+        return get_node_transform(parent)
     end
-    if not parent_only then
-        local rect = control._render_rect
-        local cx = rect.x + (control.cx or rect.width / 2)
-        local cy = rect.y + (control.cy or rect.height / 2)
-        local local_sx, local_sy = control.sx or 1, control.sy or 1
-        tx = tx + sx * ((control._t_tx or control.tx or 0) + cx * (1 - local_sx))
-        ty = ty + sy * ((control._t_ty or control.ty or 0) + cy * (1 - local_sy))
-        sx, sy = sx * local_sx, sy * local_sy
-    end
-    return sx, sy, tx, ty
+    return compose_control_transform(control, get_node_transform(parent))
 end
 
 ---Maps a scene point back into the absolute layout coordinates used by control callbacks.
@@ -2089,25 +2173,25 @@ end
 ---@param parent_only boolean?
 ---@return UguiVector2?
 ugui.internal.untransform_point = function(control, point, parent_only)
-    local sx, sy, tx, ty = ugui.internal.get_control_transform(control, parent_only)
-    if sx == 0 or sy == 0 then
+    local x, y = untransform_coordinates(point, ugui.internal.get_control_transform(control, parent_only))
+    if x == nil then
         return nil
     end
-    return {x = (point.x - tx) / sx, y = (point.y - ty) / sy}
+    return {x = x, y = y}
 end
 
 ---Checks whether a point is inside every clipping ancestor of a node.
 ---@param point UguiVector2
 ---@param node _UguiInternalSceneNode
+---@param cache_transform boolean?
 ---@return boolean
-ugui.internal.is_point_inside_clip_ancestors = function(point, node)
+ugui.internal.is_point_inside_clip_ancestors = function(point, node, cache_transform)
     local ancestor = node.parent
     while ancestor and ancestor ~= ugui.internal.scene_root do
-        local control = ancestor.control
-        local clip = ugui.internal.get_child_clip_rect(ancestor, node)
+        local clip = ugui.internal.get_child_clip_rect(ancestor, node, cache_transform)
         if clip then
-            local local_point = ugui.internal.untransform_point(control, point)
-            if not local_point or not ugui.internal.point_in_rect(local_point, clip) then
+            local x, y = untransform_coordinates(point, get_node_transform(ancestor, cache_transform))
+            if x == nil or not coordinates_in_rect(x, y, clip) then
                 return false
             end
         end
@@ -2120,8 +2204,9 @@ end
 ---Checks a scene node's own bounds and all clipping ancestor bounds.
 ---@param point UguiVector2
 ---@param node _UguiInternalSceneNode
+---@param cache_transform boolean?
 ---@return boolean
-ugui.internal.hittest_node = function(point, node)
+ugui.internal.hittest_node = function(point, node, cache_transform)
     local ancestor = node
     while ancestor and ancestor ~= ugui.internal.scene_root do
         if ancestor.exiting or (ancestor.control._t_opacity and ancestor.control._t_opacity <= 0) then
@@ -2129,52 +2214,48 @@ ugui.internal.hittest_node = function(point, node)
         end
         ancestor = ancestor.parent
     end
-    local local_point = ugui.internal.untransform_point(node.control, point)
-    return local_point ~= nil and ugui.internal.hittest(local_point, node.control)
-        and ugui.internal.is_point_inside_clip_ancestors(point, node)
-end
-
-
-local function render_rectangle_from_parent(rectangle, parent_rectangle)
-    return {
-        x = parent_rectangle.x + rectangle.x,
-        y = parent_rectangle.y + rectangle.y,
-        width = rectangle.width,
-        height = rectangle.height,
-    }
-end
-
-local function get_parent_render_rectangle(parent)
-    if parent == nil or parent == ugui.internal.scene_root then
-        return {x = 0, y = 0, width = 0, height = 0}
+    local x, y = untransform_coordinates(point, get_node_transform(node, cache_transform))
+    if x == nil then
+        return false
     end
-    return assert(parent.control._render_rect)
+    local control = node.control
+    if control.hittest then
+        local hit = control.hittest(control, {x = x, y = y})
+        if cache_transform then
+            -- A user callback can change any control's transform before the next query.
+            input_transform_generation = input_transform_generation + 1
+        end
+        if not hit then
+            return false
+        end
+    elseif not coordinates_in_rect(x, y, control._render_rect) then
+        return false
+    end
+    return ugui.internal.is_point_inside_clip_ancestors(point, node, cache_transform)
+end
+
+
+local function render_rectangle_from_parent(control, parent)
+    local rectangle = control.rectangle
+    local x, y = rectangle.x, rectangle.y
+    if parent and parent ~= ugui.internal.scene_root then
+        local parent_rectangle = assert(parent.control._render_rect)
+        x, y = parent_rectangle.x + x, parent_rectangle.y + y
+        if not control._overflow_scrollbar then
+            x = x - (parent.scroll_x or 0)
+            y = y - (parent.scroll_y or 0)
+        end
+    end
+    return {x = x, y = y, width = rectangle.width, height = rectangle.height}
 end
 
 ---Computes a control's absolute rectangle using its current parent.
 ---@param control UguiControl
 ---@return UguiRect
 ugui.internal.compute_render_rect = function(control)
-    local parent = ugui.internal.current_parent
-    local rect = render_rectangle_from_parent(control.rectangle, get_parent_render_rectangle(parent))
-    if parent and parent ~= ugui.internal.scene_root and not control._overflow_scrollbar then
-        rect.x = rect.x - (parent.scroll_x or 0)
-        rect.y = rect.y - (parent.scroll_y or 0)
-    end
-    return rect
+    return render_rectangle_from_parent(control, ugui.internal.current_parent)
 end
 
-
----Checks whether a point is inside the control's custom hit region, or its render rectangle by default.
----@param point UguiVector2
----@param control UguiControl
----@return boolean
-ugui.internal.hittest = function(point, control)
-    if control.hittest then
-        return control.hittest(control, point)
-    end
-    return ugui.internal.point_in_rect(point, control._render_rect)
-end
 
 ---Recomputes a placed node and its descendants after a local rectangle changes.
 ---@param control UguiControl
@@ -2184,23 +2265,15 @@ ugui.internal.update_render_rect = function(control)
         return
     end
 
-    local function update_node(current_node, parent_rectangle)
+    local function update_node(current_node)
         local current_control = current_node.control
-        local render_rect = render_rectangle_from_parent(
-            current_control.rectangle,
-            parent_rectangle
-        )
-        if current_node.parent ~= ugui.internal.scene_root and not current_control._overflow_scrollbar then
-            render_rect.x = render_rect.x - (current_node.parent.scroll_x or 0)
-            render_rect.y = render_rect.y - (current_node.parent.scroll_y or 0)
-        end
-        current_control._render_rect = render_rect
+        current_control._render_rect = render_rectangle_from_parent(current_control, current_node.parent)
         for i = 1, #current_node.children do
-            update_node(current_node.children[i], render_rect)
+            update_node(current_node.children[i])
         end
     end
 
-    update_node(node, get_parent_render_rectangle(node.parent))
+    update_node(node)
 end
 
 
@@ -4271,7 +4344,7 @@ ugui.internal.get_debug_overlay_layout = function()
     local debug_font_size = ugui.standard_styler.params.font_size + 2
     local available_width = math.max(1, window_size.x - 16)
     local desired_radius = math.max(1, math.min(48, (available_width - 40) / 2))
-    local panel_width = math.min(available_width, math.max(256, desired_radius * 2 + 40))
+    local panel_width = math.min(available_width, math.max(256, desired_radius * 2 + 40) * 1.5)
     local radius = math.max(1, math.min(48, (panel_width - 40) / 2))
     local panel_y = 8
     local panel_x = math.max(0, window_size.x - panel_width - 8)
@@ -4348,8 +4421,16 @@ ugui.internal.add_debug_overlay_controls = function()
                 and 'Frame: waiting for samples'
                 or string.format('Frame: %.2f ms | %.1f FPS', average_frame_time * 1000,
                     average_frame_time > 0 and 1 / average_frame_time or 0)
+            local gc_text
+            if emu.get_gc_time and #ugui.internal.frame_times > 0 then
+                local gc_time, host_fps = emu.get_gc_time()
+                if gc_time and host_fps and host_fps > 0 then
+                    gc_text = string.format(' | GC: ~%.2f ms/frame', gc_time * 1000 / host_fps)
+                    frame_text = frame_text .. gc_text
+                end
+            end
             local scale_text = string.format('Scale: %.0f%% | Ctrl+Up/Down', ugui.internal.scale * 100)
-            local function add_status_label(uid, text, y)
+            local function add_status_label(uid, text, y, fit)
                 ugui.label({
                     uid = uid,
                     rectangle = {x = 12, y = y, width = layout.panel_width - 24, height = 18},
@@ -4359,10 +4440,11 @@ ugui.internal.add_debug_overlay_controls = function()
                     align_x = ugui.alignment.start,
                     align_y = ugui.alignment.center,
                     plaintext = true,
+                    fit = fit,
                     z_index = 1,
                 })
             end
-            add_status_label(uids.frame, frame_text, 30)
+            add_status_label(uids.frame, frame_text, 30, gc_text ~= nil)
             add_status_label(uids.scale, scale_text, 48)
 
             local timing_view = ugui.internal.debug_timing_view
@@ -5016,7 +5098,7 @@ end
 ---@field public draw (fun(control: UguiControl))? Draws the control. Use `control._render_rect` instead of `control.rectangle`.
 ---@field public measure (fun(control: UguiControl, constraint: UguiVector2): UguiVector2?)? Computes the desired content size given the constraints. Returning nil means using child sizes. Must not mutate `control`.
 ---@field public hittest (fun(control: UguiControl, point: UguiVector2): boolean)? Provides hittesting for the control. By default, the check is whether the point is inside `control._render_rect`.
----@field public get_return_value (fun(control: UguiControl, data: any): UguiControlReturnValue)? Computes the control's current return value and updates its data; use `control._render_rect` for absolute bounds.
+---@field public get_return_value UguiGetReturnValue? Updates control data and returns the primary value and metadata as two Lua values. Use `control._render_rect` for absolute bounds.
 ---@field public hittestable boolean? Whether this control instance participates in hit-testing. Defaults to `true`, except controls with a different placement default, such as labels and panels. Set this to `true` or `false` to override the default.
 ---@field public styler_mixin any? An optional styler mixin table which can override specific styler parameters for this control. Inherited by children.
 ---@field public rectangle UguiRect The control's rectangle relative to its parent's origin. Top-level controls are relative to the scene origin.
@@ -5078,8 +5160,7 @@ ugui.panel = function(control, fn)
         control.hittestable = false
     end
 
-    local result = ugui.internal.control(control, 'panel', fn)
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'panel', fn)
 end
 
 -- ------------------------------------------------------------
@@ -5139,8 +5220,7 @@ ugui.label = function(control, fn)
     end
     control.draw = control.draw or label_draw
 
-    local result = ugui.internal.control(control, 'label', fn)
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'label', fn)
 end
 
 -- ------------------------------------------------------------
@@ -5161,18 +5241,14 @@ local button_label_uid<const> = -3
 
 ---@param control UguiButton
 ---@param data any
----@return UguiControlReturnValue
+---@return boolean
+---@return UguiMeta
 local function button_get_return_value(control, data)
     local pressed = ugui.internal.clicked_control == control._uid
 
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change, pressed)
 
-    return {
-        primary = pressed,
-        meta = {
-            signal_change = data.signal_change,
-        },
-    }
+    return pressed, {signal_change = data.signal_change}
 end
 
 
@@ -5189,7 +5265,7 @@ ugui.button = function(control, fn)
     ugui.internal.assert(type(control.text) == 'string', 'expected text to be string')
     control.draw = control.draw or button_draw
     control.get_return_value = control.get_return_value or button_get_return_value
-    local result = ugui.internal.control(control, 'button', function()
+    return ugui.internal.control(control, 'button', function()
         local visual_state = ugui.get_visual_state(control)
         ugui.label({
             uid = button_label_uid,
@@ -5203,8 +5279,6 @@ ugui.button = function(control, fn)
             fn()
         end
     end)
-
-    return result.primary, result.meta
 end
 
 -- ------------------------------------------------------------
@@ -5225,7 +5299,8 @@ local toggle_button_label_uid<const> = -3
 
 ---@param control UguiToggleButton
 ---@param data any
----@return UguiControlReturnValue
+---@return boolean
+---@return UguiMeta
 local function toggle_button_get_return_value(control, data)
     data.is_checked = control.is_checked
 
@@ -5237,12 +5312,7 @@ local function toggle_button_get_return_value(control, data)
 
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change, pressed)
 
-    return {
-        primary = data.is_checked,
-        meta = {
-            signal_change = data.signal_change,
-        },
-    }
+    return data.is_checked, {signal_change = data.signal_change}
 end
 
 
@@ -5263,7 +5333,7 @@ ugui.toggle_button = function(control, fn)
     ugui.internal.assert(type(control.is_checked) == 'boolean', 'expected is_checked to be boolean')
     control.draw = control.draw or toggle_button_draw
     control.get_return_value = control.get_return_value or toggle_button_get_return_value
-    local result = ugui.internal.control(control, 'toggle_button', function()
+    return ugui.internal.control(control, 'toggle_button', function()
         local visual_state = ugui.get_visual_state(control)
         if control.is_checked and control.is_enabled ~= false then
             visual_state = ugui.visual_states.active
@@ -5281,9 +5351,6 @@ ugui.toggle_button = function(control, fn)
             fn()
         end
     end)
-    ---@cast result UguiControlReturnValue
-
-    return result.primary, result.meta
 end
 
 -- ------------------------------------------------------------
@@ -5308,7 +5375,8 @@ local carrousel_button_label_right_uid<const> = -5
 
 ---@param control UguiCarrouselButton
 ---@param data any
----@return UguiControlReturnValue
+---@return integer
+---@return UguiMeta
 local function carrousel_button_get_return_value(control, data)
     data.selected_index = control.selected_index
     local rectangle = control._render_rect
@@ -5336,12 +5404,7 @@ local function carrousel_button_get_return_value(control, data)
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change,
         selected_index ~= control.selected_index)
 
-    return {
-        primary = selected_index,
-        meta = {
-            signal_change = data.signal_change,
-        },
-    }
+    return selected_index, {signal_change = data.signal_change}
 end
 
 
@@ -5359,7 +5422,7 @@ ugui.carrousel_button = function(control, fn)
     ugui.internal.assert(type(control.selected_index) == 'number', 'expected selected_index to be number')
     control.draw = control.draw or carrousel_button_draw
     control.get_return_value = control.get_return_value or carrousel_button_get_return_value
-    local result = ugui.internal.control(control, 'carrousel_button', function()
+    return ugui.internal.control(control, 'carrousel_button', function()
         local visual_state = ugui.get_visual_state(control)
         local color = ugui.standard_styler.params.button.text[visual_state]
         local icon_size = ugui.standard_styler.params.icon_size
@@ -5409,9 +5472,6 @@ ugui.carrousel_button = function(control, fn)
             fn()
         end
     end)
-    ---@cast result UguiControlReturnValue
-
-    return result.primary, result.meta
 end
 
 -- ------------------------------------------------------------
@@ -5432,7 +5492,8 @@ end
 
 ---@param control UguiScrollBar
 ---@param data any
----@return UguiControlReturnValue
+---@return number
+---@return UguiMeta
 local function scrollbar_get_return_value(control, data)
     data.value = control.value
     local rectangle = control._render_rect
@@ -5479,10 +5540,7 @@ local function scrollbar_get_return_value(control, data)
 
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change, control.value ~= data.value)
 
-    return {
-        primary = data.value,
-        meta = {signal_change = data.signal_change},
-    }
+    return data.value, {signal_change = data.signal_change}
 end
 
 
@@ -5527,9 +5585,7 @@ ugui.scrollbar = function(control, fn)
     ugui.internal.assert(type(control.ratio) == 'number', 'expected ratio to be number')
     control.draw = control.draw or scrollbar_draw
     control.get_return_value = control.get_return_value or scrollbar_get_return_value
-    local result = ugui.internal.control(control, 'scrollbar', fn)
-    ---@cast result UguiControlReturnValue
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'scrollbar', fn)
 end
 
 -- ------------------------------------------------------------
@@ -5555,7 +5611,8 @@ end
 
 ---@param control UguiListBox
 ---@param data any
----@return UguiControlReturnValue
+---@return integer?
+---@return UguiMeta
 local function listbox_get_return_value(control, data)
     data.selected_index = control.selected_index
 
@@ -5667,10 +5724,7 @@ local function listbox_get_return_value(control, data)
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change,
         control.selected_index ~= data.selected_index)
 
-    return {
-        primary = data.selected_index,
-        meta = {signal_change = data.signal_change},
-    }
+    return data.selected_index, {signal_change = data.signal_change}
 end
 
 
@@ -5699,9 +5753,7 @@ ugui.listbox = function(control, fn)
     control.measure = control.measure or listbox_measure
 
     control.get_return_value = control.get_return_value or listbox_get_return_value
-    local result = ugui.internal.control(control, 'listbox', fn, initialize_listbox_data)
-
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'listbox', fn, initialize_listbox_data)
 end
 
 -- ------------------------------------------------------------
@@ -5790,7 +5842,8 @@ end
 
 ---@param control UguiTextBox
 ---@param data any
----@return UguiControlReturnValue
+---@return string
+---@return UguiMeta
 local function textbox_get_return_value(control, data)
     local rectangle = control._render_rect
     data.text = control.text
@@ -5831,10 +5884,7 @@ local function textbox_get_return_value(control, data)
         not dragging and not keyboard_input then
         data.next_drag_scroll_time = nil
         data.signal_change = ugui.internal.process_signal_changes(data.signal_change, false)
-        return {
-            primary = data.text,
-            meta = {signal_change = data.signal_change},
-        }
+        return data.text, {signal_change = data.signal_change}
     end
 
     local text_style<const> = {
@@ -6196,10 +6246,7 @@ local function textbox_get_return_value(control, data)
 
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change, control.text ~= data.text)
 
-    return {
-        primary = data.text,
-        meta = {signal_change = data.signal_change},
-    }
+    return data.text, {signal_change = data.signal_change}
 end
 
 
@@ -6229,8 +6276,7 @@ ugui.textbox = function(control, fn)
         'expected history_size to be a non-negative integer or nil')
     control.draw = control.draw or textbox_draw
     control.get_return_value = control.get_return_value or textbox_get_return_value
-    local result<const> = ugui.internal.control(control, 'textbox', fn, initialize_textbox_data)
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'textbox', fn, initialize_textbox_data)
 end
 
 -- ------------------------------------------------------------
@@ -6265,7 +6311,8 @@ end
 
 ---@param control UguiComboBox
 ---@param data any
----@return UguiControlReturnValue
+---@return integer?
+---@return UguiMeta
 local function combobox_get_return_value(control, data)
     if not ugui.internal.is_control_enabled(control) then
         data.open = false
@@ -6289,10 +6336,7 @@ local function combobox_get_return_value(control, data)
         data.search_text = nil
     end
     data.was_open = data.open
-    return {
-        primary = selected_index,
-        meta = {signal_change = signal_change},
-    }
+    return selected_index, {signal_change = signal_change}
 end
 
 
@@ -6322,7 +6366,7 @@ ugui.combobox = function(control, fn)
 
     local button_size<const> = 30
     control.get_return_value = control.get_return_value or combobox_get_return_value
-    local result = ugui.internal.control(control, 'combobox', function()
+    local primary, meta = ugui.internal.control(control, 'combobox', function()
         local visual_state = ugui.get_visual_state(control)
         local data = ugui.internal.control_data[control._uid]
         if data.open and control.is_enabled ~= false then
@@ -6493,7 +6537,7 @@ ugui.combobox = function(control, fn)
         end)
         ugui.internal.keyboard_captured_control = restore_keyboard_capture
         data.selected_index = selected_index
-        result.primary = data.filtered_to_original and data.filtered_to_original[data.selected_index] or data.selected_index
+        primary = data.filtered_to_original and data.filtered_to_original[data.selected_index] or data.selected_index
 
         local enter_pressed = false
         -- allow confirming the selection with return when any of the owned controls captures keyboard input
@@ -6518,22 +6562,22 @@ ugui.combobox = function(control, fn)
             data.open = false
             data.search_text = nil
             data.filtered_to_original = nil
-            result.meta.signal_change = ugui.signal_change_states.ended
+            meta.signal_change = ugui.signal_change_states.ended
 
             -- discard the intermediate result when the user did not confirm it
             if clicked_outside or (data.filtered_items and next(data.filtered_items) == nil) then
                 data.selected_index = control.selected_index
-                result.primary = control.selected_index
+                primary = control.selected_index
             else
-                data.selected_index = result.primary
+                data.selected_index = primary
             end
         end
     else
         data.selected_index = control.selected_index
     end
 
-    local yield_primary = (control.preview_change or result.meta.signal_change == ugui.signal_change_states.ended)
-    return yield_primary and result.primary or control.selected_index, result.meta
+    local yield_primary = (control.preview_change or meta.signal_change == ugui.signal_change_states.ended)
+    return yield_primary and primary or control.selected_index, meta
 end
 
 -- ------------------------------------------------------------
@@ -6555,7 +6599,8 @@ end
 
 ---@param control UguiJoystick
 ---@param data any
----@return UguiControlReturnValue
+---@return UguiVector2
+---@return UguiMeta
 local function joystick_get_return_value(control, data)
     data.position = {x = control.position.x, y = control.position.y}
     local rectangle = control._render_rect
@@ -6580,10 +6625,7 @@ local function joystick_get_return_value(control, data)
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change,
         control.position.x ~= data.position.x or control.position.y ~= data.position.y)
 
-    return {
-        primary = data.position,
-        meta = {signal_change = data.signal_change},
-    }
+    return data.position, {signal_change = data.signal_change}
 end
 
 
@@ -6615,8 +6657,7 @@ ugui.joystick = function(control, fn)
         'expected y_snap to be nil or number')
     control.draw = control.draw or joystick_draw
     control.get_return_value = control.get_return_value or joystick_get_return_value
-    local result = ugui.internal.control(control, 'joystick', fn)
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'joystick', fn)
 end
 
 -- ------------------------------------------------------------
@@ -6698,7 +6739,8 @@ end
 
 ---@param control UguiColorPicker
 ---@param data any
----@return UguiControlReturnValue
+---@return UguiRGBAF
+---@return UguiMeta
 local function colorpicker_get_return_value(control, data)
     local input_color = control.color
     local hue, saturation, value = ugui.internal.rgbaf_to_hsv(input_color)
@@ -6916,10 +6958,7 @@ local function colorpicker_get_return_value(control, data)
         input_color.r ~= color.r or input_color.g ~= color.g or input_color.b ~= color.b or
         (input_color.a or 1) ~= color.a)
 
-    return {
-        primary = color,
-        meta = {signal_change = data.signal_change},
-    }
+    return color, {signal_change = data.signal_change}
 end
 
 local colorpicker_draw = function(control)
@@ -6957,8 +6996,7 @@ ugui.colorpicker = function(control, fn)
     control.hittest = control.hittest or colorpicker_hittest
     control.draw = control.draw or colorpicker_draw
     control.get_return_value = control.get_return_value or colorpicker_get_return_value
-    local result = ugui.internal.control(control, 'colorpicker', fn)
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'colorpicker', fn)
 end
 
 -- ------------------------------------------------------------
@@ -6977,7 +7015,8 @@ end
 
 ---@param control UguiTrackbar
 ---@param data any
----@return UguiControlReturnValue
+---@return number
+---@return UguiMeta
 local function trackbar_get_return_value(control, data)
     data.value = control.value
     local rectangle = control._render_rect
@@ -6996,10 +7035,7 @@ local function trackbar_get_return_value(control, data)
 
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change, control.value ~= data.value)
 
-    return {
-        primary = data.value,
-        meta = { signal_change = data.signal_change },
-    }
+    return data.value, {signal_change = data.signal_change}
 end
 
 
@@ -7015,8 +7051,7 @@ ugui.trackbar = function(control, fn)
     ugui.internal.assert(type(control.value) == 'number', 'expected position to be number')
     control.draw = control.draw or trackbar_draw
     control.get_return_value = control.get_return_value or trackbar_get_return_value
-    local result = ugui.internal.control(control, 'trackbar', fn)
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'trackbar', fn)
 end
 
 -- ------------------------------------------------------------
@@ -7133,7 +7168,8 @@ end
 
 ---@param control UguiMenu
 ---@param data any
----@return UguiControlReturnValue
+---@return UguiMenuResult
+---@return UguiMeta
 local function menu_get_return_value(control, data)
     data.hovered_path = data.hovered_path or {}
     local result = {item = nil, dismissed = false}
@@ -7199,10 +7235,7 @@ local function menu_get_return_value(control, data)
 
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change,
         result.item ~= nil or result.dismissed)
-    return {
-        primary = result,
-        meta = {signal_change = data.signal_change},
-    }
+    return result, {signal_change = data.signal_change}
 end
 
 local menu_draw = function(control)
@@ -7236,8 +7269,7 @@ ugui.menu = function(control)
     rectangle.x = render_rect.x - parent_offset_x
     rectangle.y = render_rect.y - parent_offset_y
 
-    local result = ugui.internal.control(control, 'menu', nil, menu_init)
-    return result.primary, result.meta
+    return ugui.internal.control(control, 'menu', nil, menu_init)
 end
 
 -- ------------------------------------------------------------
@@ -7269,13 +7301,11 @@ end
 
 ---@param control UguiTabControl
 ---@param data any
----@return UguiControlReturnValue
+---@return integer
+---@return UguiMeta
 local function tabcontrol_get_return_value(control, data)
     data.selected_index = control.selected_index
-    return {
-        primary = data.selected_index,
-        meta = {signal_change = data.signal_change},
-    }
+    return data.selected_index, {signal_change = data.signal_change}
 end
 
 
@@ -7396,7 +7426,8 @@ end
 
 ---@param control UguiNumberBox
 ---@param data any
----@return UguiControlReturnValue
+---@return number
+---@return UguiMeta
 local function numberbox_get_return_value(control, data)
     local rectangle = control._render_rect
     local prev_value_negative = control.value < 0
@@ -7500,10 +7531,7 @@ local function numberbox_get_return_value(control, data)
 
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change, control.value ~= data.value)
 
-    return {
-        primary = data.value,
-        meta = {signal_change = data.signal_change},
-    }
+    return data.value, {signal_change = data.signal_change}
 end
 
 
@@ -7590,7 +7618,7 @@ ugui.numberbox = function(control, fn)
         'expected show_negative to be boolean or nil')
     control.draw = control.draw or numberbox_draw
     control.get_return_value = control.get_return_value or numberbox_get_return_value
-    local result = ugui.internal.control(control, 'numberbox', fn, initialize_numberbox_data)
+    local _, meta = ugui.internal.control(control, 'numberbox', fn, initialize_numberbox_data)
     local data = ugui.internal.control_data[control._uid]
 
     if control.show_negative then
@@ -7625,7 +7653,7 @@ ugui.numberbox = function(control, fn)
         ugui.internal.update_render_rect(control)
     end
 
-    return math.floor(data.value), result.meta
+    return math.floor(data.value), meta
 end
 
 -- ------------------------------------------------------------
@@ -7656,13 +7684,11 @@ end
 
 ---@param control UguiSpinner
 ---@param data any
----@return UguiControlReturnValue
+---@return number
+---@return UguiMeta
 local function spinner_get_return_value(control, data)
     data.value = control.value or 0
-    return {
-        primary = data.value,
-        meta = {signal_change = data.signal_change},
-    }
+    return data.value, {signal_change = data.signal_change}
 end
 
 
@@ -7704,7 +7730,7 @@ ugui.spinner = function(control, fn)
     local button_size<const> = ugui.standard_styler.params.spinner.button_size
     local data
     local value
-    local result = ugui.internal.control(control, 'spinner', function()
+    local _, meta = ugui.internal.control(control, 'spinner', function()
         data = ugui.internal.control_data[control._uid]
         value = data.value
 
@@ -7817,10 +7843,9 @@ ugui.spinner = function(control, fn)
     value = clamp_value(value)
     data.value = value
     data.signal_change = ugui.internal.process_signal_changes(data.signal_change, control.value ~= value)
-    result.primary = value
-    result.meta.signal_change = data.signal_change
+    meta.signal_change = data.signal_change
 
-    return result.primary, result.meta
+    return value, meta
 end
 
 -- ------------------------------------------------------------
@@ -7980,7 +8005,7 @@ ugui.window = function(control, fn)
     local buttons_width = vertical_titlebar and titlebar_size or button_size * button_count
     local buttons_height = vertical_titlebar and button_size * button_count or titlebar_size
 
-    local result = ugui.internal.control(control, 'window', function()
+    local _, meta = ugui.internal.control(control, 'window', function()
         ugui.panel({
             uid = window_titlebar_panel_uid,
             rectangle = titlebar_rectangle,
@@ -8156,7 +8181,7 @@ ugui.window = function(control, fn)
         minimized = minimized,
         maximized = maximized,
         closed = closed,
-    }, result.meta
+    }, meta
 end
 
 -- ------------------------------------------------------------
