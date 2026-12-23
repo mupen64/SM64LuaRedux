@@ -3,305 +3,66 @@ Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
-  <defs>
-    <!-- Vertical slider thumb (11x19) -->
-    <path id="slider-thumb-v" d="M 0,0 H 11 V 14 L 6,19 H 5 L 0,14 Z"/>
-    <!-- Horizontal slider thumb (19x11) -->
-    <path id="slider-thumb-h" d="M 0,0 H 14 L 19,5 V 6 L 14,11 H 0 Z"/>
-    <!-- Checkbox checkmark (13x13 local coords) -->
-    <path id="checkmark" d="M 1.9,6.5 L 4.9,9.5 L 10.9,3.5" fill="none" stroke-width="1.35" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path id="checkmark-alt" d="M 1.6,6.15 L 4.6,9.15 L 10.6,3.15" fill="none" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <!-- Checkbox X-mark (13x13 local coords) -->
-    <path id="xmark" d="M 2.5,2.5 L 10.5,10.5 M 10.5,2.5 L 2.5,10.5" fill="none" stroke-width="0.78" stroke-linecap="butt"/>
-    <!-- Scrollbar chevrons -->
-    <path id="chevron-left" d="M 5.05,1.25 L 1.3,5 L 5.05,8.75" fill="none" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path id="chevron-right" d="M 0.95,1.25 L 4.7,5 L 0.95,8.75" fill="none" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path id="chevron-down" d="M 1.25,0.95 L 5,4.7 L 8.75,0.95" fill="none" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="miter"/>
-    <path id="chevron-up" d="M 1.25,5.05 L 5,1.3 L 8.75,5.05" fill="none" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="miter"/>
-  </defs>
-
-  <!-- Buttons (11x9 each, 6 states) -->
   <g id="buttons">
     <g transform="translate(1,1)">
-      <rect width="11" height="9" fill="#9b9b9b"/>
-      <rect x="1" y="1" width="9" height="7" fill="#333333"/>
+      <rect width="11" height="9" fill="#9b9b9b" />
+      <rect x="1" y="1" width="9" height="7" fill="#333333" />
     </g>
     <g transform="translate(1,12)">
-      <rect width="11" height="9" fill="#9b9b9b"/>
-      <rect x="1" y="1" width="9" height="7" fill="#454545"/>
+      <rect width="11" height="9" fill="#9b9b9b" />
+      <rect x="1" y="1" width="9" height="7" fill="#454545" />
     </g>
     <g transform="translate(1,23)">
-      <rect width="11" height="9" fill="#9b9b9b"/>
-      <rect x="1" y="1" width="9" height="7" fill="#666666"/>
+      <rect width="11" height="9" fill="#9b9b9b" />
+      <rect x="1" y="1" width="9" height="7" fill="#666666" />
     </g>
     <g transform="translate(1,34)">
-      <rect width="11" height="9" fill="#404040"/>
-      <rect x="1" y="1" width="9" height="7" fill="#333333"/>
-    </g>
-    <g transform="translate(1,45)">
-      <rect width="11" height="9" fill="#ffffff"/>
-      <rect x="1" y="1" width="9" height="7" fill="#333333"/>
-    </g>
-    <g transform="translate(1,56)">
-      <rect width="11" height="9" fill="#ffffff"/>
-      <rect x="1" y="1" width="9" height="7" fill="#333333"/>
+      <rect width="11" height="9" fill="#404040" />
+      <rect x="1" y="1" width="9" height="7" fill="#333333" />
     </g>
   </g>
-
-  <!-- Vertical slider thumbs (11x19 each, 5 states) -->
-  <g id="slider-thumbs-vertical">
-    <use href="#slider-thumb-v" x="14" y="1" fill="#0078d7"/>
-    <use href="#slider-thumb-v" x="14" y="20" fill="#171717"/>
-    <use href="#slider-thumb-v" x="14" y="39" fill="#cccccc"/>
-    <use href="#slider-thumb-v" x="14" y="58" fill="#0078d7"/>
-    <use href="#slider-thumb-v" x="14" y="77" fill="#cccccc"/>
-  </g>
-
-  <!-- Horizontal slider thumbs (19x11 each, 5 states) -->
-  <g id="slider-thumbs-horizontal">
-    <use href="#slider-thumb-h" x="26" y="1" fill="#0078d7"/>
-    <use href="#slider-thumb-h" x="26" y="12" fill="#171717"/>
-    <use href="#slider-thumb-h" x="26" y="23" fill="#cccccc"/>
-    <use href="#slider-thumb-h" x="26" y="34" fill="#0078d7"/>
-    <use href="#slider-thumb-h" x="26" y="45" fill="#cccccc"/>
-  </g>
-
-  <!-- Slider track (3x3) -->
-  <g id="slider-track" transform="translate(48,1)">
-    <rect width="3" height="3" fill="#d6d6d6"/>
-    <rect x="1" y="1" width="1" height="1" fill="#e7eaea"/>
-  </g>
-
-  <!-- Scrollbar thumbs (17x11 each, 5 states) -->
   <g id="scrollbar-thumbs" transform="translate(30,66)">
-    <rect width="17" height="55" fill="#171717"/>
-    <rect x="1" y="0" width="15" height="11" fill="#4d4d4d"/>
-    <rect x="1" y="11" width="15" height="11" fill="#7a7a7a"/>
-    <rect x="1" y="22" width="15" height="11" fill="#a6a6a6"/>
-    <rect x="1" y="44" width="15" height="11" fill="#4d4d4d"/>
+    <rect width="17" height="55" fill="#171717" />
+    <rect x="1" y="0" width="15" height="11" fill="#4d4d4d" />
+    <rect x="1" y="11" width="15" height="11" fill="#7a7a7a" />
+    <rect x="1" y="22" width="15" height="11" fill="#a6a6a6" />
+    <rect x="1" y="44" width="15" height="11" fill="#4d4d4d" />
   </g>
-
-  <!-- Radio buttons (13x13 each, 8 states) -->
-  <g id="radio-buttons">
-    <!-- Unchecked: normal, hot, pressed, disabled -->
-    <circle cx="58.5" cy="7.5" r="6" fill="#ffffff" stroke="#333333" stroke-width="1"/>
-    <circle cx="58.5" cy="20.5" r="6" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
-    <circle cx="58.5" cy="33.5" r="6" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
-    <g transform="translate(52,40)">
-      <circle cx="6.5" cy="6.5" r="5.5" fill="#ffffff"/>
-      <circle cx="6.5" cy="6.5" r="6" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
-    </g>
-    <!-- Checked: normal, hot, pressed, disabled -->
-    <g transform="translate(52,53)">
-      <circle cx="6.5" cy="6.5" r="6" fill="#ffffff" stroke="#333333" stroke-width="1"/>
-      <circle cx="6.5" cy="6.5" r="3.55" fill="#333333"/>
-    </g>
-    <g transform="translate(52,66)">
-      <circle cx="6.5" cy="6.5" r="6" fill="#ffffff" stroke="#0078d7" stroke-width="1"/>
-      <circle cx="6.5" cy="6.5" r="3.55" fill="#0078d7"/>
-    </g>
-    <g transform="translate(52,79)">
-      <circle cx="6.5" cy="6.5" r="6" fill="#cce4f7" stroke="#005499" stroke-width="1"/>
-      <circle cx="6.5" cy="6.5" r="3.55" fill="#005499"/>
-    </g>
-    <g transform="translate(52,92)">
-      <circle cx="6.5" cy="6.5" r="5.5" fill="#ffffff"/>
-      <circle cx="6.5" cy="6.5" r="6" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
-      <circle cx="6.5" cy="6.5" r="3.55" fill="#cccccc"/>
-    </g>
-  </g>
-
-  <!-- Tall buttons / combo dropdown buttons (7x21 each, 4 states) -->
-  <g id="tall-buttons">
-    <g transform="translate(66,1)">
-      <rect width="7" height="21" fill="#9b9b9b"/>
-      <rect x="1" y="1" width="5" height="19" fill="#333333"/>
-    </g>
-    <g transform="translate(66,22)">
-      <rect width="7" height="21" fill="#9b9b9b"/>
-      <rect x="1" y="1" width="5" height="19" fill="#454545"/>
-    </g>
-    <g transform="translate(66,43)">
-      <rect width="7" height="21" fill="#9b9b9b"/>
-      <rect x="1" y="1" width="5" height="19" fill="#666666"/>
-    </g>
-    <g transform="translate(66,64)">
-      <rect width="7" height="21" fill="#404040"/>
-      <rect x="1" y="1" width="5" height="19" fill="#333333"/>
-    </g>
-  </g>
-
-  <!-- Textboxes (5x5 each, 4 states) -->
   <g id="textboxes">
     <g transform="translate(74,1)">
-      <rect width="5" height="5" fill="#9b9b9b"/>
-      <rect x="1" y="1" width="3" height="3" fill="#383838"/>
+      <rect width="5" height="5" fill="#9b9b9b" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
     </g>
     <g transform="translate(74,6)">
-      <rect width="5" height="5" fill="#c8c8c8"/>
-      <rect x="1" y="1" width="3" height="3" fill="#383838"/>
+      <rect width="5" height="5" fill="#c8c8c8" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
     </g>
     <g transform="translate(74,11)">
-      <rect width="5" height="5" fill="#ffffff"/>
-      <rect x="1" y="1" width="3" height="3" fill="#383838"/>
+      <rect width="5" height="5" fill="#ffffff" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
     </g>
     <g transform="translate(74,16)">
-      <rect width="5" height="5" fill="#404040"/>
-      <rect x="1" y="1" width="3" height="3" fill="#383838"/>
+      <rect width="5" height="5" fill="#404040" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
     </g>
   </g>
-
-  <!-- Listboxes (3x3 each, 4 states) and selection highlight (3x4) -->
   <g id="listboxes">
     <g transform="translate(80,1)">
-      <rect width="3" height="3" fill="#7a7a7a"/>
-      <rect x="1" y="1" width="1" height="1" fill="#383838"/>
+      <rect width="3" height="3" fill="#7a7a7a" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
     </g>
     <g transform="translate(80,4)">
-      <rect width="3" height="3" fill="#171717"/>
-      <rect x="1" y="1" width="1" height="1" fill="#383838"/>
+      <rect width="3" height="3" fill="#171717" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
     </g>
     <g transform="translate(80,7)">
-      <rect width="3" height="3" fill="#0078d7"/>
-      <rect x="1" y="1" width="1" height="1" fill="#383838"/>
+      <rect width="3" height="3" fill="#0078d7" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
     </g>
     <g transform="translate(80,10)">
-      <rect width="3" height="3" fill="#cccccc"/>
-      <rect x="1" y="1" width="1" height="1" fill="#383838"/>
+      <rect width="3" height="3" fill="#cccccc" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
     </g>
-    <rect id="selection-highlight" x="83" y="1" width="3" height="4" fill="#3399ff"/>
-  </g>
-
-  <!-- Checkboxes (13x13 each, 20 states) -->
-  <g id="checkboxes">
-    <!-- Unchecked: normal, hot, pressed, disabled -->
-    <g transform="translate(86,1)">
-      <rect width="13" height="13" fill="#333333"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-    </g>
-    <g transform="translate(86,14)">
-      <rect width="13" height="13" fill="#0078d7"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-    </g>
-    <g transform="translate(86,27)">
-      <rect width="13" height="13" fill="#005499"/>
-      <rect x="1" y="1" width="11" height="11" fill="#cce4f7"/>
-    </g>
-    <g transform="translate(86,40)">
-      <rect width="13" height="13" fill="#cccccc"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-    </g>
-
-    <!-- Checked: normal, hot, pressed, disabled -->
-    <g transform="translate(86,53)">
-      <rect width="13" height="13" fill="#333333"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#checkmark" stroke="#333333"/>
-    </g>
-    <g transform="translate(86,66)">
-      <rect width="13" height="13" fill="#0078d7"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#checkmark-alt" stroke="#0078d7"/>
-    </g>
-    <g transform="translate(86,79)">
-      <rect width="13" height="13" fill="#005499"/>
-      <rect x="1" y="1" width="11" height="11" fill="#cce4f7"/>
-      <use href="#checkmark-alt" stroke="#005499"/>
-    </g>
-    <g transform="translate(86,92)">
-      <rect width="13" height="13" fill="#cccccc"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#checkmark-alt" stroke="#cccccc"/>
-    </g>
-
-    <!-- Indeterminate: normal, hot, pressed, disabled -->
-    <g transform="translate(86,105)">
-      <rect width="13" height="13" fill="#333333"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <rect x="3" y="3" width="7" height="7" fill="#333333"/>
-    </g>
-    <g transform="translate(86,118)">
-      <rect width="13" height="13" fill="#0078d7"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <rect x="3" y="3" width="7" height="7" fill="#0078d7"/>
-    </g>
-    <g transform="translate(86,131)">
-      <rect width="13" height="13" fill="#005499"/>
-      <rect x="1" y="1" width="11" height="11" fill="#cce4f7"/>
-      <rect x="3" y="3" width="7" height="7" fill="#005499"/>
-    </g>
-    <g transform="translate(86,144)">
-      <rect width="13" height="13" fill="#cccccc"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <rect x="3" y="3" width="7" height="7" fill="#cccccc"/>
-    </g>
-
-    <!-- Checked (alt): normal, hot, pressed, disabled -->
-    <g transform="translate(86,157)">
-      <rect width="13" height="13" fill="#333333"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#checkmark" stroke="#333333"/>
-    </g>
-    <g transform="translate(86,170)">
-      <rect width="13" height="13" fill="#0078d7"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#checkmark" stroke="#0078d7"/>
-    </g>
-    <g transform="translate(86,183)">
-      <rect width="13" height="13" fill="#005499"/>
-      <rect x="1" y="1" width="11" height="11" fill="#cce4f7"/>
-      <use href="#checkmark" stroke="#005499"/>
-    </g>
-    <g transform="translate(86,196)">
-      <rect width="13" height="13" fill="#cccccc"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#checkmark" stroke="#cccccc"/>
-    </g>
-
-    <!-- Crossed / excluded: normal, hot, pressed, disabled -->
-    <g transform="translate(86,209)">
-      <rect width="13" height="13" fill="#333333"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#xmark" stroke="#333333"/>
-    </g>
-    <g transform="translate(86,222)">
-      <rect width="13" height="13" fill="#0078d7"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#xmark" stroke="#0078d7"/>
-    </g>
-    <g transform="translate(86,235)">
-      <rect width="13" height="13" fill="#005499"/>
-      <rect x="1" y="1" width="11" height="11" fill="#cce4f7"/>
-      <use href="#xmark" stroke="#005499"/>
-    </g>
-    <g transform="translate(86,248)">
-      <rect width="13" height="13" fill="#cccccc"/>
-      <rect x="1" y="1" width="11" height="11" fill="#ffffff"/>
-      <use href="#xmark" stroke="#cccccc"/>
-    </g>
-  </g>
-
-  <!-- Scrollbar chevron arrows (16 states) -->
-  <g id="chevrons">
-    <!-- Left chevrons -->
-    <use href="#chevron-left" x="17" y="171" stroke="#7d7d7d"/>
-    <use href="#chevron-left" x="36" y="171" stroke="#d6d6d6"/>
-    <use href="#chevron-left" x="55" y="171" stroke="#ffffff"/>
-    <use href="#chevron-left" x="74" y="171" stroke="#d6d6d6"/>
-    <!-- Right chevrons -->
-    <use href="#chevron-right" x="18" y="184" stroke="#d6d6d6"/>
-    <use href="#chevron-right" x="37" y="184" stroke="#ffffff"/>
-    <use href="#chevron-right" x="56" y="184" stroke="#d6d6d6"/>
-    <use href="#chevron-right" x="75" y="184" stroke="#7d7d7d"/>
-    <!-- Down chevrons -->
-    <use href="#chevron-down" x="58" y="198" stroke="#d6d6d6"/>
-    <use href="#chevron-down" x="58" y="217" stroke="#ffffff"/>
-    <use href="#chevron-down" x="58" y="236" stroke="#d6d6d6"/>
-    <use href="#chevron-down" x="58" y="255" stroke="#7d7d7d"/>
-    <!-- Up chevrons -->
-    <use href="#chevron-up" x="72" y="198" stroke="#7d7d7d"/>
-    <use href="#chevron-up" x="72" y="217" stroke="#d6d6d6"/>
-    <use href="#chevron-up" x="72" y="236" stroke="#ffffff"/>
-    <use href="#chevron-up" x="72" y="255" stroke="#d6d6d6"/>
+    <rect id="selection-highlight" x="83" y="1" width="3" height="4" fill="#3399ff" />
   </g>
 </svg>

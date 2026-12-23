@@ -4,433 +4,133 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
   <defs>
-    <!-- Button gradients -->
     <linearGradient id="btn-halo" x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0%" stop-color="#e0dcc9"/>
-      <stop offset="55%" stop-color="#e8e5d5"/>
-      <stop offset="100%" stop-color="#f8f7f0"/>
+      <stop offset="0%" stop-color="#e0dcc9" />
+      <stop offset="55%" stop-color="#e8e5d5" />
+      <stop offset="100%" stop-color="#f8f7f0" />
     </linearGradient>
     <linearGradient id="btn-normal-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="25%" stop-color="#fefefe"/>
-      <stop offset="55%" stop-color="#f6f6f3"/>
-      <stop offset="80%" stop-color="#e1ded5"/>
-      <stop offset="100%" stop-color="#d6d0c5"/>
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#fefefe" />
+      <stop offset="55%" stop-color="#f6f6f3" />
+      <stop offset="80%" stop-color="#e1ded5" />
+      <stop offset="100%" stop-color="#d6d0c5" />
     </linearGradient>
     <linearGradient id="btn-hover-glow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff0cf"/>
-      <stop offset="25%" stop-color="#fdd889"/>
-      <stop offset="55%" stop-color="#fbca68"/>
-      <stop offset="85%" stop-color="#f8b330"/>
-      <stop offset="100%" stop-color="#e59700"/>
+      <stop offset="0%" stop-color="#fff0cf" />
+      <stop offset="25%" stop-color="#fdd889" />
+      <stop offset="55%" stop-color="#fbca68" />
+      <stop offset="85%" stop-color="#f8b330" />
+      <stop offset="100%" stop-color="#e59700" />
     </linearGradient>
     <linearGradient id="btn-hover-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f8f8f6"/>
-      <stop offset="50%" stop-color="#f3f3ef"/>
-      <stop offset="100%" stop-color="#efefe9"/>
+      <stop offset="0%" stop-color="#f8f8f6" />
+      <stop offset="50%" stop-color="#f3f3ef" />
+      <stop offset="100%" stop-color="#efefe9" />
     </linearGradient>
     <linearGradient id="btn-pressed-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d1ccc1"/>
-      <stop offset="25%" stop-color="#dcd8cf"/>
-      <stop offset="55%" stop-color="#e2e2da"/>
-      <stop offset="80%" stop-color="#eaeae4"/>
-      <stop offset="100%" stop-color="#f2f1ee"/>
+      <stop offset="0%" stop-color="#d1ccc1" />
+      <stop offset="25%" stop-color="#dcd8cf" />
+      <stop offset="55%" stop-color="#e2e2da" />
+      <stop offset="80%" stop-color="#eaeae4" />
+      <stop offset="100%" stop-color="#f2f1ee" />
     </linearGradient>
     <linearGradient id="btn-disabled-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="45%" stop-color="#fdfdfd"/>
-      <stop offset="75%" stop-color="#f5f5f5"/>
-      <stop offset="100%" stop-color="#e3e3e3"/>
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#fdfdfd" />
+      <stop offset="75%" stop-color="#f5f5f5" />
+      <stop offset="100%" stop-color="#e3e3e3" />
     </linearGradient>
-
-    <!-- Trackbar vertical thumb gradients -->
-    <linearGradient id="tbv-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b5c4cd"/>
-      <stop offset="50%" stop-color="#9fb2be"/>
-      <stop offset="100%" stop-color="#6e7e88"/>
-    </linearGradient>
-    <linearGradient id="tbv-gray-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#dcdcdc"/>
-      <stop offset="50%" stop-color="#c8c8c8"/>
-      <stop offset="100%" stop-color="#b9b9b9"/>
-    </linearGradient>
-    <linearGradient id="tbv-body" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#f7f7f4"/>
-      <stop offset="20%" stop-color="#f3f3ef"/>
-      <stop offset="75%" stop-color="#f3f3ef"/>
-      <stop offset="88%" stop-color="#dcdcd9"/>
-      <stop offset="100%" stop-color="#c3c3c0"/>
-    </linearGradient>
-    <linearGradient id="tbv-green-light" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#66ce64"/>
-      <stop offset="50%" stop-color="#47c446"/>
-      <stop offset="100%" stop-color="#21b81f"/>
-    </linearGradient>
-    <linearGradient id="tbv-green-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#66b65b"/>
-      <stop offset="50%" stop-color="#48a73b"/>
-      <stop offset="100%" stop-color="#229512"/>
-    </linearGradient>
-    <linearGradient id="tbv-gray-cap" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c5c5c5"/>
-      <stop offset="50%" stop-color="#b9b9b9"/>
-      <stop offset="100%" stop-color="#ababab"/>
-    </linearGradient>
-    <linearGradient id="tbv-gray-body" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fafafa"/>
-      <stop offset="20%" stop-color="#f7f7f7"/>
-      <stop offset="75%" stop-color="#f7f7f7"/>
-      <stop offset="88%" stop-color="#eaeaea"/>
-      <stop offset="100%" stop-color="#dcdcdc"/>
-    </linearGradient>
-
-    <!-- Scrollbar thumb & rail gradients -->
     <linearGradient id="scroll-normal-fill" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#c8d6fb"/>
-      <stop offset="50%" stop-color="#c6d6fd"/>
-      <stop offset="100%" stop-color="#b6cdfb"/>
+      <stop offset="0%" stop-color="#c8d6fb" />
+      <stop offset="50%" stop-color="#c6d6fd" />
+      <stop offset="100%" stop-color="#b6cdfb" />
     </linearGradient>
     <linearGradient id="scroll-normal-top" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#e1eafe"/>
-      <stop offset="50%" stop-color="#d1e0fd"/>
-      <stop offset="100%" stop-color="#bccefa"/>
+      <stop offset="0%" stop-color="#e1eafe" />
+      <stop offset="50%" stop-color="#d1e0fd" />
+      <stop offset="100%" stop-color="#bccefa" />
     </linearGradient>
     <linearGradient id="scroll-pressed-fill" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#9fb4ec"/>
-      <stop offset="50%" stop-color="#a8c0fb"/>
-      <stop offset="100%" stop-color="#91b5f9"/>
+      <stop offset="0%" stop-color="#9fb4ec" />
+      <stop offset="50%" stop-color="#a8c0fb" />
+      <stop offset="100%" stop-color="#91b5f9" />
     </linearGradient>
     <linearGradient id="scroll-rail-fill" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#eeeeee"/>
-      <stop offset="50%" stop-color="#ededed"/>
-      <stop offset="100%" stop-color="#e9e9e9"/>
+      <stop offset="0%" stop-color="#eeeeee" />
+      <stop offset="50%" stop-color="#ededed" />
+      <stop offset="100%" stop-color="#e9e9e9" />
     </linearGradient>
-
-    <!-- Checkbox gradients -->
-    <linearGradient id="chk-normal-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#dcdcd7"/>
-      <stop offset="15%" stop-color="#dcdcd7"/>
-      <stop offset="85%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="chk-hover-glow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fff0cf"/>
-      <stop offset="40%" stop-color="#fdd889"/>
-      <stop offset="75%" stop-color="#f9bc46"/>
-      <stop offset="100%" stop-color="#f8b330"/>
-    </linearGradient>
-    <linearGradient id="chk-hover-inner" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e0e0db"/>
-      <stop offset="100%" stop-color="#fdfdfc"/>
-    </linearGradient>
-    <linearGradient id="chk-pressed-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b0b0a7"/>
-      <stop offset="15%" stop-color="#b0b0a7"/>
-      <stop offset="85%" stop-color="#f1efdf"/>
-      <stop offset="100%" stop-color="#f1efdf"/>
-    </linearGradient>
-    <linearGradient id="chk-disabled-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ededed"/>
-      <stop offset="15%" stop-color="#ededed"/>
-      <stop offset="85%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-
-    <!-- Reusable button normal sprite -->
     <g id="xp-button-normal">
-      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)"/>
-      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-normal-fill)" stroke="#003c74" stroke-width="1"/>
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-normal-fill)" stroke="#003c74" stroke-width="1" />
     </g>
-
-    <!-- Reusable vertical trackbar thumb paths -->
-    <path id="tbv-outer" d="M 1,0 L 10,0 L 11,1 L 11,13.5 L 5.5,19 L 0,13.5 L 0,1 Z"/>
-    <path id="tbv-inner" d="M 1,1 L 10,1 L 10,13 L 5.5,17.5 L 1,13 Z"/>
-    <path id="tbv-center" d="M 1,4 L 10,4 L 10,11.6 L 5.5,16.1 L 1,11.6 Z"/>
-
-    <!-- Reusable vertical trackbar thumb (bright green) -->
-    <g id="tbv-green">
-      <use href="#tbv-outer" fill="url(#tbv-border)"/>
-      <use href="#tbv-inner" fill="url(#tbv-green-light)"/>
-      <use href="#tbv-center" fill="url(#tbv-body)"/>
-    </g>
-
-    <!-- Reusable vertical trackbar thumb (gray) -->
-    <g id="tbv-gray">
-      <use href="#tbv-outer" fill="url(#tbv-gray-border)"/>
-      <use href="#tbv-inner" fill="url(#tbv-gray-cap)"/>
-      <use href="#tbv-center" fill="url(#tbv-gray-body)"/>
-    </g>
-
-    <!-- Reusable scrollbar thumb normal -->
     <g id="xp-scroll-normal">
-      <rect x="0" y="0" width="15" height="10" fill="#ffffff"/>
-      <rect x="15" y="0" width="1" height="11" fill="#eeede5"/>
-      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0"/>
-      <rect x="0" y="10" width="15" height="1" fill="#7c9fd3"/>
-      <rect x="15" y="2" width="1" height="7" fill="#9fb5d2"/>
-      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-normal-fill)"/>
-      <rect x="2" y="2" width="11" height="1" fill="url(#scroll-normal-top)"/>
-      <rect x="2" y="8" width="11" height="1" fill="#b7c6f1"/>
+      <rect x="0" y="0" width="15" height="10" fill="#ffffff" />
+      <rect x="15" y="0" width="1" height="11" fill="#eeede5" />
+      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0" />
+      <rect x="0" y="10" width="15" height="1" fill="#7c9fd3" />
+      <rect x="15" y="2" width="1" height="7" fill="#9fb5d2" />
+      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-normal-fill)" />
+      <rect x="2" y="2" width="11" height="1" fill="url(#scroll-normal-top)" />
+      <rect x="2" y="8" width="11" height="1" fill="#b7c6f1" />
     </g>
-
-    <!-- Reusable XP checkmark path (relative to 13x13 box) -->
-    <path id="xp-checkmark" d="M 3,5 H 4 V 6 H 5 V 7 H 6 V 6 H 7 V 5 H 8 V 4 H 9 V 3 H 10 V 6 H 9 V 7 H 8 V 8 H 7 V 9 H 6 V 10 H 5 V 9 H 4 V 8 H 3 Z"/>
-
-    <!-- Reusable textbox 5x5 stack -->
     <g id="textbox-stack">
-      <rect x="0.5" y="0.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1"/>
-      <rect x="0.5" y="5.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1"/>
-      <rect x="0.5" y="10.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1"/>
-      <rect x="0.5" y="15.5" width="4" height="4" fill="#ffffff" stroke="#c7c7c7" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+      <rect x="0.5" y="5.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+      <rect x="0.5" y="10.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+      <rect x="0.5" y="15.5" width="4" height="4" fill="#ffffff" stroke="#c7c7c7" stroke-width="1" />
     </g>
   </defs>
-
-  <!-- Buttons (col 0: x=0..13, y=0..66) -->
   <g id="buttons">
-    <!-- Normal -->
-    <use href="#xp-button-normal" x="0" y="0"/>
-    <!-- Hover -->
+    <use href="#xp-button-normal" x="0" y="0" />
     <g transform="translate(0, 11)">
-      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)"/>
-      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-hover-glow)" stroke="#003c74" stroke-width="1"/>
-      <rect x="4" y="4" width="5" height="3" fill="url(#btn-hover-fill)"/>
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-hover-glow)" stroke="#003c74" stroke-width="1" />
+      <rect x="4" y="4" width="5" height="3" fill="url(#btn-hover-fill)" />
     </g>
-    <!-- Pressed -->
     <g transform="translate(0, 22)">
-      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)"/>
-      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-pressed-fill)" stroke="#003c74" stroke-width="1"/>
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-pressed-fill)" stroke="#003c74" stroke-width="1" />
     </g>
-    <!-- Disabled -->
     <g transform="translate(0, 33)">
-      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)"/>
-      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-disabled-fill)" stroke="#8f8f8f" stroke-width="1"/>
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-disabled-fill)" stroke="#8f8f8f" stroke-width="1" />
     </g>
-    <!-- Focused / Default -->
-    <use href="#xp-button-normal" x="0" y="44"/>
-    <use href="#xp-button-normal" x="0" y="55"/>
+    <use href="#xp-button-normal" x="0" y="44" />
   </g>
-
-  <!-- Trackbar Vertical Thumbs (col 1: x=14..25, y=1..96) -->
-  <g id="trackbar-vertical">
-    <use href="#tbv-green" x="14" y="1"/>
-    <!-- Hover / dark green -->
-    <g transform="translate(14, 20)">
-      <use href="#tbv-outer" fill="url(#tbv-border)"/>
-      <use href="#tbv-inner" fill="url(#tbv-green-dark)"/>
-      <use href="#tbv-center" fill="url(#tbv-body)"/>
-    </g>
-    <use href="#tbv-gray" x="14" y="39"/>
-    <use href="#tbv-green" x="14" y="58"/>
-    <use href="#tbv-gray" x="14" y="77"/>
-  </g>
-
-  <!-- Trackbar Horizontal Chevrons (col 2: x=26..45, y=1..56) -->
-  <g id="trackbar-horizontal">
-    <path d="M 26,1 L 40,1 L 45,6 L 45,7 L 40,12 L 26,12 Z" fill="#0078d7"/>
-    <path d="M 26,12 L 40,12 L 45,17 L 45,18 L 40,23 L 26,23 Z" fill="#171717"/>
-    <path d="M 26,23 L 40,23 L 45,28 L 45,29 L 40,34 L 26,34 Z" fill="#cccccc"/>
-    <path d="M 26,34 L 40,34 L 45,39 L 45,40 L 40,45 L 26,45 Z" fill="#0078d7"/>
-    <path d="M 26,45 L 40,45 L 45,50 L 45,51 L 40,56 L 26,56 Z" fill="#cccccc"/>
-  </g>
-
-  <!-- Scrollbar Thumb and Rail (x=30..47, y=66..121) -->
   <g id="scrollbar-thumb-rail">
-    <use href="#xp-scroll-normal" x="30" y="66"/>
-    <use href="#xp-scroll-normal" x="30" y="77"/>
-    <!-- Pressed -->
+    <use href="#xp-scroll-normal" x="30" y="66" />
+    <use href="#xp-scroll-normal" x="30" y="77" />
     <g transform="translate(30, 88)">
-      <rect x="0" y="0" width="15" height="10" fill="#ffffff"/>
-      <rect x="15" y="0" width="1" height="11" fill="#9fb5d2"/>
-      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0"/>
-      <rect x="0" y="10" width="15" height="1" fill="#7c9fd3"/>
-      <rect x="15" y="9" width="1" height="2" fill="#eeede5"/>
-      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-pressed-fill)"/>
-      <rect x="2" y="1" width="11" height="1" fill="#8196ca"/>
-      <rect x="2" y="8" width="11" height="1" fill="#94ace9"/>
+      <rect x="0" y="0" width="15" height="10" fill="#ffffff" />
+      <rect x="15" y="0" width="1" height="11" fill="#9fb5d2" />
+      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0" />
+      <rect x="0" y="10" width="15" height="1" fill="#7c9fd3" />
+      <rect x="15" y="9" width="1" height="2" fill="#eeede5" />
+      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-pressed-fill)" />
+      <rect x="2" y="1" width="11" height="1" fill="#8196ca" />
+      <rect x="2" y="8" width="11" height="1" fill="#94ace9" />
     </g>
-    <!-- Rail / Disabled -->
     <g transform="translate(30, 99)">
-      <rect x="0" y="0" width="15" height="10" fill="#ffffff"/>
-      <rect x="15" y="0" width="1" height="11" fill="#f3f3f3"/>
-      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0"/>
-      <rect x="0" y="10" width="15" height="1" fill="#cdcdcd"/>
-      <rect x="15" y="2" width="1" height="7" fill="#d7d7d7"/>
-      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-rail-fill)"/>
-      <rect x="2" y="2" width="11" height="1" fill="#f2f2f2"/>
-      <rect x="2" y="8" width="11" height="1" fill="#e7e7e7"/>
+      <rect x="0" y="0" width="15" height="10" fill="#ffffff" />
+      <rect x="15" y="0" width="1" height="11" fill="#f3f3f3" />
+      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0" />
+      <rect x="0" y="10" width="15" height="1" fill="#cdcdcd" />
+      <rect x="15" y="2" width="1" height="7" fill="#d7d7d7" />
+      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-rail-fill)" />
+      <rect x="2" y="2" width="11" height="1" fill="#f2f2f2" />
+      <rect x="2" y="8" width="11" height="1" fill="#e7e7e7" />
     </g>
-    <use href="#xp-scroll-normal" x="30" y="110"/>
+    <use href="#xp-scroll-normal" x="30" y="110" />
   </g>
-
-  <!-- Small 3x3 Track Pixel Box (x=48..51, y=1..4) -->
-  <g id="track-pixel">
-    <rect x="48" y="1" width="3" height="3" fill="#d6d6d6"/>
-    <rect x="49" y="2" width="1" height="1" fill="#e7eaea"/>
-  </g>
-
-  <!-- Radio Buttons (col 4: x=52..65, y=1..105) -->
-  <g id="radio-buttons">
-    <!-- Unchecked states -->
-    <circle cx="58.5" cy="7.5" r="6" fill="#f3f3f3" stroke="#626262" stroke-width="1"/>
-    <circle cx="58.5" cy="20.5" r="6" fill="#eaeaea" stroke="#626262" stroke-width="1"/>
-    <g>
-      <circle cx="58.5" cy="33.5" r="6" fill="#e2e2e2" stroke="#c3c3c3" stroke-width="1"/>
-      <circle cx="58.5" cy="33.5" r="1.9" fill="#ffffff"/>
-    </g>
-    <circle cx="58.5" cy="46.5" r="6" fill="#f9f9f9" stroke="#c3c3c3" stroke-width="1"/>
-    <!-- Checked states -->
-    <g>
-      <circle cx="58.5" cy="59.5" r="6.5" fill="#005fb8"/>
-      <circle cx="58.5" cy="59.5" r="2.5" fill="#ffffff"/>
-    </g>
-    <g>
-      <circle cx="58.5" cy="72.5" r="6.5" fill="#196ebf"/>
-      <circle cx="58.5" cy="72.5" r="3.2" fill="#ffffff"/>
-    </g>
-    <g>
-      <circle cx="58.5" cy="85.5" r="6.5" fill="#327ec5"/>
-      <circle cx="58.5" cy="85.5" r="2.0" fill="#ffffff"/>
-    </g>
-    <g>
-      <circle cx="58.5" cy="98.5" r="6.5" fill="#c3c3c3"/>
-      <circle cx="58.5" cy="98.5" r="2.5" fill="#ffffff"/>
-    </g>
-  </g>
-
-  <!-- Vertical Slider / Scrollbar Track Pills (col 5: x=66..73, y=1..85) -->
-  <g id="vertical-pills">
-    <rect x="66.5" y="1.5" width="6" height="20" rx="1.5" ry="1.5" fill="#fdfdfd" stroke="#d2d2d2" stroke-width="1"/>
-    <rect x="66.5" y="22.5" width="6" height="20" rx="1.5" ry="1.5" fill="#e5f1fb" stroke="#0078d4" stroke-width="1"/>
-    <rect x="66.5" y="43.5" width="6" height="20" rx="1.5" ry="1.5" fill="#cce4f7" stroke="#005fb7" stroke-width="1"/>
-    <rect x="66.5" y="64.5" width="6" height="20" rx="1.5" ry="1.5" fill="#fafafa" stroke="#eaeaea" stroke-width="1"/>
-  </g>
-
-  <!-- Textboxes & Listboxes (col 6..7: x=74..86, y=1..49) -->
   <g id="textboxes-and-listboxes">
-    <use href="#textbox-stack" x="74" y="1"/>
-    <use href="#textbox-stack" x="76" y="29"/>
-    <!-- Listbox 3x3 frames -->
-    <rect x="80.5" y="1.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1"/>
-    <rect x="80.5" y="4.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1"/>
-    <rect x="80.5" y="7.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1"/>
-    <rect x="80.5" y="10.5" width="2" height="2" fill="#ffffff" stroke="#c7c7c7" stroke-width="1"/>
-    <!-- Listbox item fills -->
-    <rect x="83" y="1" width="3" height="4" fill="#3399ff"/>
-    <rect x="83" y="5" width="3" height="4" fill="#ffffff"/>
-  </g>
-
-  <!-- XP Checkboxes (col 8 top: x=86..99, y=1..105) -->
-  <g id="xp-checkboxes">
-    <!-- Unchecked: normal, hover, pressed, disabled -->
-    <rect x="86.5" y="1.5" width="12" height="12" fill="url(#chk-normal-bg)" stroke="#1c5180" stroke-width="1"/>
-    <g transform="translate(86, 14)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="url(#chk-hover-glow)" stroke="#1c5180" stroke-width="1"/>
-      <rect x="3" y="3" width="7" height="7" fill="url(#chk-hover-inner)"/>
-    </g>
-    <rect x="86.5" y="27.5" width="12" height="12" fill="url(#chk-pressed-bg)" stroke="#1c5180" stroke-width="1"/>
-    <rect x="86.5" y="40.5" width="12" height="12" fill="#ffffff" stroke="#cccccc" stroke-width="1"/>
-
-    <!-- Checked: normal, hover, pressed, disabled -->
-    <g transform="translate(86, 53)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="url(#chk-normal-bg)" stroke="#1c5180" stroke-width="1"/>
-      <use href="#xp-checkmark" fill="#21a121"/>
-    </g>
-    <g transform="translate(86, 66)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="url(#chk-hover-glow)" stroke="#1c5180" stroke-width="1"/>
-      <rect x="3" y="3" width="7" height="7" fill="#f8f8f7"/>
-      <use href="#xp-checkmark" fill="#21a121"/>
-    </g>
-    <g transform="translate(86, 79)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="url(#chk-pressed-bg)" stroke="#1c5180" stroke-width="1"/>
-      <use href="#xp-checkmark" fill="#1c8a1a"/>
-    </g>
-    <g transform="translate(86, 92)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="url(#chk-disabled-bg)" stroke="#9a9a9a" stroke-width="1"/>
-      <use href="#xp-checkmark" fill="#a5a5a5"/>
-    </g>
-  </g>
-
-  <!-- Modern Icon Boxes: Minus, Check, Cross (col 8 bottom: x=86..99, y=105..261) -->
-  <g id="icon-boxes">
-    <!-- Minus (4 states) -->
-    <g transform="translate(86, 105)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#005fb8"/>
-      <line x1="4" y1="6.5" x2="9" y2="6.5" stroke="#ffffff" stroke-width="0.75"/>
-    </g>
-    <g transform="translate(86, 118)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#196ebf"/>
-      <line x1="4" y1="6.5" x2="9" y2="6.5" stroke="#ffffff" stroke-width="0.75"/>
-    </g>
-    <g transform="translate(86, 131)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#327ec5"/>
-      <line x1="4" y1="6.5" x2="9" y2="6.5" stroke="#ffffff" stroke-width="0.75"/>
-    </g>
-    <g transform="translate(86, 144)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#c3c3c3"/>
-      <line x1="4" y1="6.5" x2="9" y2="6.5" stroke="#ffffff" stroke-width="0.75"/>
-    </g>
-
-    <!-- Check (4 states) -->
-    <g transform="translate(86, 157)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#005fb8"/>
-      <polyline points="3.3,6.4 5.5,8.6 9.5,4.6" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-    <g transform="translate(86, 170)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#196ebf"/>
-      <polyline points="3.3,6.4 5.5,8.6 9.5,4.6" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-    <g transform="translate(86, 183)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#327ec5"/>
-      <polyline points="3.3,6.4 5.5,8.6 9.5,4.6" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-    <g transform="translate(86, 196)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#c3c3c3"/>
-      <polyline points="3.3,6.4 5.5,8.6 9.5,4.6" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-
-    <!-- Cross (4 states) -->
-    <g transform="translate(86, 209)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#005fb8"/>
-      <path d="M 4.1,4.1 L 8.9,8.9 M 8.9,4.1 L 4.1,8.9" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-    <g transform="translate(86, 222)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#196ebf"/>
-      <path d="M 4.1,4.1 L 8.9,8.9 M 8.9,4.1 L 4.1,8.9" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-    <g transform="translate(86, 235)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#327ec5"/>
-      <path d="M 4.1,4.1 L 8.9,8.9 M 8.9,4.1 L 4.1,8.9" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-    <g transform="translate(86, 248)">
-      <rect x="0" y="0" width="13" height="13" rx="3" ry="3" fill="#c3c3c3"/>
-      <path d="M 4.1,4.1 L 8.9,8.9 M 8.9,4.1 L 4.1,8.9" fill="none" stroke="#ffffff" stroke-width="0.85"/>
-    </g>
-  </g>
-
-  <!-- Chevron Arrows (y=171..261) -->
-  <g id="arrows" fill="none" stroke-width="0.9" stroke-linecap="butt" stroke-linejoin="miter">
-    <!-- Left arrows -->
-    <polyline points="21.9,172.3 18.2,176 21.9,179.7" stroke="#828282"/>
-    <polyline points="40.9,172.3 37.2,176 40.9,179.7" stroke="#292929"/>
-    <polyline points="59.9,172.3 56.2,176 59.9,179.7" stroke="#000000"/>
-    <polyline points="78.9,172.3 75.2,176 78.9,179.7" stroke="#292929"/>
-
-    <!-- Right arrows -->
-    <polyline points="19.1,185.3 22.8,189 19.1,192.7" stroke="#292929"/>
-    <polyline points="38.1,185.3 41.8,189 38.1,192.7" stroke="#000000"/>
-    <polyline points="57.1,185.3 60.8,189 57.1,192.7" stroke="#292929"/>
-    <polyline points="76.1,185.3 79.8,189 76.1,192.7" stroke="#828282"/>
-
-    <!-- Down arrows -->
-    <polyline points="59.3,199.1 63,202.8 66.7,199.1" stroke="#292929"/>
-    <polyline points="59.3,218.1 63,221.8 66.7,218.1" stroke="#000000"/>
-    <polyline points="59.3,237.1 63,240.8 66.7,237.1" stroke="#292929"/>
-    <polyline points="59.3,256.1 63,259.8 66.7,256.1" stroke="#828282"/>
-
-    <!-- Up arrows -->
-    <polyline points="73.3,202.9 77,199.2 80.7,202.9" stroke="#828282"/>
-    <polyline points="73.3,221.9 77,218.2 80.7,221.9" stroke="#292929"/>
-    <polyline points="73.3,240.9 77,237.2 80.7,240.9" stroke="#000000"/>
-    <polyline points="73.3,259.9 77,256.2 80.7,259.9" stroke="#292929"/>
+    <use href="#textbox-stack" x="74" y="1" />
+    <rect x="80.5" y="1.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+    <rect x="80.5" y="4.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+    <rect x="80.5" y="7.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+    <rect x="80.5" y="10.5" width="2" height="2" fill="#ffffff" stroke="#c7c7c7" stroke-width="1" />
+    <rect x="83" y="1" width="3" height="4" fill="#3399ff" />
+    <rect x="83" y="5" width="3" height="4" fill="#ffffff" />
   </g>
 </svg>

@@ -3,287 +3,68 @@ Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
-  <defs>
-    <clipPath id="radio-disabled-clip">
-      <rect x="52" y="92" width="12" height="13"/>
-    </clipPath>
-    <g id="cb-check">
-      <polyline points="3.3,6.4 5.4,8.5 9.5,4.4" fill="none" stroke="#ffffff" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g id="cb-dash">
-      <line x1="3.8" y1="6.5" x2="9.2" y2="6.5" stroke="#ffffff" stroke-width="0.75" stroke-linecap="round"/>
-    </g>
-    <g id="cb-cross">
-      <line x1="4.1" y1="4.1" x2="8.9" y2="8.9" stroke="#ffffff" stroke-width="0.75" stroke-linecap="round"/>
-      <line x1="8.9" y1="4.1" x2="4.1" y2="8.9" stroke="#ffffff" stroke-width="0.75" stroke-linecap="round"/>
-    </g>
-  </defs>
-
-  <!-- Buttons (6 states: normal, hover, pressed, disabled, alt1, alt2) -->
   <g id="buttons">
-    <!-- Button 0: Normal (1, 1, 11x9) -->
     <g transform="translate(1,1)">
-      <rect x="0" y="0" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="8" height="3" fill="#f2f2f2"/>
-      <rect x="1" y="4" width="8" height="3" fill="#ededed"/>
+      <rect x="0" y="0" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="8" height="3" fill="#f2f2f2" />
+      <rect x="1" y="4" width="8" height="3" fill="#ededed" />
     </g>
-    <!-- Button 1: Hover (1, 12, 11x9) -->
     <g transform="translate(1,12)">
-      <rect x="0" y="0" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="8" height="3" fill="#ff0000"/>
-      <rect x="1" y="4" width="8" height="3" fill="#ee0000"/>
+      <rect x="0" y="0" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="8" height="3" fill="#ff0000" />
+      <rect x="1" y="4" width="8" height="3" fill="#ee0000" />
     </g>
-    <!-- Button 2: Pressed (1, 23, 11x9) -->
     <g transform="translate(1,23)">
-      <rect x="0" y="0" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="8" height="3" fill="#ff0000"/>
-      <rect x="1" y="4" width="8" height="3" fill="#ee0000"/>
+      <rect x="0" y="0" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="8" height="3" fill="#ff0000" />
+      <rect x="1" y="4" width="8" height="3" fill="#ee0000" />
     </g>
-    <!-- Button 3: Disabled (1, 34, 11x9) -->
     <g transform="translate(1,34)">
-      <rect x="0" y="0" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="8" height="6" fill="#d3d3d3"/>
-    </g>
-    <!-- Button 4 (1, 45, 11x9) -->
-    <g transform="translate(1,45)">
-      <rect x="0" y="0" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="8" height="3" fill="#ff0000"/>
-      <rect x="1" y="4" width="8" height="3" fill="#ee0000"/>
-    </g>
-    <!-- Button 5 (1, 56, 11x9) -->
-    <g transform="translate(1,56)">
-      <rect x="0" y="0" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="10" height="8" fill="#888888"/>
-      <rect x="1" y="1" width="8" height="3" fill="#ff0000"/>
-      <rect x="1" y="4" width="8" height="3" fill="#ee0000"/>
+      <rect x="0" y="0" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="10" height="8" fill="#888888" />
+      <rect x="1" y="1" width="8" height="6" fill="#d3d3d3" />
     </g>
   </g>
-
-  <!-- Vertical Trackbar Thumbs (14, 1..95, five 11x19 pentagons) -->
-  <g id="trackbar-thumbs-vertical">
-    <polygon points="14,1 25,1 25,15 20,20 19,20 14,15" fill="#0078d7"/>
-    <polygon points="14,20 25,20 25,34 20,39 19,39 14,34" fill="#171717"/>
-    <polygon points="14,39 25,39 25,53 20,58 19,58 14,53" fill="#cccccc"/>
-    <polygon points="14,58 25,58 25,72 20,77 19,77 14,72" fill="#0078d7"/>
-    <polygon points="14,77 25,77 25,91 20,96 19,96 14,91" fill="#cccccc"/>
-  </g>
-
-  <!-- Horizontal Trackbar Thumbs (26, 1..55, five 19x11 pentagons) -->
-  <g id="trackbar-thumbs-horizontal">
-    <polygon points="26,1 40,1 45,6 45,7 40,12 26,12" fill="#0078d7"/>
-    <polygon points="26,12 40,12 45,17 45,18 40,23 26,23" fill="#171717"/>
-    <polygon points="26,23 40,23 45,28 45,29 40,34 26,34" fill="#cccccc"/>
-    <polygon points="26,34 40,34 45,39 45,40 40,45 26,45" fill="#0078d7"/>
-    <polygon points="26,45 40,45 45,50 45,51 40,56 26,56" fill="#cccccc"/>
-  </g>
-
-  <!-- Trackbar Track (48, 1, 3x3) -->
-  <g id="trackbar-track">
-    <rect x="48" y="1" width="3" height="3" fill="#d6d6d6"/>
-    <rect x="49" y="2" width="1" height="1" fill="#e7eaea"/>
-  </g>
-
-  <!-- Scrollbar Thumbs (36, 66..120) -->
   <g id="scrollbar-thumbs">
-    <rect x="38" y="66" width="2" height="11" rx="0.5" fill="#858585"/>
-    <rect x="36" y="77" width="6" height="11" rx="1.8" fill="#858585"/>
-    <rect x="36" y="88" width="6" height="11" rx="1.8" fill="#858585"/>
-    <rect x="36" y="110" width="6" height="11" rx="1.8" fill="#858585"/>
+    <rect x="38" y="66" width="2" height="11" rx="0.5" fill="#858585" />
+    <rect x="36" y="77" width="6" height="11" rx="1.8" fill="#858585" />
+    <rect x="36" y="88" width="6" height="11" rx="1.8" fill="#858585" />
+    <rect x="36" y="110" width="6" height="11" rx="1.8" fill="#858585" />
   </g>
-
-  <!-- Radio Buttons (52, 1..104, eight 13x13 circles) -->
-  <g id="radio-buttons">
-    <!-- Unchecked: Normal, Hover, Pressed, Disabled -->
-    <circle cx="58.5" cy="7.5" r="6" fill="#f3f3f3" stroke="#626262" stroke-width="1"/>
-    <circle cx="58.5" cy="20.5" r="6" fill="#eaeaea" stroke="#626262" stroke-width="1"/>
-    <g>
-      <circle cx="58.5" cy="33.5" r="6" fill="#e2e2e2" stroke="#c3c3c3" stroke-width="1"/>
-      <circle cx="58.5" cy="33.5" r="2" fill="#ffffff"/>
-    </g>
-    <circle cx="58.5" cy="46.5" r="6" fill="#f9f9f9" stroke="#c3c3c3" stroke-width="1"/>
-    <!-- Checked: Normal, Hover, Pressed, Disabled -->
-    <g>
-      <circle cx="58.5" cy="59.5" r="6.5" fill="#005fb8"/>
-      <circle cx="58.5" cy="59.5" r="2.5" fill="#ffffff"/>
-    </g>
-    <g>
-      <circle cx="58.5" cy="72.5" r="6.5" fill="#196ebf"/>
-      <circle cx="58.5" cy="72.5" r="3.3" fill="#ffffff"/>
-    </g>
-    <g>
-      <circle cx="58.5" cy="85.5" r="6.5" fill="#327ec5"/>
-      <circle cx="58.5" cy="85.5" r="2.0" fill="#ffffff"/>
-    </g>
-    <g clip-path="url(#radio-disabled-clip)">
-      <circle cx="58.5" cy="98.5" r="6.5" fill="#c3c3c3"/>
-      <circle cx="58.5" cy="98.5" r="2.5" fill="#ffffff"/>
-    </g>
-  </g>
-
-  <!-- Textbox / Edit Controls (66, 1..84, four 7x21 rounded boxes) -->
-  <g id="textboxes">
-    <rect x="66.5" y="1.5" width="6" height="20" rx="1.5" fill="#fdfdfd" stroke="#d2d2d2" stroke-width="1"/>
-    <rect x="66.5" y="22.5" width="6" height="20" rx="1.5" fill="#e5f1fb" stroke="#0078d4" stroke-width="1"/>
-    <rect x="66.5" y="43.5" width="6" height="20" rx="1.5" fill="#cce4f7" stroke="#005fb7" stroke-width="1"/>
-    <rect x="66.5" y="64.5" width="6" height="20" rx="1.5" fill="#fafafa" stroke="#eaeaea" stroke-width="1"/>
-  </g>
-
-  <!-- Small InputDirection Textbox / Listbox 9-slice Frames (74, 1..20, four 5x5 boxes) -->
   <g id="inputdirection-boxes">
-    <!-- Normal -->
     <g transform="translate(74,1)">
-      <rect x="0" y="0" width="5" height="5" fill="#000000"/>
-      <rect x="1" y="1" width="3" height="3" fill="#888888"/>
-      <rect x="2" y="2" width="2" height="2" fill="#444444"/>
+      <rect x="0" y="0" width="5" height="5" fill="#000000" />
+      <rect x="1" y="1" width="3" height="3" fill="#888888" />
+      <rect x="2" y="2" width="2" height="2" fill="#444444" />
     </g>
-    <!-- Hover -->
     <g transform="translate(74,6)">
-      <rect x="0" y="0" width="5" height="5" fill="#000000"/>
-      <rect x="1" y="1" width="3" height="3" fill="#888888"/>
-      <rect x="2" y="2" width="2" height="2" fill="#444444"/>
+      <rect x="0" y="0" width="5" height="5" fill="#000000" />
+      <rect x="1" y="1" width="3" height="3" fill="#888888" />
+      <rect x="2" y="2" width="2" height="2" fill="#444444" />
     </g>
-    <!-- Active / Focused -->
     <g transform="translate(74,11)">
-      <rect x="0" y="0" width="5" height="5" fill="#000000"/>
-      <rect x="1" y="1" width="3" height="3" fill="#888888"/>
-      <rect x="2" y="2" width="2" height="2" fill="#ffdd00"/>
+      <rect x="0" y="0" width="5" height="5" fill="#000000" />
+      <rect x="1" y="1" width="3" height="3" fill="#888888" />
+      <rect x="2" y="2" width="2" height="2" fill="#ffdd00" />
     </g>
-    <!-- Disabled -->
     <g transform="translate(74,16)">
-      <rect x="0" y="0" width="5" height="5" fill="#000000"/>
-      <rect x="1" y="1" width="3" height="3" fill="#888888"/>
+      <rect x="0" y="0" width="5" height="5" fill="#000000" />
+      <rect x="1" y="1" width="3" height="3" fill="#888888" />
     </g>
   </g>
-
-  <!-- Tiny 3x3 Frames & Red Indicator (80, 1..12) -->
   <g id="tiny-indicators">
-    <!-- 80,1: dark rounded/beveled 3x3 -->
-    <rect x="80" y="1" width="3" height="3" rx="0.8" fill="#515151"/>
-    <rect x="81" y="2" width="1" height="1" fill="#222222"/>
-    <!-- 80,4: black 3x3 with white center -->
-    <rect x="80" y="4" width="3" height="3" fill="#171717"/>
-    <rect x="81" y="5" width="1" height="1" fill="#ffffff"/>
-    <!-- 80,7: blue 3x3 with white center -->
-    <rect x="80" y="7" width="3" height="3" fill="#0078d7"/>
-    <rect x="81" y="8" width="1" height="1" fill="#ffffff"/>
-    <!-- 80,10: gray 3x3 with white center -->
-    <rect x="80" y="10" width="3" height="3" fill="#cccccc"/>
-    <rect x="81" y="11" width="1" height="1" fill="#ffffff"/>
-    <!-- 83,1: red 3x4 vertical pill/ellipse -->
-    <ellipse cx="84.5" cy="3" rx="1.6" ry="2" fill="#ff0000"/>
-    <rect x="83" y="3" width="3" height="1" fill="#ee0000"/>
-  </g>
-
-  <!-- Checkboxes (86, 1..260, twenty 13x13 rounded boxes) -->
-  <g id="checkboxes">
-    <!-- Unchecked: Normal, Hover, Pressed, Disabled -->
-    <rect x="86.5" y="1.5" width="12" height="12" rx="2.7" fill="#f3f3f3" stroke="#626262" stroke-width="1"/>
-    <rect x="86.5" y="14.5" width="12" height="12" rx="2.7" fill="#eaeaea" stroke="#626262" stroke-width="1"/>
-    <rect x="86.5" y="27.5" width="12" height="12" rx="2.7" fill="#e2e2e2" stroke="#c3c3c3" stroke-width="1"/>
-    <rect x="86.5" y="40.5" width="12" height="12" rx="2.7" fill="#f9f9f9" stroke="#c3c3c3" stroke-width="1"/>
-
-    <!-- Checked (Set 1): Normal, Hover, Pressed, Disabled -->
-    <g transform="translate(86,53)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#005fb8"/>
-      <use href="#cb-check"/>
-    </g>
-    <g transform="translate(86,66)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#196ebf"/>
-      <use href="#cb-check"/>
-    </g>
-    <g transform="translate(86,79)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#327ec5"/>
-      <use href="#cb-check" opacity="0.7"/>
-    </g>
-    <g transform="translate(86,92)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#c3c3c3"/>
-      <use href="#cb-check"/>
-    </g>
-
-    <!-- Indeterminate (Dash): Normal, Hover, Pressed, Disabled -->
-    <g transform="translate(86,105)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#005fb8"/>
-      <use href="#cb-dash"/>
-    </g>
-    <g transform="translate(86,118)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#196ebf"/>
-      <use href="#cb-dash"/>
-    </g>
-    <g transform="translate(86,131)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#327ec5"/>
-      <use href="#cb-dash" opacity="0.7"/>
-    </g>
-    <g transform="translate(86,144)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#c3c3c3"/>
-      <use href="#cb-dash"/>
-    </g>
-
-    <!-- Checked (Set 2): Normal, Hover, Pressed, Disabled -->
-    <g transform="translate(86,157)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#005fb8"/>
-      <use href="#cb-check"/>
-    </g>
-    <g transform="translate(86,170)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#196ebf"/>
-      <use href="#cb-check"/>
-    </g>
-    <g transform="translate(86,183)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#327ec5"/>
-      <use href="#cb-check" opacity="0.7"/>
-    </g>
-    <g transform="translate(86,196)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#c3c3c3"/>
-      <use href="#cb-check"/>
-    </g>
-
-    <!-- Cross: Normal, Hover, Pressed, Disabled -->
-    <g transform="translate(86,209)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#005fb8"/>
-      <use href="#cb-cross"/>
-    </g>
-    <g transform="translate(86,222)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#196ebf"/>
-      <use href="#cb-cross"/>
-    </g>
-    <g transform="translate(86,235)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#327ec5"/>
-      <use href="#cb-cross" opacity="0.7"/>
-    </g>
-    <g transform="translate(86,248)">
-      <rect x="0" y="0" width="13" height="13" rx="3.2" fill="#c3c3c3"/>
-      <use href="#cb-cross"/>
-    </g>
-  </g>
-
-  <!-- Chevron Arrows (Left, Right, Down, Up) -->
-  <g id="arrows" fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter">
-    <!-- Left arrows (y=171..180) -->
-    <polyline points="22,172.2 18.2,176 22,179.8" stroke="#7d7d7d" stroke-opacity="0.8"/>
-    <polyline points="41,172.2 37.2,176 41,179.8" stroke="#d6d6d6" stroke-opacity="0.8"/>
-    <polyline points="60,172.2 56.2,176 60,179.8" stroke="#ffffff" stroke-opacity="0.8"/>
-    <polyline points="79,172.2 75.2,176 79,179.8" stroke="#292929" stroke-opacity="0.8"/>
-
-    <!-- Right arrows (y=184..193) -->
-    <polyline points="19,185.2 22.8,189 19,192.8" stroke="#292929" stroke-opacity="0.8"/>
-    <polyline points="38,185.2 41.8,189 38,192.8" stroke="#ffffff" stroke-opacity="0.8"/>
-    <polyline points="57,185.2 60.8,189 57,192.8" stroke="#d6d6d6" stroke-opacity="0.8"/>
-    <polyline points="76,185.2 79.8,189 76,192.8" stroke="#7d7d7d" stroke-opacity="0.8"/>
-
-    <!-- Down arrows (x=58..67) -->
-    <polyline points="59.2,199 63,202.8 66.8,199" stroke="#292929" stroke-opacity="0.8"/>
-    <polyline points="59.2,218 63,221.8 66.8,218" stroke="#ffffff" stroke-opacity="0.8"/>
-    <polyline points="59.2,237 63,240.8 66.8,237" stroke="#d6d6d6" stroke-opacity="0.8"/>
-    <polyline points="59.2,256 63,259.8 66.8,256" stroke="#7d7d7d" stroke-opacity="0.8"/>
-
-    <!-- Up arrows (x=72..81) -->
-    <polyline points="73.2,203 77,199.2 80.8,203" stroke="#7d7d7d" stroke-opacity="0.8"/>
-    <polyline points="73.2,222 77,218.2 80.8,222" stroke="#d6d6d6" stroke-opacity="0.8"/>
-    <polyline points="73.2,241 77,237.2 80.8,241" stroke="#ffffff" stroke-opacity="0.8"/>
-    <polyline points="73.2,260 77,256.2 80.8,260" stroke="#292929" stroke-opacity="0.8"/>
+    <rect x="80" y="1" width="3" height="3" rx="0.8" fill="#515151" />
+    <rect x="81" y="2" width="1" height="1" fill="#222222" />
+    <rect x="80" y="4" width="3" height="3" fill="#171717" />
+    <rect x="81" y="5" width="1" height="1" fill="#ffffff" />
+    <rect x="80" y="7" width="3" height="3" fill="#0078d7" />
+    <rect x="81" y="8" width="1" height="1" fill="#ffffff" />
+    <rect x="80" y="10" width="3" height="3" fill="#cccccc" />
+    <rect x="81" y="11" width="1" height="1" fill="#ffffff" />
+    <ellipse cx="84.5" cy="3" rx="1.6" ry="2" fill="#ff0000" />
+    <rect x="83" y="3" width="3" height="1" fill="#ee0000" />
   </g>
 </svg>

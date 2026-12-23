@@ -4,662 +4,174 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="111" height="267" viewBox="0 0 111 267">
   <defs>
-    <!-- Button vertical glossy gradients -->
     <linearGradient id="btn-normal-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f2f2f2"/>
-      <stop offset="45%" stop-color="#ebebeb"/>
-      <stop offset="46%" stop-color="#dddddd"/>
-      <stop offset="100%" stop-color="#cfcfcf"/>
+      <stop offset="0%" stop-color="#f2f2f2" />
+      <stop offset="45%" stop-color="#ebebeb" />
+      <stop offset="46%" stop-color="#dddddd" />
+      <stop offset="100%" stop-color="#cfcfcf" />
     </linearGradient>
     <linearGradient id="btn-hover-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#eaf6fd"/>
-      <stop offset="45%" stop-color="#d9f0fc"/>
-      <stop offset="46%" stop-color="#bee6fd"/>
-      <stop offset="100%" stop-color="#a7d9f5"/>
+      <stop offset="0%" stop-color="#eaf6fd" />
+      <stop offset="45%" stop-color="#d9f0fc" />
+      <stop offset="46%" stop-color="#bee6fd" />
+      <stop offset="100%" stop-color="#a7d9f5" />
     </linearGradient>
     <linearGradient id="btn-pressed-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e5f4fc"/>
-      <stop offset="48%" stop-color="#c4e5f6"/>
-      <stop offset="50%" stop-color="#98d1ef"/>
-      <stop offset="100%" stop-color="#68b3db"/>
+      <stop offset="0%" stop-color="#e5f4fc" />
+      <stop offset="48%" stop-color="#c4e5f6" />
+      <stop offset="50%" stop-color="#98d1ef" />
+      <stop offset="100%" stop-color="#68b3db" />
     </linearGradient>
     <linearGradient id="btn-pressed-inner" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#9eb0ba"/>
-      <stop offset="50%" stop-color="#9abacb"/>
-      <stop offset="52%" stop-color="#78aac5"/>
-      <stop offset="100%" stop-color="#5592b5"/>
+      <stop offset="0%" stop-color="#9eb0ba" />
+      <stop offset="50%" stop-color="#9abacb" />
+      <stop offset="52%" stop-color="#78aac5" />
+      <stop offset="100%" stop-color="#5592b5" />
     </linearGradient>
-    <linearGradient id="btn-focus-glow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#48d8fb"/>
-      <stop offset="100%" stop-color="#3dcdf0"/>
-    </linearGradient>
-    <linearGradient id="btn-focus-hover-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#eaf6fd"/>
-      <stop offset="45%" stop-color="#e4f4fd"/>
-      <stop offset="47%" stop-color="#c9eafc"/>
-      <stop offset="100%" stop-color="#b4dff7"/>
-    </linearGradient>
-    <linearGradient id="btn-focus-hover-glow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2dd4ff"/>
-      <stop offset="100%" stop-color="#22cffd"/>
-    </linearGradient>
-    <linearGradient id="btn-focus-hover-mid" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8ce6fe"/>
-      <stop offset="46%" stop-color="#88e4fe"/>
-      <stop offset="48%" stop-color="#78defd"/>
-      <stop offset="100%" stop-color="#6ad7fa"/>
-    </linearGradient>
-
-    <!-- Slider thumb gradients -->
-    <linearGradient id="thumb-pressed-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e5f4fc"/>
-      <stop offset="48%" stop-color="#9dd5f3"/>
-      <stop offset="50%" stop-color="#6cbbe5"/>
-      <stop offset="100%" stop-color="#50a1cc"/>
-    </linearGradient>
-
-    <!-- Radio button interior gradients -->
-    <linearGradient id="radio-normal-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b5babf"/>
-      <stop offset="45%" stop-color="#dbdddf"/>
-      <stop offset="100%" stop-color="#f2f2f2"/>
-    </linearGradient>
-    <linearGradient id="radio-normal-bevel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#adb2b8"/>
-      <stop offset="100%" stop-color="#d5d6d8"/>
-    </linearGradient>
-    <linearGradient id="radio-hover-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#84cbf9"/>
-      <stop offset="45%" stop-color="#bbe5fd"/>
-      <stop offset="100%" stop-color="#daf2fe"/>
-    </linearGradient>
-    <linearGradient id="radio-hover-bevel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#76c4f9"/>
-      <stop offset="100%" stop-color="#a2dafa"/>
-    </linearGradient>
-    <linearGradient id="radio-pressed-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#5eb4f6"/>
-      <stop offset="45%" stop-color="#9fd9fc"/>
-      <stop offset="100%" stop-color="#c9ecfd"/>
-    </linearGradient>
-    <linearGradient id="radio-pressed-bevel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#52acf5"/>
-      <stop offset="100%" stop-color="#7ec9f8"/>
-    </linearGradient>
-    <linearGradient id="radio-disabled-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#dcdcdc"/>
-      <stop offset="100%" stop-color="#f7f7f7"/>
-    </linearGradient>
-
-    <!-- Radio dot glossy radial gradients -->
-    <radialGradient id="radio-dot-normal" cx="35%" cy="30%" r="65%">
-      <stop offset="0%" stop-color="#c7ebfd"/>
-      <stop offset="35%" stop-color="#5dcedd"/>
-      <stop offset="75%" stop-color="#178ac7"/>
-      <stop offset="100%" stop-color="#183348"/>
-    </radialGradient>
-    <radialGradient id="radio-dot-hover" cx="35%" cy="30%" r="65%">
-      <stop offset="0%" stop-color="#e9f7fe"/>
-      <stop offset="35%" stop-color="#74ffff"/>
-      <stop offset="75%" stop-color="#1daaf3"/>
-      <stop offset="100%" stop-color="#173348"/>
-    </radialGradient>
-    <radialGradient id="radio-dot-pressed" cx="35%" cy="30%" r="65%">
-      <stop offset="0%" stop-color="#95d9fc"/>
-      <stop offset="35%" stop-color="#3a84aa"/>
-      <stop offset="75%" stop-color="#0f5984"/>
-      <stop offset="100%" stop-color="#153248"/>
-    </radialGradient>
-    <radialGradient id="radio-dot-disabled" cx="35%" cy="30%" r="65%">
-      <stop offset="0%" stop-color="#f0f0f0"/>
-      <stop offset="45%" stop-color="#cecece"/>
-      <stop offset="85%" stop-color="#b5b5b5"/>
-      <stop offset="100%" stop-color="#979797"/>
-    </radialGradient>
-
-    <!-- Scrollbar gradients -->
     <linearGradient id="sb-rail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#f8f8f8"/>
-      <stop offset="6%" stop-color="#e3e3e3"/>
-      <stop offset="20%" stop-color="#ededed"/>
-      <stop offset="50%" stop-color="#f0f0f0"/>
-      <stop offset="90%" stop-color="#f2f2f2"/>
-      <stop offset="100%" stop-color="#eaeaea"/>
+      <stop offset="0%" stop-color="#f8f8f8" />
+      <stop offset="6%" stop-color="#e3e3e3" />
+      <stop offset="20%" stop-color="#ededed" />
+      <stop offset="50%" stop-color="#f0f0f0" />
+      <stop offset="90%" stop-color="#f2f2f2" />
+      <stop offset="100%" stop-color="#eaeaea" />
     </linearGradient>
     <linearGradient id="sb-thumb-normal" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#f4f4f4"/>
-      <stop offset="45%" stop-color="#e9e9eb"/>
-      <stop offset="48%" stop-color="#d9dadc"/>
-      <stop offset="100%" stop-color="#c0c0c4"/>
+      <stop offset="0%" stop-color="#f4f4f4" />
+      <stop offset="45%" stop-color="#e9e9eb" />
+      <stop offset="48%" stop-color="#d9dadc" />
+      <stop offset="100%" stop-color="#c0c0c4" />
     </linearGradient>
     <linearGradient id="sb-thumb-hover" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#e3f4fc"/>
-      <stop offset="45%" stop-color="#d6eefb"/>
-      <stop offset="48%" stop-color="#a9dbf6"/>
-      <stop offset="100%" stop-color="#9ccae3"/>
+      <stop offset="0%" stop-color="#e3f4fc" />
+      <stop offset="45%" stop-color="#d6eefb" />
+      <stop offset="48%" stop-color="#a9dbf6" />
+      <stop offset="100%" stop-color="#9ccae3" />
     </linearGradient>
     <linearGradient id="sb-thumb-pressed" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ceedfa"/>
-      <stop offset="45%" stop-color="#b5e4f7"/>
-      <stop offset="48%" stop-color="#6fcaf0"/>
-      <stop offset="100%" stop-color="#66badd"/>
-    </linearGradient>
-
-    <!-- Checkbox interior diagonal gradients -->
-    <linearGradient id="cb-normal-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c4c8ce"/>
-      <stop offset="35%" stop-color="#d8dbde"/>
-      <stop offset="70%" stop-color="#efefef"/>
-      <stop offset="100%" stop-color="#f5f5f5"/>
-    </linearGradient>
-    <linearGradient id="cb-normal-alt-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f2f2f2"/>
-      <stop offset="50%" stop-color="#e2e3e5"/>
-      <stop offset="100%" stop-color="#b4b9bd"/>
-    </linearGradient>
-    <linearGradient id="cb-hover-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#98d5fa"/>
-      <stop offset="45%" stop-color="#c2e8fd"/>
-      <stop offset="100%" stop-color="#daf3fe"/>
-    </linearGradient>
-    <linearGradient id="cb-pressed-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7ec4f8"/>
-      <stop offset="45%" stop-color="#b2e2fc"/>
-      <stop offset="100%" stop-color="#d0edfd"/>
-    </linearGradient>
-    <linearGradient id="cb-disabled-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f0f0f0"/>
-      <stop offset="100%" stop-color="#fbfbfb"/>
-    </linearGradient>
-
-    <!-- Checkbox indeterminate fills -->
-    <linearGradient id="cb-indet-normal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7fc8e4"/>
-      <stop offset="50%" stop-color="#2a93be"/>
-      <stop offset="100%" stop-color="#25598c"/>
-    </linearGradient>
-    <linearGradient id="cb-indet-hover" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#81e3f1"/>
-      <stop offset="50%" stop-color="#2cc1e3"/>
-      <stop offset="100%" stop-color="#2671b0"/>
-    </linearGradient>
-    <linearGradient id="cb-indet-pressed" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#17447a"/>
-      <stop offset="50%" stop-color="#1d7aaa"/>
-      <stop offset="100%" stop-color="#2b91c7"/>
-    </linearGradient>
-    <linearGradient id="cb-indet-disabled" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d8d8d8"/>
-      <stop offset="50%" stop-color="#b9b9b9"/>
-      <stop offset="100%" stop-color="#ababab"/>
+      <stop offset="0%" stop-color="#ceedfa" />
+      <stop offset="45%" stop-color="#b5e4f7" />
+      <stop offset="48%" stop-color="#6fcaf0" />
+      <stop offset="100%" stop-color="#66badd" />
     </linearGradient>
   </defs>
-
-  <!-- ==================== 1. BUTTONS (x=1..11, 6x 11x21) ==================== -->
   <g id="buttons">
-    <!-- Normal (y=1) -->
     <g transform="translate(1, 1)">
-      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-normal-fill)" stroke="#707070" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-normal-fill)" stroke="#707070" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1" />
     </g>
-    <!-- Hover (y=24) -->
     <g transform="translate(1, 24)">
-      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1" />
     </g>
-    <!-- Pressed (y=47) -->
     <g transform="translate(1, 47)">
-      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-pressed-fill)" stroke="#2c628b" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="url(#btn-pressed-inner)" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-pressed-fill)" stroke="#2c628b" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="url(#btn-pressed-inner)" stroke-width="1" />
     </g>
-    <!-- Disabled (y=70) -->
     <g transform="translate(1, 70)">
-      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="#f4f4f4" stroke="#adb2b5" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#fcfcfc" stroke-width="1"/>
-    </g>
-    <!-- Focused / Default (y=93) -->
-    <g transform="translate(1, 93)">
-      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-normal-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="url(#btn-focus-glow)" stroke-width="1"/>
-    </g>
-    <!-- Focused Hover (y=116) -->
-    <g transform="translate(1, 116)">
-      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-focus-hover-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <rect x="2.5" y="2.5" width="6" height="16" rx="0.5" fill="none" stroke="url(#btn-focus-hover-mid)" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="url(#btn-focus-hover-glow)" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="#f4f4f4" stroke="#adb2b5" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#fcfcfc" stroke-width="1" />
     </g>
   </g>
-
-  <!-- ==================== 2. RADIO BUTTONS (x=13..24, 8x 12x12) ==================== -->
-  <g id="radio-buttons">
-    <!-- Unchecked: Normal, Hover, Pressed, Disabled -->
-    <g transform="translate(13, 2)">
-      <circle cx="6" cy="6" r="5.5" fill="url(#radio-normal-bg)" stroke="#8e8f8f" stroke-width="1"/>
-      <circle cx="6" cy="6" r="3.7" fill="none" stroke="url(#radio-normal-bevel)" stroke-width="0.9"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#f4f4f4" stroke-width="1"/>
-    </g>
-    <g transform="translate(13, 15)">
-      <circle cx="6" cy="6" r="5.5" fill="url(#radio-hover-bg)" stroke="#5586a3" stroke-width="1"/>
-      <circle cx="6" cy="6" r="3.7" fill="none" stroke="url(#radio-hover-bevel)" stroke-width="0.9"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#def9fa" stroke-width="1"/>
-    </g>
-    <g transform="translate(13, 28)">
-      <circle cx="6" cy="6" r="5.5" fill="url(#radio-pressed-bg)" stroke="#306081" stroke-width="1"/>
-      <circle cx="6" cy="6" r="3.7" fill="none" stroke="url(#radio-pressed-bevel)" stroke-width="0.9"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#cff6f7" stroke-width="1"/>
-    </g>
-    <g transform="translate(13, 41)">
-      <circle cx="6" cy="6" r="5.5" fill="url(#radio-disabled-bg)" stroke="#a3a3a3" stroke-opacity="0.85" stroke-width="1"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#eaeaea" stroke-width="1"/>
-    </g>
-    <!-- Checked: Normal, Hover, Pressed, Disabled -->
-    <g transform="translate(13, 54)">
-      <circle cx="6" cy="6" r="5.5" fill="url(#radio-normal-bg)" stroke="#8e8f8f" stroke-width="1"/>
-      <circle cx="6" cy="6" r="3.7" fill="none" stroke="#7d8d98" stroke-width="0.9"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#f4f4f4" stroke-width="1"/>
-      <circle cx="6" cy="6" r="2.8" fill="url(#radio-dot-normal)" stroke="#244055" stroke-width="0.6"/>
-    </g>
-    <g transform="translate(13, 67)">
-      <circle cx="6" cy="6" r="5.5" fill="url(#radio-hover-bg)" stroke="#5586a3" stroke-width="1"/>
-      <circle cx="6" cy="6" r="3.7" fill="none" stroke="#5c98bf" stroke-width="0.9"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#def9fa" stroke-width="1"/>
-      <circle cx="6" cy="6" r="2.8" fill="url(#radio-dot-hover)" stroke="#244055" stroke-width="0.6"/>
-    </g>
-    <g transform="translate(13, 80)">
-      <circle cx="6" cy="6" r="5.5" fill="url(#radio-pressed-bg)" stroke="#2c628b" stroke-width="1"/>
-      <circle cx="6" cy="6" r="3.7" fill="none" stroke="#4484aa" stroke-width="0.9"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#c2e4f6" stroke-width="1"/>
-      <circle cx="6" cy="6" r="2.8" fill="url(#radio-dot-pressed)" stroke="#1e3c54" stroke-width="0.6"/>
-    </g>
-    <g transform="translate(13, 93)">
-      <circle cx="6" cy="6" r="5.5" fill="#d0d0d0" stroke="#8e8e8e" stroke-width="1"/>
-      <circle cx="6" cy="6" r="4.5" fill="none" stroke="#f9f9f9" stroke-width="1"/>
-      <circle cx="6" cy="6" r="2.8" fill="url(#radio-dot-disabled)" stroke="#9a9a9a" stroke-width="0.6"/>
-    </g>
-  </g>
-
-  <!-- ==================== 3. SHARP BUTTONS (x=26..32, 4x 7x21) ==================== -->
-  <g id="sharp-buttons">
-    <!-- Normal (y=1) -->
-    <g transform="translate(26, 1)">
-      <rect x="0.5" y="0.5" width="6" height="20" fill="url(#btn-normal-fill)" stroke="#707070" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="4" height="18" fill="none" stroke="#fcfcfc" stroke-width="1"/>
-    </g>
-    <!-- Hover (y=22) -->
-    <g transform="translate(26, 22)">
-      <rect x="0.5" y="0.5" width="6" height="20" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="4" height="18" fill="none" stroke="#fafdfe" stroke-width="1"/>
-    </g>
-    <!-- Pressed (y=43) -->
-    <g transform="translate(26, 43)">
-      <rect x="0.5" y="0.5" width="6" height="20" fill="url(#btn-pressed-fill)" stroke="#2c628b" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="4" height="18" fill="none" stroke="url(#btn-pressed-inner)" stroke-width="1"/>
-    </g>
-    <!-- Disabled (y=64) -->
-    <g transform="translate(26, 64)">
-      <rect x="0.5" y="0.5" width="6" height="20" fill="#f4f4f4" stroke="#adb2b5" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="4" height="18" fill="none" stroke="#fcfcfc" stroke-width="1"/>
-    </g>
-  </g>
-
-  <!-- ==================== 4. TEXTBOXES & LISTBOXES (x=34..38) ==================== -->
   <g id="textboxes">
-    <!-- Textbox Normal (34, 1, 5x5) -->
     <g transform="translate(34, 1)">
-      <rect x="1" y="1" width="3" height="3" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#abadb3" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#e2e3ea" stroke-width="1"/>
-      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#dbdfe6" stroke-width="1"/>
-      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#e3e9ef" stroke-width="1"/>
-      <rect x="1" y="1" width="1" height="1" fill="#e9ecf0"/>
-      <rect x="3" y="1" width="1" height="1" fill="#e9ecf0"/>
-      <rect x="1" y="3" width="1" height="1" fill="#e9ecf0"/>
-      <rect x="3" y="3" width="1" height="1" fill="#e9ecf0"/>
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#abadb3" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#e2e3ea" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#dbdfe6" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#e3e9ef" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#e9ecf0" />
+      <rect x="3" y="1" width="1" height="1" fill="#e9ecf0" />
+      <rect x="1" y="3" width="1" height="1" fill="#e9ecf0" />
+      <rect x="3" y="3" width="1" height="1" fill="#e9ecf0" />
     </g>
-    <!-- Textbox Hover (34, 6, 5x5) -->
     <g transform="translate(34, 6)">
-      <rect x="1" y="1" width="3" height="3" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#5794bf" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#c5daed" stroke-width="1"/>
-      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#b7d5ea" stroke-width="1"/>
-      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#c7e2f1" stroke-width="1"/>
-      <rect x="1" y="1" width="1" height="1" fill="#d3e6f2"/>
-      <rect x="3" y="1" width="1" height="1" fill="#d3e6f2"/>
-      <rect x="1" y="3" width="1" height="1" fill="#d3e6f2"/>
-      <rect x="3" y="3" width="1" height="1" fill="#d3e6f2"/>
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#5794bf" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#c5daed" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#b7d5ea" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#c7e2f1" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#d3e6f2" />
+      <rect x="3" y="1" width="1" height="1" fill="#d3e6f2" />
+      <rect x="1" y="3" width="1" height="1" fill="#d3e6f2" />
+      <rect x="3" y="3" width="1" height="1" fill="#d3e6f2" />
     </g>
-    <!-- Textbox Focused (34, 11, 5x5) -->
     <g transform="translate(34, 11)">
-      <rect x="1" y="1" width="3" height="3" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#3d7bad" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#b5cfe7" stroke-width="1"/>
-      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#a4c9e3" stroke-width="1"/>
-      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#b7d9ed" stroke-width="1"/>
-      <rect x="1" y="1" width="1" height="1" fill="#c6deee"/>
-      <rect x="3" y="1" width="1" height="1" fill="#c6deee"/>
-      <rect x="1" y="3" width="1" height="1" fill="#c6deee"/>
-      <rect x="3" y="3" width="1" height="1" fill="#c6deee"/>
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#3d7bad" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#b5cfe7" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#a4c9e3" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#b7d9ed" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#c6deee" />
+      <rect x="3" y="1" width="1" height="1" fill="#c6deee" />
+      <rect x="1" y="3" width="1" height="1" fill="#c6deee" />
+      <rect x="3" y="3" width="1" height="1" fill="#c6deee" />
     </g>
-    <!-- Textbox Disabled (34, 16, 5x5) -->
     <g transform="translate(34, 16)">
-      <rect x="1" y="1" width="3" height="3" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#afafaf" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#afafaf" stroke-width="1"/>
-      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#afafaf" stroke-width="1"/>
-      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#afafaf" stroke-width="1"/>
-      <rect x="1" y="1" width="1" height="1" fill="#e3e3e3"/>
-      <rect x="3" y="1" width="1" height="1" fill="#e3e3e3"/>
-      <rect x="1" y="3" width="1" height="1" fill="#e3e3e3"/>
-      <rect x="3" y="3" width="1" height="1" fill="#e3e3e3"/>
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#afafaf" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#afafaf" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#afafaf" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#afafaf" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#e3e3e3" />
+      <rect x="3" y="1" width="1" height="1" fill="#e3e3e3" />
+      <rect x="1" y="3" width="1" height="1" fill="#e3e3e3" />
+      <rect x="3" y="3" width="1" height="1" fill="#e3e3e3" />
     </g>
   </g>
-
   <g id="listboxes">
-    <!-- Listbox Normal (34, 22, 3x3) -->
     <g transform="translate(34, 22)">
-      <rect x="0" y="0" width="3" height="3" fill="#eaebec" fill-opacity="0.5"/>
-      <rect x="1" y="1" width="1" height="1" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#abadb3" stroke-width="1"/>
-      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#e3e9ef" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#dbdce3" stroke-width="1"/>
-      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#dbdce3" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="3" fill="#eaebec" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#abadb3" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#e3e9ef" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#dbdce3" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#dbdce3" stroke-width="1" />
     </g>
-    <!-- Listbox Hover (34, 25, 3x3) -->
     <g transform="translate(34, 25)">
-      <rect x="0" y="0" width="3" height="3" fill="#eeeff0" fill-opacity="0.5"/>
-      <rect x="1" y="1" width="1" height="1" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#b9bbc0" stroke-width="1"/>
-      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#e8edf2" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#e2e3e8" stroke-width="1"/>
-      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#e2e3e8" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="3" fill="#eeeff0" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#b9bbc0" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#e8edf2" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#e2e3e8" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#e2e3e8" stroke-width="1" />
     </g>
-    <!-- Listbox Focused (34, 28, 3x3) -->
     <g transform="translate(34, 28)">
-      <rect x="0" y="0" width="3" height="3" fill="#dddfe0" fill-opacity="0.5"/>
-      <rect x="1" y="1" width="1" height="1" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#83868d" stroke-width="1"/>
-      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#d2dbe5" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#c6c7d2" stroke-width="1"/>
-      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#c6c7d2" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="3" fill="#dddfe0" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#83868d" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#d2dbe5" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#c6c7d2" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#c6c7d2" stroke-width="1" />
     </g>
-    <!-- Listbox Disabled (34, 31, 3x3) -->
     <g transform="translate(34, 31)">
-      <rect x="0" y="0" width="3" height="3" fill="#e7e7e7" fill-opacity="0.5"/>
-      <rect x="1" y="1" width="1" height="1" fill="#ffffff"/>
-      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#bfbfbf" stroke-width="1"/>
-      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#bfbfbf" stroke-width="1"/>
-      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#bfbfbf" stroke-width="1"/>
-      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#bfbfbf" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="3" fill="#e7e7e7" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#bfbfbf" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#bfbfbf" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#bfbfbf" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#bfbfbf" stroke-width="1" />
     </g>
-    <!-- Listbox items (34, 35 & 34, 40, 3x4) -->
-    <rect x="34" y="35" width="3" height="4" fill="#0078d7"/>
-    <rect x="34" y="40" width="3" height="4" fill="#ffffff"/>
+    <rect x="34" y="35" width="3" height="4" fill="#0078d7" />
+    <rect x="34" y="40" width="3" height="4" fill="#ffffff" />
   </g>
-
-  <!-- ==================== 5. VERTICAL SLIDER THUMBS (x=41..51, 5x 11x19) ==================== -->
-  <g id="vertical-slider-thumbs">
-    <!-- Normal (y=1) -->
-    <g transform="translate(41, 1)">
-      <path d="M 3,1.5 L 9,1.5 Q 10.5,1.5 10.5,3 L 10.5,14 L 6,18.5 L 1.5,14 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.18"/>
-      <path d="M 2,0.5 L 8,0.5 Q 9.5,0.5 9.5,2 L 9.5,13 L 5,17.5 L 0.5,13 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#btn-normal-fill)" stroke="#707070" stroke-width="1"/>
-      <path d="M 2,1.5 L 8,1.5 Q 8.5,1.5 8.5,2 L 8.5,12.6 L 5,16.1 L 1.5,12.6 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>
-    </g>
-    <!-- Hover (y=20) -->
-    <g transform="translate(41, 20)">
-      <path d="M 3,1.5 L 9,1.5 Q 10.5,1.5 10.5,3 L 10.5,14 L 6,18.5 L 1.5,14 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.18"/>
-      <path d="M 2,0.5 L 8,0.5 Q 9.5,0.5 9.5,2 L 9.5,13 L 5,17.5 L 0.5,13 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <path d="M 2,1.5 L 8,1.5 Q 8.5,1.5 8.5,2 L 8.5,12.6 L 5,16.1 L 1.5,12.6 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>
-    </g>
-    <!-- Pressed (y=39) -->
-    <g transform="translate(41, 39)">
-      <path d="M 3,1.5 L 9,1.5 Q 10.5,1.5 10.5,3 L 10.5,14 L 6,18.5 L 1.5,14 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.18"/>
-      <path d="M 2,0.5 L 8,0.5 Q 9.5,0.5 9.5,2 L 9.5,13 L 5,17.5 L 0.5,13 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#thumb-pressed-fill)" stroke="#2c628b" stroke-width="1"/>
-      <path d="M 2,1.5 L 8,1.5 Q 8.5,1.5 8.5,2 L 8.5,12.6 L 5,16.1 L 1.5,12.6 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
-    </g>
-    <!-- Focused (y=58) -->
-    <g transform="translate(41, 58)">
-      <path d="M 2,0.5 L 8,0.5 Q 9.5,0.5 9.5,2 L 9.5,13 L 5,17.5 L 0.5,13 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <path d="M 2,1.5 L 8,1.5 Q 8.5,1.5 8.5,2 L 8.5,12.6 L 5,16.1 L 1.5,12.6 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#30dafb" stroke-width="1"/>
-    </g>
-    <!-- Disabled (y=77) -->
-    <g transform="translate(41, 77)">
-      <path d="M 3,1.5 L 9,1.5 Q 10.5,1.5 10.5,3 L 10.5,14 L 6,18.5 L 1.5,14 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.06"/>
-      <path d="M 2,0.5 L 8,0.5 Q 9.5,0.5 9.5,2 L 9.5,13 L 5,17.5 L 0.5,13 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="#f4f4f4" stroke="#adb2b5" stroke-width="1"/>
-      <path d="M 2,1.5 L 8,1.5 Q 8.5,1.5 8.5,2 L 8.5,12.6 L 5,16.1 L 1.5,12.6 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#fcfcfc" stroke-width="1"/>
-    </g>
-  </g>
-
-  <!-- ==================== 6. HORIZONTAL SLIDER THUMBS (x=55..73, 5x 19x11) ==================== -->
-  <g id="horizontal-slider-thumbs">
-    <!-- Normal (y=1) -->
-    <g transform="translate(55, 1)">
-      <path d="M 3,1.5 L 14,1.5 L 18.5,6 L 14,10.5 L 3,10.5 Q 1.5,10.5 1.5,9 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.18"/>
-      <path d="M 2,0.5 L 13,0.5 L 17.5,5 L 13,9.5 L 2,9.5 Q 0.5,9.5 0.5,8 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#btn-normal-fill)" stroke="#707070" stroke-width="1"/>
-      <path d="M 2,1.5 L 12.6,1.5 L 16.1,5 L 12.6,8.5 L 2,8.5 Q 1.5,8.5 1.5,8 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>
-    </g>
-    <!-- Hover (y=12) -->
-    <g transform="translate(55, 12)">
-      <path d="M 3,1.5 L 14,1.5 L 18.5,6 L 14,10.5 L 3,10.5 Q 1.5,10.5 1.5,9 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.18"/>
-      <path d="M 2,0.5 L 13,0.5 L 17.5,5 L 13,9.5 L 2,9.5 Q 0.5,9.5 0.5,8 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <path d="M 2,1.5 L 12.6,1.5 L 16.1,5 L 12.6,8.5 L 2,8.5 Q 1.5,8.5 1.5,8 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>
-    </g>
-    <!-- Pressed (y=23) -->
-    <g transform="translate(55, 23)">
-      <path d="M 3,1.5 L 14,1.5 L 18.5,6 L 14,10.5 L 3,10.5 Q 1.5,10.5 1.5,9 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.18"/>
-      <path d="M 2,0.5 L 13,0.5 L 17.5,5 L 13,9.5 L 2,9.5 Q 0.5,9.5 0.5,8 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#thumb-pressed-fill)" stroke="#2c628b" stroke-width="1"/>
-      <path d="M 2,1.5 L 12.6,1.5 L 16.1,5 L 12.6,8.5 L 2,8.5 Q 1.5,8.5 1.5,8 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
-    </g>
-    <!-- Focused (y=34) -->
-    <g transform="translate(55, 34)">
-      <path d="M 3,1.5 L 14,1.5 L 18.5,6 L 14,10.5 L 3,10.5 Q 1.5,10.5 1.5,9 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.18"/>
-      <path d="M 2,0.5 L 13,0.5 L 17.5,5 L 13,9.5 L 2,9.5 Q 0.5,9.5 0.5,8 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1"/>
-      <path d="M 2,1.5 L 12.6,1.5 L 16.1,5 L 12.6,8.5 L 2,8.5 Q 1.5,8.5 1.5,8 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#30dafb" stroke-width="1"/>
-    </g>
-    <!-- Disabled (y=45) -->
-    <g transform="translate(55, 45)">
-      <path d="M 3,1.5 L 14,1.5 L 18.5,6 L 14,10.5 L 3,10.5 Q 1.5,10.5 1.5,9 L 1.5,3 Q 1.5,1.5 3,1.5 Z" fill="#000000" fill-opacity="0.06"/>
-      <path d="M 2,0.5 L 13,0.5 L 17.5,5 L 13,9.5 L 2,9.5 Q 0.5,9.5 0.5,8 L 0.5,2 Q 0.5,0.5 2,0.5 Z" fill="#f4f4f4" stroke="#adb2b5" stroke-width="1"/>
-      <path d="M 2,1.5 L 12.6,1.5 L 16.1,5 L 12.6,8.5 L 2,8.5 Q 1.5,8.5 1.5,8 L 1.5,2 Q 1.5,1.5 2,1.5 Z" fill="none" stroke="#fcfcfc" stroke-width="1"/>
-    </g>
-  </g>
-
-  <!-- ==================== 7. SCROLLBAR (x=55..71, y=57..166, 17x110) ==================== -->
   <g id="scrollbar">
-    <!-- Continuous rail background -->
-    <rect x="55" y="57" width="17" height="110" fill="url(#sb-rail)"/>
-    <!-- Thumb Normal (y=58..77) -->
+    <rect x="55" y="57" width="17" height="110" fill="url(#sb-rail)" />
     <g transform="translate(56, 58)">
-      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-normal)" stroke="#979797" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-normal)" stroke="#979797" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" />
     </g>
-    <!-- Thumb Hover (y=80..99) -->
     <g transform="translate(56, 80)">
-      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-hover)" stroke="#3c7fb1" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-hover)" stroke="#3c7fb1" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" />
     </g>
-    <!-- Thumb Pressed (y=102..121) -->
     <g transform="translate(56, 102)">
-      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-pressed)" stroke="#18598a" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-pressed)" stroke="#18598a" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" />
     </g>
-    <!-- Thumb Disabled (y=146..165) -->
     <g transform="translate(56, 146)">
-      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-normal)" stroke="#979797" stroke-width="1"/>
-      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-normal)" stroke="#979797" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" />
     </g>
-  </g>
-
-  <!-- ==================== 8. SMALL ICONS (top right) ==================== -->
-  <g id="small-icons">
-    <!-- 6x6 rounded box (75..80, 1..6) -->
-    <g transform="translate(75, 1)">
-      <rect x="0.5" y="0.5" width="5" height="5" rx="1.5" fill="#fdfdfd" stroke="#eeefef" stroke-width="1"/>
-      <rect x="1" y="0" width="1" height="1" fill="#b0b0b0"/>
-      <rect x="4" y="0" width="1" height="1" fill="#b0b0b0"/>
-      <rect x="0" y="1" width="1" height="1" fill="#b0b0b0"/>
-      <rect x="5" y="1" width="1" height="1" fill="#b0b0b0"/>
-      <rect x="0" y="4" width="1" height="1" fill="#b0b0b0"/>
-      <rect x="5" y="4" width="1" height="1" fill="#b0b0b0"/>
-      <rect x="1" y="5" width="1" height="1" fill="#b0b0b0"/>
-      <rect x="4" y="5" width="1" height="1" fill="#b0b0b0"/>
-    </g>
-    <!-- 5x6 diamond bevel (96..100, 1..6) -->
-    <g transform="translate(96, 1)">
-      <path d="M 0.5,3.5 L 2.5,5.5 L 4.5,3.5" fill="none" stroke="#fcfcfc" stroke-width="0.9"/>
-      <path d="M 1.5,2.5 L 2.5,1.5 L 3.5,2.5" fill="none" stroke="#ffffff" stroke-width="0.9"/>
-      <polygon points="2.5,0.5 4.5,2.5 2.5,4.5 0.5,2.5" fill="none" stroke="#d5dfe5" stroke-width="0.9"/>
-    </g>
-  </g>
-
-  <!-- ==================== 9. CHECKBOXES (x=82..94, 20x 13x13) ==================== -->
-  <g id="checkboxes">
-    <!-- 0..3: Unchecked (Normal, Hover, Pressed, Disabled) -->
-    <g transform="translate(82, 1)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f4f4f4" stroke="#8e8f8f" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-normal-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#aeb3b9" stroke-width="1"/>
-    </g>
-    <g transform="translate(82, 14)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#def9fa" stroke="#5586a3" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-hover-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#79c6f9" stroke-width="1"/>
-    </g>
-    <g transform="translate(82, 27)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#c2e4f6" stroke="#2c628b" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-pressed-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#5eb6f7" stroke-width="1"/>
-    </g>
-    <g transform="translate(82, 40)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f0f0f0" stroke="#b1b1b1" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-disabled-bg)"/>
-    </g>
-
-    <!-- 4..7: Checked (Normal, Hover, Pressed, Disabled) -->
-    <g transform="translate(82, 53)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f4f4f4" stroke="#8e8f8f" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-normal-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#aeb3b9" stroke-width="1"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#475c94" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g transform="translate(82, 66)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#def9fa" stroke="#5586a3" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-hover-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#79c6f9" stroke-width="1"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#042271" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g transform="translate(82, 79)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#c2e4f6" stroke="#2c628b" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-pressed-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#5eb6f7" stroke-width="1"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#2d5596" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g transform="translate(82, 92)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f0f0f0" stroke="#b1b1b1" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-disabled-bg)"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#bcbcbc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-
-    <!-- 8..11: Indeterminate (Normal, Hover, Pressed, Disabled) -->
-    <g transform="translate(82, 105)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f4f4f4" stroke="#8e8f8f" stroke-width="1"/>
-      <rect x="2.5" y="2.5" width="8" height="8" fill="url(#cb-indet-normal)" stroke="#214f72" stroke-width="1"/>
-    </g>
-    <g transform="translate(82, 118)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#def9fa" stroke="#5586a3" stroke-width="1"/>
-      <rect x="2.5" y="2.5" width="8" height="8" fill="url(#cb-indet-hover)" stroke="#214f72" stroke-width="1"/>
-    </g>
-    <g transform="translate(82, 131)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#c2e4f6" stroke="#2c628b" stroke-width="1"/>
-      <rect x="2.5" y="2.5" width="8" height="8" fill="url(#cb-indet-pressed)" stroke="#214f72" stroke-width="1"/>
-    </g>
-    <g transform="translate(82, 144)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f9f9f9" stroke="#8e8e8e" stroke-width="1"/>
-      <rect x="2.5" y="2.5" width="8" height="8" fill="url(#cb-indet-disabled)" stroke="#a3a3a3" stroke-width="1"/>
-    </g>
-
-    <!-- 12..15: Checked alt (Normal, Hover, Pressed, Disabled) -->
-    <g transform="translate(82, 157)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f4f4f4" stroke="#8e8f8f" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-normal-alt-bg)"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#8592b3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g transform="translate(82, 170)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#def9fa" stroke="#5586a3" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-hover-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#79c6f9" stroke-width="1"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#042271" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g transform="translate(82, 183)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#c2e4f6" stroke="#2c628b" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-pressed-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#5eb6f7" stroke-width="1"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#2d5596" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g transform="translate(82, 196)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f0f0f0" stroke="#b1b1b1" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-disabled-bg)"/>
-      <path d="M 3.2,6.8 L 5.6,9.4 L 9.8,2.8" fill="none" stroke="#cecece" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-
-    <!-- 16..19: Red X (Normal, Hover, Pressed, Disabled) -->
-    <g transform="translate(82, 209)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f4f4f4" stroke="#8e8f8f" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-normal-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#aeb3b9" stroke-width="1"/>
-      <path d="M 2.8,2.8 L 10.2,10.2 M 10.2,2.8 L 2.8,10.2" fill="none" stroke="#f49eaa" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M 2.8,2.8 L 10.2,10.2 M 10.2,2.8 L 2.8,10.2" fill="none" stroke="#d0243a" stroke-width="1.3" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(82, 222)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#def9fa" stroke="#5586a3" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-hover-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#79c6f9" stroke-width="1"/>
-      <path d="M 2.8,2.8 L 10.2,10.2 M 10.2,2.8 L 2.8,10.2" fill="none" stroke="#f49eaa" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M 2.8,2.8 L 10.2,10.2 M 10.2,2.8 L 2.8,10.2" fill="none" stroke="#cc182e" stroke-width="1.4" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(82, 235)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#c2e4f6" stroke="#2c628b" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-pressed-bg)"/>
-      <path d="M 2.5,10.5 L 2.5,2.5 L 10.5,2.5" fill="none" stroke="#5eb6f7" stroke-width="1"/>
-      <path d="M 2.8,2.8 L 10.2,10.2 M 10.2,2.8 L 2.8,10.2" fill="none" stroke="#f49eaa" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M 2.8,2.8 L 10.2,10.2 M 10.2,2.8 L 2.8,10.2" fill="none" stroke="#d0243a" stroke-width="1.3" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(82, 248)">
-      <rect x="0.5" y="0.5" width="12" height="12" fill="#f0f0f0" stroke="#b1b1b1" stroke-width="1"/>
-      <rect x="2" y="2" width="9" height="9" fill="url(#cb-disabled-bg)"/>
-      <path d="M 2.8,2.8 L 10.2,10.2 M 10.2,2.8 L 2.8,10.2" fill="none" stroke="#c0c0c0" stroke-width="1.3" stroke-linecap="round"/>
-    </g>
-  </g>
-
-  <!-- ==================== 10. CHEVRONS (bottom) ==================== -->
-  <g id="chevrons" fill="none" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter">
-    <!-- Left chevrons (y=171..180, x=17, 36, 55, 74) -->
-    <polyline points="21.8,172.2 18.6,176.0 21.8,179.8" stroke="#828282" stroke-opacity="0.82"/>
-    <polyline points="40.8,172.2 37.6,176.0 40.8,179.8" stroke="#292929" stroke-opacity="0.82"/>
-    <polyline points="59.8,172.2 56.6,176.0 59.8,179.8" stroke="#000000" stroke-opacity="0.82"/>
-    <polyline points="78.8,172.2 75.6,176.0 78.8,179.8" stroke="#292929" stroke-opacity="0.82"/>
-
-    <!-- Right chevrons (y=184..193, x=18, 37, 56, 75) -->
-    <polyline points="19.2,185.2 22.4,189.0 19.2,192.8" stroke="#292929" stroke-opacity="0.82"/>
-    <polyline points="38.2,185.2 41.4,189.0 38.2,192.8" stroke="#000000" stroke-opacity="0.82"/>
-    <polyline points="57.2,185.2 60.4,189.0 57.2,192.8" stroke="#292929" stroke-opacity="0.82"/>
-    <polyline points="76.2,185.2 79.4,189.0 76.2,192.8" stroke="#828282" stroke-opacity="0.82"/>
-
-    <!-- Down chevrons (x=58..67, y=198, 217, 236, 255) -->
-    <polyline points="59.2,199.2 63.0,202.4 66.8,199.2" stroke="#292929" stroke-opacity="0.82"/>
-    <polyline points="59.2,218.2 63.0,221.4 66.8,218.2" stroke="#000000" stroke-opacity="0.82"/>
-    <polyline points="59.2,237.2 63.0,240.4 66.8,237.2" stroke="#292929" stroke-opacity="0.82"/>
-    <polyline points="59.2,256.2 63.0,259.4 66.8,256.2" stroke="#828282" stroke-opacity="0.82"/>
-
-    <!-- Up chevrons (x=72..81, y=198, 217, 236, 255) -->
-    <polyline points="73.2,202.8 77.0,199.6 80.8,202.8" stroke="#828282" stroke-opacity="0.82"/>
-    <polyline points="73.2,221.8 77.0,218.6 80.8,221.8" stroke="#292929" stroke-opacity="0.82"/>
-    <polyline points="73.2,240.8 77.0,237.6 80.8,240.8" stroke="#000000" stroke-opacity="0.82"/>
-    <polyline points="73.2,259.8 77.0,256.6 80.8,259.8" stroke="#292929" stroke-opacity="0.82"/>
   </g>
 </svg>
