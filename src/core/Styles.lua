@@ -6,19 +6,9 @@
 
 Styles = {}
 
-local style_dir_names = {
-    'windows-11',
-    'windows-11-dark',
-    'windows-10',
-    'windows-10-dark',
-    'windows-3-pink',
-    'windows-7',
-    'windows-xp',
-    'input-direction',
-    'crackhex',
-    'neptune',
-    'steam',
-}
+---@type StyleDefinition[]
+local style_definitions = dofile(Redux.STYLES_PATH .. 'styles.lua')
+local atlas_path = Redux.STYLES_PATH .. 'styles.png'
 
 ---@type string[]
 local style_names = {}
@@ -30,21 +20,8 @@ local cached_system_theme
 
 local standard_styler_params_clone = ugui.internal.deep_clone(ugui.standard_styler.params)
 
----Gets the definition and image paths for the style with the specified name.
----@param name string
----@return { def_path: string, img_path: string }
-local function get_style_paths(name)
-    return {
-        def_path = Redux.STYLES_PATH .. name .. Redux.SEP .. 'style.lua',
-        img_path = Redux.STYLES_PATH .. name .. Redux.SEP .. 'style.png',
-    }
-end
-
-for i = 1, #style_dir_names, 1 do
-    local paths = get_style_paths(style_dir_names[i])
-
-    local style = dofile(paths.def_path)
-    style_names[i] = style.name
+for i = 1, #style_definitions, 1 do
+    style_names[i] = style_definitions[i].name
 end
 
 local function resolved_style_index()
@@ -56,19 +33,19 @@ end
 
 Styles.update_style = function()
     local index = resolved_style_index()
-    local paths = get_style_paths(style_dir_names[index])
+    local style = style_definitions[index]
 
-    local style = dofile(paths.def_path)
-    style.theme.path = paths.img_path
-    style.theme = deep_merge(ugui.internal.deep_clone(standard_styler_params_clone), style.theme)
+    local theme = ugui.internal.deep_clone(style.theme)
+    theme.path = atlas_path
+    theme = deep_merge(ugui.internal.deep_clone(standard_styler_params_clone), theme)
 
-    current_style = style
+    current_style = {
+        name = style.name,
+        theme = theme,
+    }
     current_style_index = index
 
-    local theme = style.theme
-
     local mod_theme = ugui.internal.deep_clone(theme)
-
 
     ugui.standard_styler.params = mod_theme
     ugui.standard_styler.params.tabcontrol.rail_size = grid_rect(0, 0, 0, 1).height
