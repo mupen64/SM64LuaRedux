@@ -30,6 +30,28 @@ local LARGE <const> = {
     v_spd = true,
 }
 
+-- The rows' order, which is sm64-viz's, followed by the variables it doesn't show. It is independent of the order
+-- chosen in settings, which only decides what is shown here.
+---@type string[]
+local ROW_ORDER <const> = {
+    'yaw_facing',
+    'yaw_intended',
+    'h_spd',
+    'xz_movement',
+    'spd_efficiency',
+    'v_spd',
+    'position_x',
+    'position_y',
+    'position_z',
+    'action',
+    'pitch',
+    'yaw_vel',
+    'pitch_vel',
+    'rng',
+    'global_timer',
+    'moved_dist',
+}
+
 -- Rows which start a new group, marked by a separator.
 local SEPARATED <const> = {
     yaw_facing = true,
@@ -108,11 +130,15 @@ local function collect_rows()
         },
     }
 
+    local visible = {}
     for _, variable in ipairs(Settings.variables) do
-        local entry = variable.visible and VarWatch.var_funcs[variable.identifier]()
+        visible[variable.identifier] = variable.visible
+    end
+
+    for _, id in ipairs(ROW_ORDER) do
+        local entry = visible[id] and VarWatch.var_funcs[id]()
 
         if entry and entry.label then
-            local id = variable.identifier
             local factor = LARGE[id] and FONT_LARGE_FACTOR
                 or id == 'action' and FONT_MEDIUM_FACTOR
                 or FONT_SMALL_FACTOR
