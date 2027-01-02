@@ -7,7 +7,7 @@
 -- ------------------------------------------------------------
 
 --
--- Copyright (c) 2027, Mupen64 Organization (https://mupen64.com)
+-- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
@@ -24,7 +24,7 @@ local BreitbandGraphics = {
 -- ------------------------------------------------------------
 
 --
--- Copyright (c) 2027, Mupen64 Organization (https://mupen64.com)
+-- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
@@ -189,7 +189,7 @@ BreitbandGraphics.alignment = {
 -- ------------------------------------------------------------
 
 --
--- Copyright (c) 2027, Mupen64 Organization (https://mupen64.com)
+-- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
@@ -313,7 +313,7 @@ BreitbandGraphics.internal = {
 -- ------------------------------------------------------------
 
 --
--- Copyright (c) 2027, Mupen64 Organization (https://mupen64.com)
+-- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
@@ -878,7 +878,7 @@ end
 -- ------------------------------------------------------------
 
 --
--- Copyright (c) 2027, Mupen64 Organization (https://mupen64.com)
+-- Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
