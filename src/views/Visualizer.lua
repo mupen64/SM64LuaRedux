@@ -24,44 +24,8 @@ local FONT_MEDIUM_FACTOR <const> = 4 / 3
 local FONT_LARGE_FACTOR <const> = 5 / 3
 local MIN_FONT_FACTOR <const> = 0.5
 
-local LARGE <const> = {
-    yaw_facing = true,
-    h_spd = true,
-    v_spd = true,
-}
-
--- The rows' order, which is sm64-viz's, followed by the variables it doesn't show. It is independent of the order
--- chosen in settings, which only decides what is shown here.
----@type string[]
-local ROW_ORDER <const> = {
-    'yaw_facing',
-    'yaw_intended',
-    'h_spd',
-    'xz_movement',
-    'spd_efficiency',
-    'v_spd',
-    'position_x',
-    'position_y',
-    'position_z',
-    'action',
-    'pitch',
-    'yaw_vel',
-    'pitch_vel',
-    'rng',
-    'global_timer',
-    'moved_dist',
-}
-
--- Rows which start a new group, marked by a separator.
-local SEPARATED <const> = {
-    yaw_facing = true,
-    h_spd = true,
-    v_spd = true,
-    action = true,
-}
-
 -- The space above a row. It shrinks from `preferred` towards `min` when the rows don't fit.
-local ROW_GAP <const> = { preferred = 4, min = 0 }
+local ROW_GAP <const> = { preferred = 3, min = 0 }
 local SEPARATOR_GAP <const> = { preferred = 13, min = 5 }
 
 local SEPARATOR_INDENT <const> = 40
@@ -73,13 +37,6 @@ local MIN_OUTLINE_CONTRAST <const> = 32
 
 -- The minimum space between a row's label and its value.
 local COLUMN_GAP <const> = 8
-
--- A large row's parenthesized part, such as the "(S: 31.9)" of "31.9 (S: 31.9)", is set in the small size.
-local DETAIL_GAP <const> = 5
--- How far the detail may be scaled down to stay on the row's line. Beyond that, it moves to a line of its own.
-local MIN_DETAIL_SCALE <const> = 0.75
--- The baseline's position within a line, used to align two sizes of text.
-local BASELINE <const> = 0.77
 
 ---@type { input: string, text: string, color: string, shape: "ellipse"|"rect", x: number, y: number, width: number, height: number, font_name: string? }[]
 local BUTTONS <const> = {
@@ -99,70 +56,67 @@ local BUTTONS_HEIGHT <const> = 89
 ---@class VisualizerRow
 ---@field label string
 ---@field value string
----@field detail string? The secondary part of the value, set smaller.
 ---@field size number The font size.
 ---@field height number The line height.
----@field detail_size number
----@field detail_height number
----@field stacked boolean? Whether the detail is on a line of its own.
 ---@field gap { preferred: number, min: number } The space above the row.
----@field separated boolean
+---@field separated boolean Whether the row starts a new group, marked by a separator.
+
+---@param value number
+---@param places integer
+---@return string # The value padded to a fixed number of decimal places.
+local function fixed(value, places)
+    return string.format('%.' .. places .. 'f', value)
+end
 
 ---Collects the rows to be shown, at their preferred font sizes.
+---These are sm64-viz's rows in its order and number formats, regardless of the variable watch and format settings.
 ---@return VisualizerRow[]
 local function collect_rows()
     local font_size = ugui.standard_styler.params.font_size
+    local small = font_size * FONT_SMALL_FACTOR
+    local medium = font_size * FONT_MEDIUM_FACTOR
+    local large = font_size * FONT_LARGE_FACTOR
+
+    ---@type VisualizerRow[]
+    local rows = {}
+
+    ---@param label string
+    ---@param value string
+    ---@param size number
+    ---@param separated boolean?
+    local function add(label, value, size, separated)
+        rows[#rows + 1] = {
+            label = label,
+            value = value,
+            size = size,
+            height = 0,
+            gap = separated and SEPARATOR_GAP or ROW_GAP,
+            separated = separated or false,
+        }
+    end
 
     local sample = emu.samplecount()
     local active = sample ~= 4294967295
 
-    ---@type VisualizerRow[]
-    local rows = {
-        {
-            label = active and 'Frame' or 'No movie playing',
-            value = active and tostring(sample) or '',
-            size = font_size * FONT_SMALL_FACTOR,
-            height = 0,
-            detail_size = 0,
-            detail_height = 0,
-            gap = ROW_GAP,
-            separated = false,
-        },
-    }
+    local speed_efficiency = Engine.get_speed_efficiency() * 100
 
-    local visible = {}
-    for _, variable in ipairs(Settings.variables) do
-        visible[variable.identifier] = variable.visible
-    end
+    local action = Locales.raw().ACTIONS[Memory.current.mario_action] or
+        Locales.msg.VARWATCH_UNKNOWN_ACTION .. Memory.current.mario_action
 
-    for _, id in ipairs(ROW_ORDER) do
-        local entry = visible[id] and VarWatch.var_funcs[id]()
-
-        if entry and entry.label then
-            local factor = LARGE[id] and FONT_LARGE_FACTOR
-                or id == 'action' and FONT_MEDIUM_FACTOR
-                or FONT_SMALL_FACTOR
-            local value, detail = entry.value, nil
-            if LARGE[id] then
-                local main, parenthesized = value:match('^(.-)%s*(%b())$')
-                if main then
-                    value, detail = main, parenthesized
-                end
-            end
-
-            rows[#rows + 1] = {
-                label = entry.label,
-                value = value,
-                detail = detail,
-                size = font_size * factor,
-                height = 0,
-                detail_size = font_size * FONT_SMALL_FACTOR,
-                detail_height = 0,
-                gap = SEPARATED[id] and SEPARATOR_GAP or ROW_GAP,
-                separated = SEPARATED[id] or false,
-            }
-        end
-    end
+    add(active and Locales.msg.VISUALIZER_FRAME or Locales.msg.VISUALIZER_NO_MOVIE,
+        active and tostring(sample) or '', small)
+    add(Locales.msg.VISUALIZER_FACING_YAW, tostring(Memory.current.mario_facing_yaw), large, true)
+    add(Locales.msg.VISUALIZER_INTENDED_YAW, tostring(Memory.current.mario_intended_yaw), small)
+    add(Locales.msg.VARWATCH_H_SPEED_LABEL, fixed(Memory.current.mario_h_speed, 3), large, true)
+    add(Locales.msg.VARWATCH_H_SLIDING_LABEL, fixed(Engine.get_h_sliding_speed(), 2), small)
+    add(Locales.msg.VARWATCH_XZ_MOVEMENT_LABEL, fixed(Engine.get_xz_distance_moved_since_last_frame(), 2), small)
+    add(Locales.msg.VISUALIZER_SPD_EFFICIENCY,
+        speed_efficiency < 100000 and fixed(speed_efficiency, 2) or '∞', small)
+    add(Locales.msg.VARWATCH_Y_SPEED_LABEL, fixed(Memory.current.mario_v_speed, 3), large, true)
+    add(Locales.msg.VISUALIZER_POS_X, fixed(Memory.current.mario_x, 2), small)
+    add(Locales.msg.VISUALIZER_POS_Y, fixed(Memory.current.mario_y, 2), small)
+    add(Locales.msg.VISUALIZER_POS_Z, fixed(Memory.current.mario_z, 2), small)
+    add(Locales.msg.VARWATCH_ACTION_LABEL, action, medium, true)
 
     return rows
 end
@@ -176,25 +130,15 @@ end
 
 ---Measures the rows and computes how to fit them into a height: first by closing up the gaps, then by shrinking the text.
 ---@param rows VisualizerRow[]
----@param width number
 ---@param available_height number
 ---@return number spacing How far the gaps are from their minimum towards their preferred size, from 0 to 1.
-local function fit_rows(rows, width, available_height)
+local function fit_rows(rows, available_height)
     local font_name = ugui.standard_styler.params.monospace_font_name
 
     local text_height, min_gaps, preferred_gaps = 0, 0, 0
     for i, row in ipairs(rows) do
         row.height = math.ceil(BreitbandGraphics.get_text_size('0', row.size, font_name).height)
         text_height = text_height + row.height
-
-        if row.detail then
-            row.detail_height = math.ceil(BreitbandGraphics.get_text_size('0', row.detail_size, font_name).height)
-            row.stacked = text_width(row.label, row.size) + COLUMN_GAP + text_width(row.value, row.size) + DETAIL_GAP +
-                text_width(row.detail, row.detail_size) * MIN_DETAIL_SCALE > width
-            if row.stacked then
-                text_height = text_height + row.detail_height
-            end
-        end
         if i > 1 then
             min_gaps = min_gaps + row.gap.min
             preferred_gaps = preferred_gaps + row.gap.preferred
@@ -206,8 +150,6 @@ local function fit_rows(rows, width, available_height)
         for _, row in ipairs(rows) do
             row.size = row.size * factor
             row.height = row.height * factor
-            row.detail_size = row.detail_size * factor
-            row.detail_height = row.detail_height * factor
         end
         return 0
     end
@@ -219,7 +161,7 @@ local function fit_rows(rows, width, available_height)
 end
 
 ---Draws one row: the label on the left and the value on the right. Text which doesn't fit is scaled down.
----@param uid integer The first of the row's three UIDs.
+---@param uid integer The first of the row's two UIDs.
 ---@param row VisualizerRow
 ---@param x number
 ---@param y number
@@ -232,15 +174,8 @@ local function draw_row(uid, row, x, y, width)
     local label_width = text_width(row.label, row.size)
     local value_width = text_width(row.value, row.size)
 
-    local detail_width = 0
-    if row.detail and not row.stacked then
-        local room = width - label_width - COLUMN_GAP - value_width - DETAIL_GAP
-        detail_width = math.max(0, math.min(text_width(row.detail, row.detail_size), room))
-    end
-    local value_end = detail_width > 0 and width - detail_width - DETAIL_GAP or width
-
     -- The value gets the space the label leaves over, but a long label can't take more than half from a long value.
-    label_width = math.min(label_width, math.max(value_end - COLUMN_GAP - value_width, value_end / 2))
+    label_width = math.min(label_width, math.max(width - COLUMN_GAP - value_width, width / 2))
 
     ugui.label({
         uid = uid,
@@ -256,30 +191,12 @@ local function draw_row(uid, row, x, y, width)
 
     ugui.label({
         uid = uid + 1,
-        rectangle = { x = x + label_width + COLUMN_GAP, y = y, width = value_end - label_width - COLUMN_GAP, height = row.height },
+        rectangle = { x = x + label_width + COLUMN_GAP, y = y, width = width - label_width - COLUMN_GAP, height = row.height },
         text = row.value,
         plaintext = true,
         fit = true,
         color = color,
         font_size = row.size,
-        font_name = font_name,
-        align_x = ugui.alignment['end'],
-    })
-
-    if not row.detail then
-        return
-    end
-
-    local detail_y = row.stacked and y + row.height or y + (row.height - row.detail_height) * BASELINE
-    local detail_x = row.stacked and x or x + width - detail_width
-    ugui.label({
-        uid = uid + 2,
-        rectangle = { x = detail_x, y = detail_y, width = row.stacked and width or detail_width + 1, height = row.detail_height },
-        text = row.detail,
-        plaintext = true,
-        fit = true,
-        color = label_color,
-        font_size = row.detail_size,
         font_name = font_name,
         align_x = ugui.alignment['end'],
     })
@@ -398,7 +315,7 @@ return {
             (Drawing.size.height - 23) / Drawing.scale
 
         local rows = collect_rows()
-        local spacing = fit_rows(rows, width, bottom - y - ROW_GAP.preferred)
+        local spacing = fit_rows(rows, bottom - y - ROW_GAP.preferred)
 
         for i, row in ipairs(rows) do
             if i > 1 then
@@ -409,8 +326,8 @@ return {
                 y = y + gap
             end
 
-            draw_row(UID.Labels + (i - 1) * 3, row, x, y, width)
-            y = y + row.height + (row.stacked and row.detail_height or 0)
+            draw_row(UID.Labels + (i - 1) * 2, row, x, y, width)
+            y = y + row.height
         end
     end,
 }

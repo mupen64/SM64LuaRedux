@@ -22,6 +22,14 @@ Locales = {}
 ---@field public TOOLS_TAB_NAME string
 ---@field public TIMER_TAB_NAME string
 ---@field public VISUALIZER_TAB_NAME string
+---@field public VISUALIZER_FRAME string
+---@field public VISUALIZER_NO_MOVIE string
+---@field public VISUALIZER_FACING_YAW string
+---@field public VISUALIZER_INTENDED_YAW string
+---@field public VISUALIZER_SPD_EFFICIENCY string
+---@field public VISUALIZER_POS_X string
+---@field public VISUALIZER_POS_Y string
+---@field public VISUALIZER_POS_Z string
 ---@field public PRESET string
 ---@field public PRESET_CONTEXT_MENU_DELETE_ALL string
 ---@field public DISABLED string
