@@ -1,5 +1,5 @@
 --
--- Copyright (c) 2026, Mupen64 maintainers.
+-- Copyright (c) 2027, Mupen64 maintainers.
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 --
