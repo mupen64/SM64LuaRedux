@@ -13,232 +13,321 @@ local UID = UIDProvider.allocate_once('Visualizer', function(enum_next)
     }
 end)
 
-local EMPHASIZED <const> = {
-    yaw_facing = true,
-    h_spd = true,
-    v_spd = true,
-    action = true,
-}
+-- The layout and type scale follow sm64-viz. All distances are in unscaled units.
+local MARGIN <const> = 10
+local SECTION_GAP <const> = 10
+local JOYSTICK_SIZE <const> = 160
 
-local ENTRY_GAP <const> = 6
-
-local SEPARATOR_ALPHA <const> = 0.1
-
+-- Type sizes relative to the theme's font size, equal to sm64-viz's 14, 16 and 20 at the usual size of 12.
+local FONT_SMALL_FACTOR <const> = 7 / 6
+local FONT_MEDIUM_FACTOR <const> = 4 / 3
+local FONT_LARGE_FACTOR <const> = 5 / 3
 local MIN_FONT_FACTOR <const> = 0.5
+
+-- The space above a row. It shrinks from `preferred` towards `min` when the rows don't fit.
+local ROW_GAP <const> = { preferred = 3, min = 0 }
+local SEPARATOR_GAP <const> = { preferred = 13, min = 5 }
+
+local SEPARATOR_INDENT <const> = 40
+local SEPARATOR_ALPHA <const> = 0.1
+local CAPTION_ALPHA <const> = 0.85
+
+-- The minimum difference in brightness, out of 255, between the controller's outlines and the background.
+local MIN_OUTLINE_CONTRAST <const> = 32
+
+-- The minimum space between a row's label and its value.
+local COLUMN_GAP <const> = 8
+
+---@type { input: string, text: string, color: string, shape: "ellipse"|"rect", x: number, y: number, width: number, height: number, font_name: string? }[]
+local BUTTONS <const> = {
+    { input = 'A',      text = 'A', color = '#3366CC', shape = 'ellipse', x = 82,  y = 60, width = 29, height = 29 },
+    { input = 'B',      text = 'B', color = '#009245', shape = 'ellipse', x = 63,  y = 31, width = 29, height = 29 },
+    { input = 'start',  text = 'S', color = '#EE1C24', shape = 'ellipse', x = 31,  y = 60, width = 29, height = 29 },
+    { input = 'R',      text = 'R', color = '#DDDDDD', shape = 'rect',    x = 98,  y = 0,  width = 72, height = 21 },
+    { input = 'L',      text = 'L', color = '#DDDDDD', shape = 'rect',    x = 9,   y = 0,  width = 72, height = 21 },
+    { input = 'Z',      text = 'Z', color = '#DDDDDD', shape = 'rect',    x = 0,   y = 30, width = 21, height = 59 },
+    { input = 'Cleft',  text = '3', color = '#FFFF00', shape = 'ellipse', x = 116, y = 47, width = 21, height = 21, font_name = 'Marlett' },
+    { input = 'Cright', text = '4', color = '#FFFF00', shape = 'ellipse', x = 155, y = 47, width = 21, height = 21, font_name = 'Marlett' },
+    { input = 'Cup',    text = '5', color = '#FFFF00', shape = 'ellipse', x = 135, y = 28, width = 21, height = 21, font_name = 'Marlett' },
+    { input = 'Cdown',  text = '6', color = '#FFFF00', shape = 'ellipse', x = 135, y = 68, width = 21, height = 21, font_name = 'Marlett' },
+}
+local BUTTONS_HEIGHT <const> = 89
+
+---@class VisualizerRow
+---@field label string
+---@field value string
+---@field size number The font size.
+---@field height number The line height.
+---@field gap { preferred: number, min: number } The space above the row.
+---@field separated boolean Whether the row starts a new group, marked by a separator.
+
+---@param value number
+---@param places integer
+---@return string # The value padded to a fixed number of decimal places.
+local function fixed(value, places)
+    return string.format('%.' .. places .. 'f', value)
+end
+
+---Collects the rows to be shown, at their preferred font sizes.
+---These are sm64-viz's rows in its order and number formats, regardless of the variable watch and format settings.
+---@return VisualizerRow[]
+local function collect_rows()
+    local font_size = ugui.standard_styler.params.font_size
+    local small = font_size * FONT_SMALL_FACTOR
+    local medium = font_size * FONT_MEDIUM_FACTOR
+    local large = font_size * FONT_LARGE_FACTOR
+
+    ---@type VisualizerRow[]
+    local rows = {}
+
+    ---@param label string
+    ---@param value string
+    ---@param size number
+    ---@param separated boolean?
+    local function add(label, value, size, separated)
+        rows[#rows + 1] = {
+            label = label,
+            value = value,
+            size = size,
+            height = 0,
+            gap = separated and SEPARATOR_GAP or ROW_GAP,
+            separated = separated or false,
+        }
+    end
+
+    local sample = emu.samplecount()
+    local active = sample ~= 4294967295
+
+    local speed_efficiency = Engine.get_speed_efficiency() * 100
+
+    local action = Locales.raw().ACTIONS[Memory.current.mario_action] or
+        Locales.msg.VARWATCH_UNKNOWN_ACTION .. Memory.current.mario_action
+
+    add(active and Locales.msg.VISUALIZER_FRAME or Locales.msg.VISUALIZER_NO_MOVIE,
+        active and tostring(sample) or '', small)
+    add(Locales.msg.VISUALIZER_FACING_YAW, tostring(Memory.current.mario_facing_yaw), large, true)
+    add(Locales.msg.VISUALIZER_INTENDED_YAW, tostring(Memory.current.mario_intended_yaw), small)
+    add(Locales.msg.VARWATCH_H_SPEED_LABEL, fixed(Memory.current.mario_h_speed, 3), large, true)
+    add(Locales.msg.VARWATCH_H_SLIDING_LABEL, fixed(Engine.get_h_sliding_speed(), 2), small)
+    add(Locales.msg.VARWATCH_XZ_MOVEMENT_LABEL, fixed(Engine.get_xz_distance_moved_since_last_frame(), 2), small)
+    add(Locales.msg.VISUALIZER_SPD_EFFICIENCY,
+        speed_efficiency < 100000 and fixed(speed_efficiency, 2) or '∞', small)
+    add(Locales.msg.VARWATCH_Y_SPEED_LABEL, fixed(Memory.current.mario_v_speed, 3), large, true)
+    add(Locales.msg.VISUALIZER_POS_X, fixed(Memory.current.mario_x, 2), small)
+    add(Locales.msg.VISUALIZER_POS_Y, fixed(Memory.current.mario_y, 2), small)
+    add(Locales.msg.VISUALIZER_POS_Z, fixed(Memory.current.mario_z, 2), small)
+    add(Locales.msg.VARWATCH_ACTION_LABEL, action, medium, true)
+
+    return rows
+end
+
+---@param text string
+---@param size number
+---@return number
+local function text_width(text, size)
+    return math.ceil(BreitbandGraphics.get_text_size(text, size, ugui.standard_styler.params.monospace_font_name).width)
+end
+
+---Measures the rows and computes how to fit them into a height: first by closing up the gaps, then by shrinking the text.
+---@param rows VisualizerRow[]
+---@param available_height number
+---@return number spacing How far the gaps are from their minimum towards their preferred size, from 0 to 1.
+local function fit_rows(rows, available_height)
+    local font_name = ugui.standard_styler.params.monospace_font_name
+
+    local text_height, min_gaps, preferred_gaps = 0, 0, 0
+    for i, row in ipairs(rows) do
+        row.height = math.ceil(BreitbandGraphics.get_text_size('0', row.size, font_name).height)
+        text_height = text_height + row.height
+        if i > 1 then
+            min_gaps = min_gaps + row.gap.min
+            preferred_gaps = preferred_gaps + row.gap.preferred
+        end
+    end
+
+    if text_height + min_gaps > available_height then
+        local factor = math.max(MIN_FONT_FACTOR, (available_height - min_gaps) / text_height)
+        for _, row in ipairs(rows) do
+            row.size = row.size * factor
+            row.height = row.height * factor
+        end
+        return 0
+    end
+
+    if preferred_gaps <= min_gaps then
+        return 1
+    end
+    return math.min(1, (available_height - text_height - min_gaps) / (preferred_gaps - min_gaps))
+end
+
+---Draws one row: the label on the left and the value on the right. Text which doesn't fit is scaled down.
+---@param uid integer The first of the row's two UIDs.
+---@param row VisualizerRow
+---@param x number
+---@param y number
+---@param width number
+local function draw_row(uid, row, x, y, width)
+    local font_name = ugui.standard_styler.params.monospace_font_name
+    local color = Drawing.foreground_color()
+    local label_color = { r = color.r, g = color.g, b = color.b, a = math.floor(255 * CAPTION_ALPHA) }
+
+    local label_width = text_width(row.label, row.size)
+    local value_width = text_width(row.value, row.size)
+
+    -- The value gets the space the label leaves over, but a long label can't take more than half from a long value.
+    label_width = math.min(label_width, math.max(width - COLUMN_GAP - value_width, width / 2))
+
+    ugui.label({
+        uid = uid,
+        rectangle = { x = x, y = y, width = label_width + 1, height = row.height },
+        text = row.label,
+        plaintext = true,
+        fit = true,
+        color = label_color,
+        font_size = row.size,
+        font_name = font_name,
+        align_x = ugui.alignment.start,
+    })
+
+    ugui.label({
+        uid = uid + 1,
+        rectangle = { x = x + label_width + COLUMN_GAP, y = y, width = width - label_width - COLUMN_GAP, height = row.height },
+        text = row.value,
+        plaintext = true,
+        fit = true,
+        color = color,
+        font_size = row.size,
+        font_name = font_name,
+        align_x = ugui.alignment['end'],
+    })
+end
+
+---@param x number
+---@param y number
+---@param width number
+local function draw_separator(x, y, width)
+    local color = BreitbandGraphics.color_to_float(Drawing.foreground_color())
+    color.a = SEPARATOR_ALPHA
+
+    local pixel_y = math.floor(y * Drawing.scale) + 0.5
+    BreitbandGraphics.draw_line(
+        { x = math.floor((x + SEPARATOR_INDENT) * Drawing.scale), y = pixel_y },
+        { x = math.floor((x + width) * Drawing.scale), y = pixel_y },
+        color, 1)
+end
+
+---@param color ColorSource
+---@return number # The perceived brightness, from 0 to 255.
+local function brightness(color)
+    local rgba = BreitbandGraphics.float_to_color(BreitbandGraphics.color_to_float(color))
+    return 0.299 * rgba.r + 0.587 * rgba.g + 0.114 * rgba.b
+end
+
+---@param x number
+---@param y number
+local function draw_buttons(x, y)
+    local params = ugui.standard_styler.params
+    local background_color = Styles.theme().background_color
+
+    -- The same outline as the theme's joystick, so the controller reads as one piece. Some themes draw that outline
+    -- inside a bright frame, where it contrasts with the frame rather than the background.
+    local outline_color = params.joystick.outline[1]
+    if math.abs(brightness(outline_color) - brightness(background_color)) < MIN_OUTLINE_CONTRAST then
+        outline_color = Drawing.foreground_color()
+    end
+
+    for _, button in ipairs(BUTTONS) do
+        local rect = Drawing.map_rect({
+            x = x + button.x,
+            y = y + button.y,
+            width = button.width,
+            height = button.height,
+        })
+        local pressed = Joypad.input[button.input]
+
+        if button.shape == 'ellipse' then
+            if pressed then
+                BreitbandGraphics.fill_ellipse(rect, button.color)
+            end
+            BreitbandGraphics.draw_ellipse(rect, outline_color, 1)
+        else
+            if pressed then
+                BreitbandGraphics.fill_rectangle(rect, button.color)
+            end
+            BreitbandGraphics.draw_rectangle(rect, outline_color, 1)
+        end
+
+        BreitbandGraphics.draw_text2({
+            text = button.text,
+            rectangle = rect,
+            font_name = button.font_name or params.monospace_font_name,
+            font_size = params.font_size * FONT_MEDIUM_FACTOR * Drawing.scale,
+            color = Drawing.foreground_color_for(pressed and button.color or background_color),
+        })
+    end
+end
 
 return {
     name = function() return Locales.msg.VISUALIZER_TAB_NAME end,
     draw = function()
-        local text_color = Drawing.foreground_color()
-        local background_color = Styles.theme().background_color
-
-        local FONT_SMALL <const> = ugui.standard_styler.params.font_size * 1.2
-        local FONT_BIG <const> = ugui.standard_styler.params.font_size * 1.5
-
-        local function draw_button(pressed, active_color, text, shape, origin_x, origin_y, x, y, w, h, font)
-            local rect = Drawing.map_rect({
-                x = origin_x + x,
-                y = origin_y + y,
-                width = w,
-                height = h,
-            })
-
-            local bg_color = background_color
-
-            if shape == 'ellipse' then
-                if pressed then
-                    bg_color = active_color
-                    BreitbandGraphics.fill_ellipse(rect, active_color)
-                end
-                BreitbandGraphics.draw_ellipse(rect, text_color, 1)
-            elseif shape == 'rect' then
-                if pressed then
-                    bg_color = active_color
-                    BreitbandGraphics.fill_rectangle(rect, active_color)
-                end
-                BreitbandGraphics.draw_rectangle(rect, text_color, 1)
-            end
-
-            BreitbandGraphics.draw_text2({
-                text = text,
-                rectangle = rect,
-                font_name = font or ugui.standard_styler.params.monospace_font_name,
-                font_size = FONT_BIG * Drawing.scale,
-                color = Drawing.foreground_color_for(bg_color),
-            })
-
-            return rect
-        end
+        local origin = grid_rect(0, 0, 0, 0, 0)
+        local panel_width = (Drawing.size.width - Drawing.initial_size.width) / Drawing.scale
+        local x = origin.x + MARGIN
+        local width = panel_width - MARGIN * 2
+        local y = origin.y + MARGIN
 
         local stick_x = Engine.stick_for_input_x(Settings.tas)
         local stick_y = Engine.stick_for_input_y(Settings.tas)
 
         ugui.joystick({
             uid = UID.Joystick,
-            rectangle = grid_rect(2, 0, 4, 4),
+            rectangle = { x = x, y = y, width = JOYSTICK_SIZE, height = JOYSTICK_SIZE },
             position = {
                 x = stick_x,
                 y = -stick_y,
             },
         })
 
-        local function place_stick_label(uid, rectangle, text)
+        local function place_stick_label(uid, label_y, text)
+            local label_x = x + JOYSTICK_SIZE + SECTION_GAP
             ugui.label({
                 uid = uid,
-                rectangle = rectangle,
+                rectangle = { x = label_x, y = label_y, width = x + width - label_x, height = 20 },
                 text = text,
-                color = text_color,
-                font_size = FONT_SMALL,
+                fit = true,
+                color = Drawing.foreground_color(),
+                font_size = ugui.standard_styler.params.font_size * FONT_SMALL_FACTOR,
                 font_name = ugui.standard_styler.params.monospace_font_name,
                 align_x = ugui.alignment.start,
             })
         end
 
-        place_stick_label(UID.JoystickX, grid_rect(6, 1.25, 2, 0.75), 'X ' .. MoreMaths.round(stick_x, 0))
-        place_stick_label(UID.JoystickY, grid_rect(6, 2, 2, 0.75), 'Y ' .. MoreMaths.round(stick_y, 0))
+        local stick_center = y + JOYSTICK_SIZE / 2
+        place_stick_label(UID.JoystickX, stick_center - 22, 'X ' .. MoreMaths.round(stick_x, 0))
+        place_stick_label(UID.JoystickY, stick_center + 2, 'Y ' .. MoreMaths.round(stick_y, 0))
 
-        local rc = grid_rect(1.25, 4, 4, 4)
-        local x = rc.x
-        local y = rc.y
-        draw_button(Joypad.input.A, '#3366CC', 'A', 'ellipse', x, y, 82, 60, 29, 29)
-        draw_button(Joypad.input.B, '#009245', 'B', 'ellipse', x, y, 63, 31, 29, 29)
-        draw_button(Joypad.input.start, '#EE1C24', 'S', 'ellipse', x, y, 31, 60, 29, 29)
-        draw_button(Joypad.input.R, '#DDDDDD', 'R', 'rect', x, y, 98, 0, 72, 21)
-        draw_button(Joypad.input.L, '#DDDDDD', 'L', 'rect', x, y, 9, 0, 72, 21)
-        draw_button(Joypad.input.Z, '#DDDDDD', 'Z', 'rect', x, y, 0, 30, 21, 59)
-        draw_button(Joypad.input.Cleft, '#FFFF00', '3', 'ellipse', x, y, 116, 47, 21, 21, 'Marlett')
-        draw_button(Joypad.input.Cright, '#FFFF00', '4', 'ellipse', x, y, 155, 47, 21, 21, 'Marlett')
-        draw_button(Joypad.input.Cup, '#FFFF00', '5', 'ellipse', x, y, 135, 28, 21, 21, 'Marlett')
-        draw_button(Joypad.input.Cdown, '#FFFF00', '6', 'ellipse', x, y, 135, 68, 21, 21, 'Marlett')
+        y = y + JOYSTICK_SIZE + SECTION_GAP
+        draw_buttons(x, y)
+        y = y + BUTTONS_HEIGHT + SECTION_GAP
 
-        local rc2 = grid_rect(0.1, 7, 0, 0)
-        local available_width = (Drawing.size.width - Drawing.initial_size.width) / Drawing.scale -
-            (rc2.x - Drawing.initial_size.width / Drawing.scale) * 2
+        -- The window's bottom, less the status bar, or the navbar's top when it is shown.
+        local bottom = Settings.navbar_visible and grid_rect_abs(0, 16, 0, 0, 0).y or
+            (Drawing.size.height - 23) / Drawing.scale
 
-        y = rc2.y
+        local rows = collect_rows()
+        local spacing = fit_rows(rows, bottom - y - ROW_GAP.preferred)
 
-        local function place_entry(uid, label, value, size, line_height)
-            ugui.label({
-                uid = uid,
-                rectangle = {
-                    x = rc2.x,
-                    y = y - line_height / 2,
-                    width = available_width,
-                    height = line_height,
-                },
-                text = label,
-                color = text_color,
-                font_size = size,
-                font_name = ugui.standard_styler.params.monospace_font_name,
-                align_x = ugui.alignment.start,
-            })
-
-            ugui.label({
-                uid = uid + 1,
-                rectangle = {
-                    x = rc2.x,
-                    y = y - line_height / 2,
-                    width = available_width,
-                    height = line_height,
-                },
-                text = value,
-                color = text_color,
-                font_size = size,
-                font_name = ugui.standard_styler.params.monospace_font_name,
-                align_x = ugui.alignment['end'],
-            })
-            y = y + size + ENTRY_GAP
-            return uid + 2
-        end
-
-        local SEPARATOR_HEIGHT <const> = 8
-
-        ---@param prev_center number The `y` the previous entry was centered on.
-        ---@param prev_line_height number The previous entry's rendered line height.
-        ---@param next_line_height number The upcoming entry's rendered line height.
-        local function place_separator(prev_center, prev_line_height, next_line_height)
-            local separator_color = BreitbandGraphics.color_to_float(text_color)
-            separator_color.a = SEPARATOR_ALPHA
-
-            local next_center = y + SEPARATOR_HEIGHT
-            local gap_top = prev_center + prev_line_height / 2
-            local gap_bottom = next_center - next_line_height / 2
-
-            local line_y = math.floor((gap_top + gap_bottom) / 2) + 0.5
-            BreitbandGraphics.draw_line(
-                Drawing.map_point({ x = math.floor(rc2.x), y = line_y }),
-                Drawing.map_point({ x = math.floor(rc2.x + available_width), y = line_y }),
-                separator_color, 1)
-
-            y = next_center
-        end
-
-        local sample = emu.samplecount()
-        local active = sample ~= 4294967295
-
-        ---@type { label: string, value: string, emphasized: boolean }[]
-        local entries = {
-            {
-                label = active and 'Frame' or 'No movie playing',
-                value = active and tostring(sample) or '',
-                emphasized = false,
-            },
-        }
-
-        for _, variable in ipairs(Settings.variables) do
-            local entry = variable.visible and VarWatch.var_funcs[variable.identifier]()
-
-            if entry and entry.label then
-                entries[#entries + 1] = {
-                    label = entry.label,
-                    value = entry.value,
-                    emphasized = EMPHASIZED[variable.identifier] or false,
-                }
-            end
-        end
-
-        local font_height = 0
-        local fixed_height = 0
-        for _, entry in ipairs(entries) do
-            if entry.emphasized then
-                fixed_height = fixed_height + SEPARATOR_HEIGHT
-            end
-            font_height = font_height + (entry.emphasized and FONT_BIG or FONT_SMALL)
-            fixed_height = fixed_height + ENTRY_GAP
-        end
-
-        local bottom = Settings.navbar_visible and grid_rect(0, 16, 0, 0).y or
-            ugui.internal.environment.window_size.y
-        local available_height = bottom - rc2.y - ENTRY_GAP
-
-        local factor = 1
-        if font_height + fixed_height > available_height then
-            factor = math.max(MIN_FONT_FACTOR, (available_height - fixed_height) / font_height)
-        end
-
-        local small_size = FONT_SMALL * factor
-        local big_size = FONT_BIG * factor
-
-        local monospace_font <const> = ugui.standard_styler.params.monospace_font_name
-        local small_line_height <const> = BreitbandGraphics.get_text_size('0', small_size, monospace_font).height
-        local big_line_height <const> = BreitbandGraphics.get_text_size('0', big_size, monospace_font).height
-
-        local prev_center = y
-        local prev_line_height = 0
-
-        local current_uid = UID.Labels
-        for _, entry in ipairs(entries) do
-            local size = entry.emphasized and big_size or small_size
-            local line_height = entry.emphasized and big_line_height or small_line_height
-
-            if entry.emphasized then
-                place_separator(prev_center, prev_line_height, line_height)
+        for i, row in ipairs(rows) do
+            if i > 1 then
+                local gap = row.gap.min + (row.gap.preferred - row.gap.min) * spacing
+                if row.separated then
+                    draw_separator(x, y + gap / 2, width)
+                end
+                y = y + gap
             end
 
-            prev_center = y
-            prev_line_height = line_height
-
-            current_uid = place_entry(current_uid, entry.label, entry.value, size, line_height)
+            draw_row(UID.Labels + (i - 1) * 2, row, x, y, width)
+            y = y + row.height
         end
     end,
 }
