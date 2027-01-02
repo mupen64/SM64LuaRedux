@@ -1,0 +1,177 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="111" height="267" viewBox="0 0 111 267">
+  <defs>
+    <linearGradient id="btn-normal-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f2f2" />
+      <stop offset="45%" stop-color="#ebebeb" />
+      <stop offset="46%" stop-color="#dddddd" />
+      <stop offset="100%" stop-color="#cfcfcf" />
+    </linearGradient>
+    <linearGradient id="btn-hover-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf6fd" />
+      <stop offset="45%" stop-color="#d9f0fc" />
+      <stop offset="46%" stop-color="#bee6fd" />
+      <stop offset="100%" stop-color="#a7d9f5" />
+    </linearGradient>
+    <linearGradient id="btn-pressed-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5f4fc" />
+      <stop offset="48%" stop-color="#c4e5f6" />
+      <stop offset="50%" stop-color="#98d1ef" />
+      <stop offset="100%" stop-color="#68b3db" />
+    </linearGradient>
+    <linearGradient id="btn-pressed-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9eb0ba" />
+      <stop offset="50%" stop-color="#9abacb" />
+      <stop offset="52%" stop-color="#78aac5" />
+      <stop offset="100%" stop-color="#5592b5" />
+    </linearGradient>
+    <linearGradient id="sb-rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8f8f8" />
+      <stop offset="6%" stop-color="#e3e3e3" />
+      <stop offset="20%" stop-color="#ededed" />
+      <stop offset="50%" stop-color="#f0f0f0" />
+      <stop offset="90%" stop-color="#f2f2f2" />
+      <stop offset="100%" stop-color="#eaeaea" />
+    </linearGradient>
+    <linearGradient id="sb-thumb-normal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f4f4f4" />
+      <stop offset="45%" stop-color="#e9e9eb" />
+      <stop offset="48%" stop-color="#d9dadc" />
+      <stop offset="100%" stop-color="#c0c0c4" />
+    </linearGradient>
+    <linearGradient id="sb-thumb-hover" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3f4fc" />
+      <stop offset="45%" stop-color="#d6eefb" />
+      <stop offset="48%" stop-color="#a9dbf6" />
+      <stop offset="100%" stop-color="#9ccae3" />
+    </linearGradient>
+    <linearGradient id="sb-thumb-pressed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ceedfa" />
+      <stop offset="45%" stop-color="#b5e4f7" />
+      <stop offset="48%" stop-color="#6fcaf0" />
+      <stop offset="100%" stop-color="#66badd" />
+    </linearGradient>
+  </defs>
+  <g id="buttons">
+    <g transform="translate(1, 1)">
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-normal-fill)" stroke="#707070" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1" />
+    </g>
+    <g transform="translate(1, 24)">
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-hover-fill)" stroke="#3c7fb1" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1" />
+    </g>
+    <g transform="translate(1, 47)">
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="url(#btn-pressed-fill)" stroke="#2c628b" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="url(#btn-pressed-inner)" stroke-width="1" />
+    </g>
+    <g transform="translate(1, 70)">
+      <rect x="0.5" y="0.5" width="10" height="20" rx="2" fill="#f4f4f4" stroke="#adb2b5" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="8" height="18" rx="1.2" fill="none" stroke="#fcfcfc" stroke-width="1" />
+    </g>
+  </g>
+  <g id="textboxes">
+    <g transform="translate(34, 1)">
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#abadb3" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#e2e3ea" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#dbdfe6" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#e3e9ef" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#e9ecf0" />
+      <rect x="3" y="1" width="1" height="1" fill="#e9ecf0" />
+      <rect x="1" y="3" width="1" height="1" fill="#e9ecf0" />
+      <rect x="3" y="3" width="1" height="1" fill="#e9ecf0" />
+    </g>
+    <g transform="translate(34, 6)">
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#5794bf" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#c5daed" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#b7d5ea" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#c7e2f1" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#d3e6f2" />
+      <rect x="3" y="1" width="1" height="1" fill="#d3e6f2" />
+      <rect x="1" y="3" width="1" height="1" fill="#d3e6f2" />
+      <rect x="3" y="3" width="1" height="1" fill="#d3e6f2" />
+    </g>
+    <g transform="translate(34, 11)">
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#3d7bad" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#b5cfe7" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#a4c9e3" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#b7d9ed" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#c6deee" />
+      <rect x="3" y="1" width="1" height="1" fill="#c6deee" />
+      <rect x="1" y="3" width="1" height="1" fill="#c6deee" />
+      <rect x="3" y="3" width="1" height="1" fill="#c6deee" />
+    </g>
+    <g transform="translate(34, 16)">
+      <rect x="1" y="1" width="3" height="3" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="4" y2="0.5" stroke="#afafaf" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="4" stroke="#afafaf" stroke-width="1" />
+      <line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#afafaf" stroke-width="1" />
+      <line x1="1" y1="4.5" x2="4" y2="4.5" stroke="#afafaf" stroke-width="1" />
+      <rect x="1" y="1" width="1" height="1" fill="#e3e3e3" />
+      <rect x="3" y="1" width="1" height="1" fill="#e3e3e3" />
+      <rect x="1" y="3" width="1" height="1" fill="#e3e3e3" />
+      <rect x="3" y="3" width="1" height="1" fill="#e3e3e3" />
+    </g>
+  </g>
+  <g id="listboxes">
+    <g transform="translate(34, 22)">
+      <rect x="0" y="0" width="3" height="3" fill="#eaebec" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#abadb3" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#e3e9ef" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#dbdce3" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#dbdce3" stroke-width="1" />
+    </g>
+    <g transform="translate(34, 25)">
+      <rect x="0" y="0" width="3" height="3" fill="#eeeff0" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#b9bbc0" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#e8edf2" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#e2e3e8" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#e2e3e8" stroke-width="1" />
+    </g>
+    <g transform="translate(34, 28)">
+      <rect x="0" y="0" width="3" height="3" fill="#dddfe0" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#83868d" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#d2dbe5" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#c6c7d2" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#c6c7d2" stroke-width="1" />
+    </g>
+    <g transform="translate(34, 31)">
+      <rect x="0" y="0" width="3" height="3" fill="#e7e7e7" fill-opacity="0.5" />
+      <rect x="1" y="1" width="1" height="1" fill="#ffffff" />
+      <line x1="1" y1="0.5" x2="2" y2="0.5" stroke="#bfbfbf" stroke-width="1" />
+      <line x1="1" y1="2.5" x2="2" y2="2.5" stroke="#bfbfbf" stroke-width="1" />
+      <line x1="0.5" y1="1" x2="0.5" y2="2" stroke="#bfbfbf" stroke-width="1" />
+      <line x1="2.5" y1="1" x2="2.5" y2="2" stroke="#bfbfbf" stroke-width="1" />
+    </g>
+    <rect x="34" y="35" width="3" height="4" fill="#0078d7" />
+    <rect x="34" y="40" width="3" height="4" fill="#ffffff" />
+  </g>
+  <g id="scrollbar">
+    <rect x="55" y="57" width="17" height="110" fill="url(#sb-rail)" />
+    <g transform="translate(56, 58)">
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-normal)" stroke="#979797" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" />
+    </g>
+    <g transform="translate(56, 80)">
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-hover)" stroke="#3c7fb1" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" />
+    </g>
+    <g transform="translate(56, 102)">
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-pressed)" stroke="#18598a" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" />
+    </g>
+    <g transform="translate(56, 146)">
+      <rect x="0.5" y="0.5" width="14" height="19" rx="2" fill="url(#sb-thumb-normal)" stroke="#979797" stroke-width="1" />
+      <rect x="1.5" y="1.5" width="12" height="17" rx="1" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" />
+    </g>
+  </g>
+</svg>

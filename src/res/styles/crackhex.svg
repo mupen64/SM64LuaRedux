@@ -1,0 +1,33 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <g id="buttons">
+    <rect id="button-normal" x="1.5" y="1.5" width="10" height="8" rx="3" ry="3" fill="#1a1a1c" stroke="#386a87" stroke-width="1" />
+    <rect id="button-hover" x="1.5" y="12.5" width="10" height="8" rx="3" ry="3" fill="#73cff4" stroke="#00091e" stroke-width="1" />
+    <rect id="button-active" x="1.5" y="23.5" width="10" height="8" rx="3" ry="3" fill="#eeafc0" stroke="#00091e" stroke-width="1" />
+    <rect id="button-disabled" x="1.5" y="34.5" width="10" height="8" rx="3" ry="3" fill="#1b1b1b" stroke="#0f0f0f" stroke-width="1" />
+  </g>
+  <g id="scrollbar-track">
+    <rect x="30" y="66" width="17" height="55" fill="#251b22" />
+    <rect x="38" y="66.5" width="2" height="10" fill="#4e3b4d" />
+    <rect x="36" y="77" width="6" height="11" rx="3" ry="3" fill="#ba92da" />
+    <rect x="36" y="88" width="6" height="11" rx="3" ry="3" fill="#d48f7c" />
+    <rect x="36" y="110.35" width="6" height="10.65" rx="3" ry="3" fill="#ba92da" />
+  </g>
+  <g id="textbox-frames">
+    <rect x="1.5" y="100.5" width="10" height="8" rx="3" ry="3" fill="#1e171d" stroke="#140f13" stroke-width="1" />
+    <rect x="1.5" y="111.5" width="10" height="8" rx="3" ry="3" fill="#73cff4" stroke="#1e171d" stroke-width="1" />
+    <rect x="1.5" y="122.5" width="10" height="8" rx="3" ry="3" fill="#eeafc0" stroke="#ab6236" stroke-width="1" />
+    <rect x="1.5" y="133.5" width="10" height="8" rx="3" ry="3" fill="#3d363c" stroke="#353034" stroke-width="1" />
+  </g>
+  <g id="small-frames">
+    <rect x="80.5" y="1.5" width="2" height="2" fill="#251b22" stroke="#000000" stroke-width="1" />
+    <rect x="80.5" y="4.5" width="2" height="2" fill="#251b22" stroke="#171717" stroke-width="1" />
+    <rect x="80.5" y="7.5" width="2" height="2" fill="#251b22" stroke="#eeafc0" stroke-width="1" />
+    <rect x="80.5" y="10.5" width="2" height="2" fill="#251b22" stroke="#cccccc" stroke-width="1" />
+    <rect x="83" y="1" width="3" height="4" fill="#eeafc0" />
+    <rect x="83" y="5" width="3" height="4" fill="#251b22" />
+  </g>
+</svg>

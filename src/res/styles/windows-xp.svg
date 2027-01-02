@@ -1,0 +1,136 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <defs>
+    <linearGradient id="btn-halo" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0%" stop-color="#e0dcc9" />
+      <stop offset="55%" stop-color="#e8e5d5" />
+      <stop offset="100%" stop-color="#f8f7f0" />
+    </linearGradient>
+    <linearGradient id="btn-normal-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#fefefe" />
+      <stop offset="55%" stop-color="#f6f6f3" />
+      <stop offset="80%" stop-color="#e1ded5" />
+      <stop offset="100%" stop-color="#d6d0c5" />
+    </linearGradient>
+    <linearGradient id="btn-hover-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0cf" />
+      <stop offset="25%" stop-color="#fdd889" />
+      <stop offset="55%" stop-color="#fbca68" />
+      <stop offset="85%" stop-color="#f8b330" />
+      <stop offset="100%" stop-color="#e59700" />
+    </linearGradient>
+    <linearGradient id="btn-hover-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f8f6" />
+      <stop offset="50%" stop-color="#f3f3ef" />
+      <stop offset="100%" stop-color="#efefe9" />
+    </linearGradient>
+    <linearGradient id="btn-pressed-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d1ccc1" />
+      <stop offset="25%" stop-color="#dcd8cf" />
+      <stop offset="55%" stop-color="#e2e2da" />
+      <stop offset="80%" stop-color="#eaeae4" />
+      <stop offset="100%" stop-color="#f2f1ee" />
+    </linearGradient>
+    <linearGradient id="btn-disabled-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#fdfdfd" />
+      <stop offset="75%" stop-color="#f5f5f5" />
+      <stop offset="100%" stop-color="#e3e3e3" />
+    </linearGradient>
+    <linearGradient id="scroll-normal-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c8d6fb" />
+      <stop offset="50%" stop-color="#c6d6fd" />
+      <stop offset="100%" stop-color="#b6cdfb" />
+    </linearGradient>
+    <linearGradient id="scroll-normal-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e1eafe" />
+      <stop offset="50%" stop-color="#d1e0fd" />
+      <stop offset="100%" stop-color="#bccefa" />
+    </linearGradient>
+    <linearGradient id="scroll-pressed-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9fb4ec" />
+      <stop offset="50%" stop-color="#a8c0fb" />
+      <stop offset="100%" stop-color="#91b5f9" />
+    </linearGradient>
+    <linearGradient id="scroll-rail-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#eeeeee" />
+      <stop offset="50%" stop-color="#ededed" />
+      <stop offset="100%" stop-color="#e9e9e9" />
+    </linearGradient>
+    <g id="xp-button-normal">
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-normal-fill)" stroke="#003c74" stroke-width="1" />
+    </g>
+    <g id="xp-scroll-normal">
+      <rect x="0" y="0" width="15" height="10" fill="#ffffff" />
+      <rect x="15" y="0" width="1" height="11" fill="#eeede5" />
+      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0" />
+      <rect x="0" y="10" width="15" height="1" fill="#7c9fd3" />
+      <rect x="15" y="2" width="1" height="7" fill="#9fb5d2" />
+      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-normal-fill)" />
+      <rect x="2" y="2" width="11" height="1" fill="url(#scroll-normal-top)" />
+      <rect x="2" y="8" width="11" height="1" fill="#b7c6f1" />
+    </g>
+    <g id="textbox-stack">
+      <rect x="0.5" y="0.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+      <rect x="0.5" y="5.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+      <rect x="0.5" y="10.5" width="4" height="4" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+      <rect x="0.5" y="15.5" width="4" height="4" fill="#ffffff" stroke="#c7c7c7" stroke-width="1" />
+    </g>
+  </defs>
+  <g id="buttons">
+    <use href="#xp-button-normal" x="0" y="0" />
+    <g transform="translate(0, 11)">
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-hover-glow)" stroke="#003c74" stroke-width="1" />
+      <rect x="4" y="4" width="5" height="3" fill="url(#btn-hover-fill)" />
+    </g>
+    <g transform="translate(0, 22)">
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-pressed-fill)" stroke="#003c74" stroke-width="1" />
+    </g>
+    <g transform="translate(0, 33)">
+      <rect x="0" y="0" width="13" height="11" fill="url(#btn-halo)" />
+      <rect x="1.5" y="1.5" width="10" height="8" rx="2.3" ry="2.3" fill="url(#btn-disabled-fill)" stroke="#8f8f8f" stroke-width="1" />
+    </g>
+    <use href="#xp-button-normal" x="0" y="44" />
+  </g>
+  <g id="scrollbar-thumb-rail">
+    <use href="#xp-scroll-normal" x="30" y="66" />
+    <use href="#xp-scroll-normal" x="30" y="77" />
+    <g transform="translate(30, 88)">
+      <rect x="0" y="0" width="15" height="10" fill="#ffffff" />
+      <rect x="15" y="0" width="1" height="11" fill="#9fb5d2" />
+      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0" />
+      <rect x="0" y="10" width="15" height="1" fill="#7c9fd3" />
+      <rect x="15" y="9" width="1" height="2" fill="#eeede5" />
+      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-pressed-fill)" />
+      <rect x="2" y="1" width="11" height="1" fill="#8196ca" />
+      <rect x="2" y="8" width="11" height="1" fill="#94ace9" />
+    </g>
+    <g transform="translate(30, 99)">
+      <rect x="0" y="0" width="15" height="10" fill="#ffffff" />
+      <rect x="15" y="0" width="1" height="11" fill="#f3f3f3" />
+      <rect x="16" y="0" width="1" height="11" fill="#f0f0f0" />
+      <rect x="0" y="10" width="15" height="1" fill="#cdcdcd" />
+      <rect x="15" y="2" width="1" height="7" fill="#d7d7d7" />
+      <rect x="1" y="1" width="13" height="8" rx="1.2" ry="1.2" fill="url(#scroll-rail-fill)" />
+      <rect x="2" y="2" width="11" height="1" fill="#f2f2f2" />
+      <rect x="2" y="8" width="11" height="1" fill="#e7e7e7" />
+    </g>
+    <use href="#xp-scroll-normal" x="30" y="110" />
+  </g>
+  <g id="textboxes-and-listboxes">
+    <use href="#textbox-stack" x="74" y="1" />
+    <rect x="80.5" y="1.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+    <rect x="80.5" y="4.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+    <rect x="80.5" y="7.5" width="2" height="2" fill="#ffffff" stroke="#7f9db9" stroke-width="1" />
+    <rect x="80.5" y="10.5" width="2" height="2" fill="#ffffff" stroke="#c7c7c7" stroke-width="1" />
+    <rect x="83" y="1" width="3" height="4" fill="#3399ff" />
+    <rect x="83" y="5" width="3" height="4" fill="#ffffff" />
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <g id="buttons">
+    <rect x="1" y="1" width="11" height="9" fill="#27311e" />
+    <path d="M 1,1 H 10 V 3 H 3 V 8 H 1 Z" fill="#87937f" />
+    <rect x="3" y="3" width="7" height="5" fill="#4c5945" />
+    <rect x="1" y="12" width="11" height="9" fill="#27311e" />
+    <path d="M 1,12 H 10 V 14 H 3 V 19 H 1 Z" fill="#87937f" />
+    <rect x="3" y="14" width="7" height="5" fill="#4c5945" />
+    <rect x="2" y="24" width="10" height="8" fill="#27311e" />
+    <path d="M 2,24 H 10 V 26 H 4 V 30 H 2 Z" fill="#87937f" />
+    <rect x="4" y="26" width="6" height="4" fill="#4c5945" />
+    <rect x="1" y="34" width="11" height="9" fill="#232620" />
+    <path d="M 1,34 H 10 V 36 H 3 V 41 H 1 Z" fill="#797d77" />
+    <rect x="3" y="36" width="7" height="5" fill="#454943" />
+  </g>
+  <g id="textboxes">
+    <rect x="31" y="66" width="15" height="11" fill="#27311e" />
+    <path d="M 31,66 H 44 V 68 H 33 V 75 H 31 Z" fill="#87937f" />
+    <rect x="33" y="68" width="11" height="7" fill="#4c5945" />
+    <rect x="31" y="77" width="15" height="11" fill="#27311e" />
+    <path d="M 31,77 H 44 V 79 H 33 V 86 H 31 Z" fill="#87937f" />
+    <rect x="33" y="79" width="11" height="7" fill="#4c5945" />
+    <rect x="31" y="88" width="15" height="11" fill="#27311e" />
+    <path d="M 31,88 H 44 V 90 H 33 V 97 H 31 Z" fill="#87937f" />
+    <rect x="33" y="90" width="11" height="7" fill="#4c5945" />
+    <rect x="31" y="110" width="15" height="11" fill="#27311e" />
+    <path d="M 31,110 H 44 V 112 H 33 V 119 H 31 Z" fill="#87937f" />
+    <rect x="33" y="112" width="11" height="7" fill="#4c5945" />
+  </g>
+  <g id="bevel-frames-5x5">
+    <rect x="74" y="1" width="5" height="5" fill="#87937f" />
+    <rect x="74" y="1" width="3" height="3" fill="#202c18" />
+    <rect x="76" y="3" width="1" height="1" fill="#3f4638" />
+    <rect x="74" y="6" width="5" height="5" fill="#87937f" />
+    <rect x="74" y="6" width="3" height="3" fill="#202c18" />
+    <rect x="76" y="8" width="1" height="1" fill="#3f4638" />
+    <rect x="74" y="11" width="5" height="5" fill="#87937f" />
+    <rect x="74" y="11" width="3" height="3" fill="#202c18" />
+    <rect x="76" y="13" width="1" height="1" fill="#3f4638" />
+    <rect x="74" y="16" width="5" height="5" fill="#797d77" />
+    <rect x="74" y="16" width="3" height="3" fill="#1e211b" />
+    <rect x="76" y="18" width="1" height="1" fill="#383a36" />
+  </g>
+  <g id="bevel-frames-3x3">
+    <rect x="80" y="1" width="3" height="3" fill="#87937f" />
+    <rect x="80" y="1" width="2" height="2" fill="#202c18" />
+    <rect x="81" y="2" width="1" height="1" fill="#3f4638" />
+    <rect x="80" y="4" width="3" height="3" fill="#87937f" />
+    <rect x="80" y="4" width="2" height="2" fill="#202c18" />
+    <rect x="81" y="5" width="1" height="1" fill="#3f4638" />
+    <rect x="80" y="7" width="3" height="3" fill="#87937f" />
+    <rect x="80" y="7" width="2" height="2" fill="#202c18" />
+    <rect x="81" y="8" width="1" height="1" fill="#3f4638" />
+    <rect x="80" y="10" width="3" height="3" fill="#797d77" />
+    <rect x="80" y="10" width="2" height="2" fill="#1e211b" />
+    <rect x="81" y="11" width="1" height="1" fill="#383a36" />
+  </g>
+  <g id="highlight-swatch">
+    <rect x="83" y="1" width="3" height="4" fill="#c5b55f" />
+  </g>
+</svg>

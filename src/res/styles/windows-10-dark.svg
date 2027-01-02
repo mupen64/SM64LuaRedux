@@ -1,0 +1,68 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <g id="buttons">
+    <g transform="translate(1,1)">
+      <rect width="11" height="9" fill="#9b9b9b" />
+      <rect x="1" y="1" width="9" height="7" fill="#333333" />
+    </g>
+    <g transform="translate(1,12)">
+      <rect width="11" height="9" fill="#9b9b9b" />
+      <rect x="1" y="1" width="9" height="7" fill="#454545" />
+    </g>
+    <g transform="translate(1,23)">
+      <rect width="11" height="9" fill="#9b9b9b" />
+      <rect x="1" y="1" width="9" height="7" fill="#666666" />
+    </g>
+    <g transform="translate(1,34)">
+      <rect width="11" height="9" fill="#404040" />
+      <rect x="1" y="1" width="9" height="7" fill="#333333" />
+    </g>
+  </g>
+  <g id="scrollbar-thumbs" transform="translate(30,66)">
+    <rect width="17" height="55" fill="#171717" />
+    <rect x="1" y="0" width="15" height="11" fill="#4d4d4d" />
+    <rect x="1" y="11" width="15" height="11" fill="#7a7a7a" />
+    <rect x="1" y="22" width="15" height="11" fill="#a6a6a6" />
+    <rect x="1" y="44" width="15" height="11" fill="#4d4d4d" />
+  </g>
+  <g id="textboxes">
+    <g transform="translate(74,1)">
+      <rect width="5" height="5" fill="#9b9b9b" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
+    </g>
+    <g transform="translate(74,6)">
+      <rect width="5" height="5" fill="#c8c8c8" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
+    </g>
+    <g transform="translate(74,11)">
+      <rect width="5" height="5" fill="#ffffff" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
+    </g>
+    <g transform="translate(74,16)">
+      <rect width="5" height="5" fill="#404040" />
+      <rect x="1" y="1" width="3" height="3" fill="#383838" />
+    </g>
+  </g>
+  <g id="listboxes">
+    <g transform="translate(80,1)">
+      <rect width="3" height="3" fill="#7a7a7a" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
+    </g>
+    <g transform="translate(80,4)">
+      <rect width="3" height="3" fill="#171717" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
+    </g>
+    <g transform="translate(80,7)">
+      <rect width="3" height="3" fill="#0078d7" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
+    </g>
+    <g transform="translate(80,10)">
+      <rect width="3" height="3" fill="#cccccc" />
+      <rect x="1" y="1" width="1" height="1" fill="#383838" />
+    </g>
+    <rect id="selection-highlight" x="83" y="1" width="3" height="4" fill="#3399ff" />
+  </g>
+</svg>

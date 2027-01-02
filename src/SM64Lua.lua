@@ -31,7 +31,6 @@ lualinq = dofile(Redux.VENDOR_PATH .. 'linq.lua')
 
 json = dofile(Redux.VENDOR_PATH .. 'json.lua')
 
-dofile(Redux.STYLES_PATH .. 'base_style.lua')
 dofile(Redux.CORE_PATH .. 'UIDProvider.lua')
 dofile(Redux.CORE_PATH .. 'Helpers.lua')
 dofile(Redux.CORE_PATH .. 'Settings.lua')

@@ -1,0 +1,129 @@
+<!--
+Copyright (c) 2026, Mupen64 Organization (https://github.com/mupen64)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="270" viewBox="0 0 106 270">
+  <defs>
+    <g id="small-pink-btn">
+      <path d="M2,1 H10 V2 H11 V3 H12 V9 H11 V10 H3 V9 H2 V8 H1 V2 H2 Z" fill="#000000" />
+      <rect x="2" y="2" width="7" height="6" fill="#ffb2ff" />
+      <polygon points="9,2 10,2 10,8 2,8 2,7 3,7 3,6 8,6 8,3 9,3" fill="#966996" />
+      <rect x="4" y="4" width="4" height="2" fill="#d278d2" />
+    </g>
+  </defs>
+  <g id="left-buttons">
+    <use href="#small-pink-btn" x="0" y="0" />
+    <use href="#small-pink-btn" x="0" y="11" />
+    <g id="small-pink-btn-pressed">
+      <path d="M3,24 H11 V25 H12 V31 H11 V32 H3 V31 H2 V25 H3 Z" fill="#000000" />
+      <rect x="3" y="25" width="7" height="6" fill="#ffaaff" />
+      <polygon points="10,25 11,25 11,31 3,31 3,30 4,30 4,29 9,29 9,26 10,26" fill="#930a91" />
+      <rect x="5" y="27" width="4" height="2" fill="#d01bce" />
+    </g>
+    <g id="small-pink-btn-disabled">
+      <path d="M2,34 H11 V35 H12 V42 H11 V43 H2 V42 H1 V35 H2 Z" fill="#1f111f" />
+      <rect x="2" y="35" width="8" height="7" fill="#442e44" />
+      <polygon points="10,35 11,35 11,42 2,42 2,41 3,41 3,40 9,40 9,36 10,36" fill="#321a31" />
+      <rect x="4" y="37" width="5" height="3" fill="#381e38" />
+    </g>
+  </g>
+  <g id="pink-buttons">
+    <g transform="translate(30, 66)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#000000" />
+      <rect x="2" y="1" width="12" height="9" fill="#e263e2" />
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#890087" />
+      <rect x="3" y="3" width="1" height="1" fill="#c826c8" />
+      <rect x="4" y="3" width="9" height="1" fill="#840081" />
+      <rect x="13" y="3" width="1" height="1" fill="#490047" />
+      <rect x="4" y="4" width="9" height="3" fill="#b803b6" />
+      <rect x="3" y="7" width="1" height="1" fill="#c826c8" />
+      <rect x="4" y="7" width="9" height="1" fill="#840081" />
+      <rect x="13" y="7" width="1" height="1" fill="#490047" />
+    </g>
+    <g transform="translate(30, 77)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#010101" />
+      <rect x="2" y="1" width="12" height="9" fill="#ff9cff" />
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#9f169d" />
+      <rect x="3" y="3" width="1" height="1" fill="#ff5fff" />
+      <rect x="4" y="3" width="9" height="1" fill="#b104ae" />
+      <rect x="13" y="3" width="1" height="1" fill="#630160" />
+      <rect x="4" y="4" width="9" height="3" fill="#d520d3" />
+      <rect x="3" y="7" width="1" height="1" fill="#ff5fff" />
+      <rect x="4" y="7" width="9" height="1" fill="#b104ae" />
+      <rect x="13" y="7" width="1" height="1" fill="#630160" />
+    </g>
+    <g transform="translate(30, 88)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#000000" />
+      <rect x="2" y="1" width="12" height="9" fill="#c748c7" />
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#31002f" />
+      <rect x="3" y="3" width="1" height="1" fill="#9b149b" />
+      <rect x="4" y="3" width="9" height="1" fill="#2e002c" />
+      <rect x="13" y="3" width="1" height="1" fill="#090008" />
+      <rect x="4" y="4" width="9" height="3" fill="#6d006b" />
+      <rect x="3" y="7" width="1" height="1" fill="#9b149b" />
+      <rect x="4" y="7" width="9" height="1" fill="#2e002c" />
+      <rect x="13" y="7" width="1" height="1" fill="#090008" />
+    </g>
+    <g transform="translate(30, 99)">
+      <rect x="0" y="0" width="1" height="11" fill="#ff9cff" />
+      <rect x="1" y="0" width="15" height="11" fill="#890087" />
+      <rect x="16" y="0" width="1" height="11" fill="#31002f" />
+    </g>
+    <g transform="translate(30, 110)">
+      <path d="M2,0 H15 V1 H16 V10 H15 V11 H2 V10 H1 V1 H2 Z" fill="#000000" />
+      <rect x="2" y="1" width="12" height="9" fill="#979797" />
+      <polygon points="14,1 15,1 15,10 2,10 2,9 3,9 3,8 13,8 13,2 14,2" fill="#383838" />
+      <rect x="3" y="3" width="1" height="1" fill="#595959" />
+      <rect x="4" y="3" width="9" height="1" fill="#171717" />
+      <rect x="13" y="3" width="1" height="1" fill="#0c0c0c" />
+      <rect x="4" y="4" width="9" height="3" fill="#4e4e4e" />
+      <rect x="3" y="7" width="1" height="1" fill="#595959" />
+      <rect x="4" y="7" width="9" height="1" fill="#171717" />
+      <rect x="13" y="7" width="1" height="1" fill="#0c0c0c" />
+    </g>
+  </g>
+  <g id="small-bevel-frames">
+    <g transform="translate(74, 1)">
+      <rect x="0" y="0" width="5" height="5" fill="#be8dd3" />
+      <path d="M0,0 H4 V1 H1 V4 H0 Z" fill="#2d022b" />
+      <rect x="1" y="1" width="3" height="3" fill="#6f5b77" />
+      <path d="M1,1 H3 V2 H2 V3 H1 Z" fill="#000000" />
+      <rect x="2" y="2" width="1" height="1" fill="#2a2a2a" />
+    </g>
+    <g transform="translate(74, 6)">
+      <rect x="0" y="0" width="5" height="5" fill="#ecbbff" />
+      <path d="M0,0 H4 V1 H1 V4 H0 Z" fill="#20001e" />
+      <rect x="1" y="1" width="3" height="3" fill="#836f8b" />
+      <path d="M1,1 H3 V2 H2 V3 H1 Z" fill="#000000" />
+      <rect x="2" y="2" width="1" height="1" fill="#262626" />
+    </g>
+    <g transform="translate(74, 11)">
+      <rect x="0" y="0" width="5" height="5" fill="#b685cb" />
+      <rect x="0" y="0" width="4" height="4" fill="#4d3955" />
+      <path d="M0,0 H4 V1 H3 V3 H1 V4 H0 Z" fill="#000000" />
+    </g>
+    <g transform="translate(74, 16)">
+      <rect x="0" y="0" width="5" height="5" fill="#a4a4a4" />
+      <path d="M0,0 H4 V1 H1 V4 H0 Z" fill="#131313" />
+      <rect x="1" y="1" width="3" height="3" fill="#646464" />
+      <path d="M1,1 H3 V2 H2 V3 H1 Z" fill="#000000" />
+      <rect x="2" y="2" width="1" height="1" fill="#2a2a2a" />
+    </g>
+    <g id="mini-bevel-3x3" transform="translate(80, 1)">
+      <rect x="0" y="0" width="3" height="3" fill="#bc6dba" />
+      <path d="M0,0 H3 V1 H1 V2 H0 Z" fill="#2d022b" />
+      <rect x="1" y="1" width="1" height="1" fill="#000000" />
+    </g>
+    <use href="#mini-bevel-3x3" x="0" y="3" />
+    <use href="#mini-bevel-3x3" x="0" y="6" />
+    <use href="#mini-bevel-3x3" x="0" y="9" />
+    <g transform="translate(83, 1)">
+      <rect x="1" y="0" width="1" height="1" fill="#000000" />
+      <rect x="0" y="1" width="1" height="2" fill="#000000" />
+      <rect x="2" y="1" width="1" height="2" fill="#000000" />
+      <rect x="1" y="3" width="1" height="1" fill="#000000" />
+      <rect x="1" y="1" width="1" height="1" fill="#890087" />
+      <rect x="1" y="2" width="1" height="1" fill="#c644c5" />
+    </g>
+  </g>
+</svg>
