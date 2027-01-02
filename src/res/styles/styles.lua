@@ -137,8 +137,8 @@ local function create_windows_dark_style(style_name)
     theme.joystick.outline = uniform_color('#9B9B9B')
     theme.joystick.inner_mag = uniform_color('#66666622')
     theme.joystick.outer_mag = uniform_color('#666666')
-    theme.joystick.line = uniform_color('#AAAAAA')
-    theme.joystick.tip = uniform_color('#BBBBBB')
+    theme.joystick.line = uniform_color('#2BD94A')
+    theme.joystick.tip = uniform_color('#FF3B41')
     return theme
 end
 
