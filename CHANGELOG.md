@@ -7,6 +7,8 @@ This is a development version.
 - Changed notification system to use Mupen's native toasts.
 - Changed animation behavior to have faster animations by default.
 - Added actions for tab cycling.
+- Reworked the Visualizer tab to match [sm64-viz](https://github.com/mupen64/sm64-viz)'s layout and values. The variable watch and number format settings no longer affect this tab.
+- Changed the stick to a green line and red tip in the Windows 10 Dark and Windows 11 Dark styles.
 
 ## ⚡ Performance
 
@@ -18,6 +20,7 @@ This is a development version.
 - Fixed increment angle action not wrapping the angle correctly
 - Fixed "System" animation mode not respecting user preference
 - Fixed crash when the address of area_update_objects isn't defined (happens on certain ROMs).
+- Fixed long values overlapping their labels in the Visualizer tab.
 
 # 7.0.0
 
